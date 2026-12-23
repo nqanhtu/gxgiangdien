@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import nave from '../assets/nave.jpg';
+import MassList from '../components/MassList.astro';
+import NextMass from '../components/NextMass.astro';
+import PostItem from '../components/PostItem.astro';
+import { dayNames, places, specialDays, weekGroups, weekly } from '../data/gio-le.ts';
+import Layout from '../layouts/Layout.astro';
+
+const order = [1, 2, 3, 4, 5, 6, 0];
+const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.slice(5, 7))}`;
+---
+<Layout title="Giờ lễ" description="Giờ lễ ngày thường, thứ Bảy và Chúa nhật tại Nhà thờ Giang Điền, Đền Martinô và Đền Kitô Vua.">
+  <section class="top">
+    <Image src={nave} alt="" widths={[640, 960, 1360, 1800]} sizes="100vw" loading="eager" />
+    <div class="wrap"><h1>Giờ lễ</h1><NextMass variant="line" /></div>
+  </section>
+
+  <section class="wrap section" id="chon-ngay">
+    <h2>Bạn đi lễ ngày nào?</h2>
+    <div class="days">
+      {order.map((d) => <button type="button" data-day-button={d} aria-pressed={d === 0 ? 'true' : 'false'}>{dayNames[d]}<span data-note></span></button>)}
+    </div>
+    <div class="result" aria-live="polite">
+      {order.map((d) => (
+        <div data-day-masses={d} hidden={d !== 0}>
+          <h3>Lễ {dayNames[d].replace('Thứ', 'thứ')}</h3>
+          <ul>{weekly[d].map((m) => <li><span class="time">{m.time}</span><strong>{m.name}</strong><span class="muted">{m.place}</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="week">
+    <div class="wrap section">
+      <h2>Cả tuần</h2>
+      <p class="note">Giờ ghi là giờ chuông II. Lễ chiều thứ Bảy là lễ Chúa nhật.</p>
+      <div class="groups">{weekGroups.map((g) => <MassList {...g} />)}</div>
+    </div>
+  </section>
+
+  <section class="mist">
+    <div class="wrap section">
+      <h2>Ba nơi cử hành</h2>
+      <ul class="places">
+        {places.map((p) => <li><h3 class="serif">{p.name}</h3><p>{p.masses}</p><p class="muted">{p.address}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" data-special>
+    <h2>Ngày có giờ lễ riêng</h2>
+    <div class="special">
+      {specialDays.map((s) => (
+        <div data-date={s.date}>
+          <PostItem date={dateText(s.date)} title={s.name} body={s.masses?.map((m) => `${m.time} ${m.name}, tại ${m.place}`).join('; ') ?? 'Giờ lễ sẽ được thông báo sau.'} />
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .top { background: #0d171c; color: #fff; }
+  .top img { height: clamp(18.75rem, 32vw, 28.75rem); object-position: 50% 42%; }
+  .top .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; padding-block: 1.4rem 3rem; }
+  .days { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.6rem; }
+  button { flex: 1 1 8rem; min-height: 4.25rem; border: 1px solid #8a9a9f; background: #fff; color: var(--ink); font: inherit; font-weight: 600; line-height: 1.3; cursor: pointer; }
+  button:hover { background: var(--mist); }
+  button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  button span { display: block; font-size: 1rem; font-weight: 400; }
+  .result { margin-top: 1.25rem; padding: clamp(1.5rem, 3.4vw, 2.75rem); background: var(--mist); border-top: 5px solid var(--season); }
+  .result ul { display: flex; flex-wrap: wrap; gap: 1.75rem 1.25rem; margin-top: 1.25rem; }
+  .result li { flex: 0 1 11.75rem; }
+  .result .time { display: block; font-size: 3.75rem; }
+  .result strong { display: block; margin-top: 0.9rem; font-weight: 600; line-height: 1.4; }
+  .week { border-top: 1px solid var(--line); }
+  .note { margin-top: 0.6rem; }
+  .groups { display: flex; flex-wrap: wrap; gap: 1.25rem 3.5rem; margin-top: 0.5rem; }
+  .groups > :global(*) { flex: 1 1 14.5rem; min-width: 0; }
+  .places { display: flex; flex-wrap: wrap; gap: 1.75rem; margin-top: 1.75rem; }
+  .places li { flex: 1 1 17.5rem; min-width: 0; padding-top: 1rem; border-top: 1px solid var(--line-strong); }
+  .places .muted { margin-top: 0.4rem; }
+  .special { margin-top: 1.5rem; }
+</style>
+
+<script>
+  import { isoDate, toVietnam } from '../lib/lich.ts';
+
+  const now = toVietnam(new Date());
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-day-button]')];
+  const lists = [...document.querySelectorAll<HTMLElement>('[data-day-masses]')];
+  function select(day: string) {
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.dayButton === day));
+    for (const l of lists) l.hidden = l.dataset.dayMasses !== day;
+  }
+  const today = String(now.getUTCDay());
+  for (const b of buttons) {
+    b.addEventListener('click', () => select(b.dataset.dayButton!));
+    if (b.dataset.dayButton === today) b.querySelector('[data-note]')!.textContent = 'Hôm nay';
+  }
+  select(today);
+
+  const special = [...document.querySelectorAll<HTMLElement>('[data-date]')];
+  for (const el of special) el.hidden = el.dataset.date! < isoDate(now);
+  document.querySelector<HTMLElement>('[data-special]')!.hidden = special.every((el) => el.hidden);
+</script>

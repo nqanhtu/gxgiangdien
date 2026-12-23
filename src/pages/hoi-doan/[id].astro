@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import PostItem from '../../components/PostItem.astro';
+import { groups, type Group } from '../../data/hoi-doan.ts';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return groups.map((group) => ({ params: { id: group.id }, props: { group } }));
+}
+
+interface Props { group: Group }
+const { group: g } = Astro.props;
+const others = groups.filter((o) => o.id !== g.id);
+---
+<Layout title={g.name} description={g.summary}>
+  <div style={`--group: ${g.color}`}>
+    <section class="top">
+      <Image src={g.image} alt={g.imageAlt} widths={[640, 960, 1360, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <div class="wrap band">
+        <div class="name">
+          <a class="link" href="/hoi-doan/">Tất cả hội đoàn</a>
+          <div class="row">
+            {g.emblem && <Image class="emblem" src={g.emblem} alt={`Huy hiệu ${g.name}`} width={168} densities={[1, 2]} loading="eager" />}
+            <h1>{g.name}</h1>
+          </div>
+        </div>
+        <p class="motto serif">{g.motto}</p>
+      </div>
+    </section>
+
+    <section class="wrap section cols">
+      <div>
+        <h2>{g.massTitle}</h2>
+        <div class="masses">{g.masses.map((m) => <div><p class="time">{m.time}</p><p>{m.label}</p></div>)}</div>
+        <p class="intro">{g.intro}</p>
+      </div>
+      <dl>{g.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+    </section>
+
+    {g.divisions && (
+      <section class="wrap divisions">
+        <div class="head"><h2>Các ngành</h2><span class="small">Chờ xứ đoàn xác nhận</span></div>
+        <table>
+          <thead><tr><th scope="col">Ngành</th><th scope="col">Độ tuổi</th><th scope="col">Giờ sinh hoạt</th></tr></thead>
+          <tbody>{g.divisions.map((d) => <tr><th scope="row">{d.name}</th><td>{d.age}</td><td>{d.schedule}</td></tr>)}</tbody>
+        </table>
+      </section>
+    )}
+
+    <section class="mist">
+      <div class="wrap section">
+        <h2>Tin và hoạt động</h2>
+        <div class="cols news">
+          <article>
+            <Image src={g.feature.image} alt={g.feature.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 60rem) 40rem, 100vw" />
+            <p class="small">{g.feature.date}</p>
+            <h3 class="serif large">{g.feature.title}</h3>
+            <p>{g.feature.body}</p>
+          </article>
+          <div>{g.posts.map((p) => <PostItem {...p} />)}<a class="link" href={g.facebook}>Xem thêm trên Facebook</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section cols">
+      <div>
+        <h2>{g.join.title}</h2>
+        <p class="join">{g.join.body}</p>
+        <div class="buttons">
+          <a class="button main" href={g.facebook}>Nhắn qua Facebook</a>
+          {g.email && <a class="button alt" href={`mailto:${g.email}`}>Gửi email</a>}
+        </div>
+      </div>
+      <div class="others">
+        <h3>Hội đoàn khác</h3>
+        {others.map((o) => <a class="serif" href={`/hoi-doan/${o.id}/`}>{o.name}</a>)}
+        <a class="serif" href="/hoi-doan/">Tất cả hội đoàn</a>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .top { background: var(--group); color: #fff; }
+  .top > img { height: clamp(18.75rem, 40vw, 35rem); object-position: 50% 60%; }
+  .band { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.1rem 3.5rem; padding-block: 1.9rem 3.25rem; }
+  .name { flex: 1.3 1 26rem; min-width: 0; }
+  .name .link { font-weight: 400; min-height: 2.75rem; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 2rem; }
+  .row h1 { flex: 1 1 16rem; font-size: clamp(3.1rem, 6.6vw, 5.75rem); }
+  .emblem { flex: none; width: clamp(7.25rem, 12.4vw, 10.5rem); height: auto; }
+  .motto { flex: 1 1 20rem; min-width: 0; font-size: clamp(1.5rem, 2.3vw, 1.95rem); line-height: 1.3; text-wrap: balance; }
+
+  .masses { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin-top: 1.6rem; color: var(--group); }
+  .masses .time { margin-bottom: 1.25rem; font-size: clamp(4rem, 7vw, 5.75rem); }
+  .intro { margin-top: 1.5rem; max-width: 52ch; }
+  dl { align-self: flex-start; border-top: 1px solid var(--line); }
+  dl > div { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding-block: 0.75rem; border-bottom: 1px solid var(--line); }
+  dt { flex: 0 0 9rem; font-weight: 600; }
+  dd { flex: 1 1 12.5rem; min-width: 0; overflow-wrap: anywhere; }
+
+  .divisions { padding-bottom: 5rem; }
+  .divisions .head { margin-bottom: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-weight: 600; }
+  thead th { border-bottom: 2px solid var(--group); color: var(--group); }
+
+  .news { margin-top: 1.9rem; }
+  .news article { flex: 1.35 1 26rem; }
+  .news img { height: auto; aspect-ratio: 16 / 10; }
+  .news article .small { margin-top: 1.1rem; }
+  .news h3 { margin: 0.1rem 0 0.5rem; }
+
+  .join { margin-block: 0.9rem 1.5rem; max-width: 46ch; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .main { --button: var(--group); --button-ink: #fff; }
+  .alt { --button: #e3e9ea; }
+  .others { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+  .others a { display: flex; align-items: center; min-height: 3.5rem; border-bottom: 1px solid var(--line); font-size: 1.75rem; text-decoration: none; }
+  .others a:hover { text-decoration: underline; }
+</style>

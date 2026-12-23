@@ -1,0 +1,173 @@
+---
+import { Image } from 'astro:assets';
+import lanterns from '../assets/densao.jpg';
+import bible from '../assets/giaoly.jpg';
+import crib from '../assets/hangda.jpg';
+import hero from '../assets/hero.jpg';
+import nave from '../assets/nave.jpg';
+import workshop from '../assets/xuongmoc.jpg';
+import PostItem from '../components/PostItem.astro';
+import TodayPanel from '../components/TodayPanel.astro';
+import { parish } from '../data/giao-xu.ts';
+import { groups } from '../data/hoi-doan.ts';
+import { feasts } from '../data/ngay-le.ts';
+import { featured, isSample, notices } from '../data/thong-bao.ts';
+import { requests } from '../data/toi-muon.ts';
+import Layout from '../layouts/Layout.astro';
+
+const full = [640, 960, 1360, 1800];
+const half = [400, 700, 1000, 1200];
+---
+<Layout>
+  <section class="hero">
+    <Image src={hero} alt="Nhà thờ lúc rạng đông giữa rừng cao su, hình minh họa tạm" widths={full} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="shade" aria-hidden="true"></div>
+    <div class="title">
+      <div class="wrap">
+        <h1>Giáo xứ<br />Giang Điền</h1>
+        <p>{parish.dedication}</p>
+      </div>
+    </div>
+  </section>
+
+  <TodayPanel />
+
+  <section id="toi-muon" class="wrap section cols">
+    <div>
+      <h2>Tôi muốn…</h2>
+      <p class="lead">Bấm vào việc bạn cần để biết phải chuẩn bị gì và gặp ai.</p>
+      <p class="small">Nội dung mẫu</p>
+    </div>
+    <div class="requests">
+      {requests.map((r) => (
+        <details name="toi-muon">
+          <summary class="serif">{r.title}</summary>
+          <p>{r.body}</p>
+          <p><strong>{r.action}</strong></p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section id="thong-bao" class="mist">
+    <div class="wrap section">
+      <div class="head"><h2>Thông báo</h2>{isSample && <span class="small">Nội dung mẫu</span>}</div>
+      <div class="cols">
+        <article class="wide">
+          <Image class="ratio" src={crib} alt="Hang đá Giáng Sinh, hình minh họa tạm" widths={half} sizes="(min-width: 60rem) 40rem, 100vw" />
+          <h3 class="serif large">{featured.title}</h3>
+          <p>{featured.body}</p>
+        </article>
+        <div>{notices.map((n) => <PostItem {...n} />)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nave">
+    <Image src={nave} alt="Lòng nhà thờ nhìn về cung thánh, hình minh họa tạm" widths={full} sizes="100vw" />
+    <blockquote class="wrap">
+      <p class="serif">Tất cả những ai đang vất vả mang gánh nặng nề, hãy đến cùng tôi, tôi sẽ cho nghỉ ngơi bồi dưỡng.</p>
+      <footer>Tin Mừng theo Thánh Mátthêu 11,28</footer>
+    </blockquote>
+  </section>
+
+  <section class="wrap section">
+    <h2>Những ngày lễ sắp tới</h2>
+    <ul class="feasts">
+      {feasts.map((f) => (
+        <li data-date={f.date} style={`border-color: var(--${f.color})`}>
+          <span class="time">{Number(f.date.slice(8))}/{Number(f.date.slice(5, 7))}</span>
+          <h3>{f.name}</h3>
+          <p class="muted">{f.note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap activities">
+    <div class="head"><h2>Sinh hoạt giáo xứ</h2><span class="small">Nội dung mẫu</span></div>
+    <div class="cols">
+      <article class="wide">
+        <Image src={lanterns} alt="Đèn ông sao trước nhà thờ, hình minh họa tạm" widths={half} sizes="(min-width: 60rem) 42rem, 100vw" />
+        <h3 class="serif">Các giáo khu làm đèn ông sao</h3>
+        <p>Đèn được treo quanh sân nhà thờ từ tuần cuối Mùa Vọng.</p>
+      </article>
+      <article>
+        <Image src={bible} alt="Sách và nến, hình minh họa tạm" widths={half} sizes="(min-width: 60rem) 30rem, 100vw" />
+        <h3 class="serif">Thiếu nhi kết thúc học kỳ giáo lý</h3>
+        <p>Các lớp học lại từ [NGÀY HỌC LẠI].</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="giao-xu" class="mist parish">
+    <Image src={workshop} alt="Bàn thợ mộc và hoa huệ của Thánh Giuse, hình minh họa tạm" widths={[400, 700, 1000]} sizes="(min-width: 60rem) 50vw, 100vw" />
+    <div class="text">
+      <h2>Dưới sự bảo trợ của Thánh Giuse Thợ</h2>
+      <p class="lead">Giáo xứ nhận Thánh Giuse Thợ làm bổn mạng và mừng kính ngài vào ngày 1 tháng 5.</p>
+      <p>{parish.history}</p>
+      <dl>
+        <dt>Cha xứ</dt><dd>{parish.priest}</dd>
+        <dt>Giáo khu</dt><dd>{parish.subparishes}</dd>
+        <dt>Hội đoàn</dt>
+        <dd>{groups.map((g) => <><a href={`/hoi-doan/${g.id}/`}>{g.name}</a>, </>)}<a href="/hoi-doan/">xem tất cả</a></dd>
+      </dl>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { position: relative; display: grid; background: var(--night); color: #fff; }
+  .hero > * { grid-area: 1 / 1; }
+  .hero img { height: clamp(35rem, 58.8vw, 50rem); object-position: 68% 40%; }
+  .shade { background: linear-gradient(90deg, rgb(12 27 34 / 0.62), rgb(12 27 34 / 0) 56%); }
+  .title { position: relative; align-self: end; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
+  .title p { margin-top: 0.6rem; font-size: 1.25rem; }
+  h1 { letter-spacing: -0.01em; }
+  @media (max-width: 40rem) {
+    .hero > .title { grid-area: 2 / 1; margin-top: -1rem; }
+    .hero > .shade { display: none; }
+    .hero img { height: 34rem; }
+  }
+
+  .lead { margin-block: 0.9rem 0.5rem; max-width: 34ch; }
+  #toi-muon { padding-block: 6.5rem 6rem; }
+  .requests { flex: 2.4 1 30rem; border-bottom: 1px solid var(--line-strong); }
+  details { border-top: 1px solid var(--line-strong); }
+  details p { max-width: 52ch; margin-bottom: 0.5rem; }
+  details p:last-child { margin-bottom: 1.4rem; }
+  details strong { font-weight: 600; }
+  summary { padding-block: 1rem; font-size: 1.75rem; line-height: 1.25; cursor: pointer; }
+
+  .cols > .wide { flex: 1.35 1 26rem; }
+  .ratio { height: auto; aspect-ratio: 4 / 3; }
+  article h3.serif { margin: 1.2rem 0 0.4rem; }
+
+  .nave { background: #0d171c; color: #fff; }
+  .nave img { height: clamp(26rem, 50vw, 45rem); }
+  blockquote { padding-block: 2.25rem 4.5rem; text-align: center; }
+  blockquote p { max-width: 26em; margin-inline: auto; font-size: clamp(1.75rem, 3.2vw, 2.6rem); line-height: 1.3; text-wrap: balance; }
+  blockquote footer { margin-top: 0.9rem; color: #d8dee0; }
+
+  .feasts { display: flex; flex-wrap: wrap; gap: 2rem 1.75rem; margin-top: 2rem; }
+  .feasts li { flex: 1 1 11.25rem; min-width: 0; border-top: 3px solid; padding-top: 1rem; }
+  .feasts .time { font-size: 2.75rem; }
+  .feasts h3 { margin-top: 0.75rem; }
+
+  .activities { padding-bottom: 6.5rem; }
+  .activities .cols { column-gap: 1.75rem; }
+  .activities img { height: clamp(16rem, 32vw, 27.5rem); }
+
+  .parish { display: flex; flex-wrap: wrap; }
+  .parish > img { flex: 1 1 24rem; min-width: 0; height: auto; min-height: 26rem; max-height: 47rem; }
+  .text { flex: 1.15 1 26rem; min-width: 0; padding: clamp(3rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 5.5rem); }
+  .text .lead { max-width: 52ch; margin-block: 1.4rem 1rem; font-size: 1.25rem; }
+  .text dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 1.5rem; margin-top: 1.75rem; }
+  .text dt { font-weight: 600; }
+</style>
+
+<script>
+  import { isoDate, toVietnam } from '../lib/lich.ts';
+  const today = isoDate(toVietnam(new Date()));
+  for (const el of document.querySelectorAll<HTMLElement>('[data-date]')) el.hidden = el.dataset.date! < today;
+</script>

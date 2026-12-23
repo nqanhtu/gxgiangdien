@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { groups, otherGroups } from '../../data/hoi-doan.ts';
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="Hội đoàn" description="Các hội đoàn của Giáo xứ Giang Điền: giờ sinh hoạt và người liên hệ.">
+  <section class="wrap top">
+    <h1>Hội đoàn</h1>
+    <p class="lead">Tìm nhóm phù hợp với bạn, xem giờ sinh hoạt và người để liên hệ.</p>
+    <div class="cards">
+      {groups.map((g) => (
+        <article style={`background: ${g.color}`}>
+          <Image src={g.image} alt={g.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" loading="eager" />
+          <div>
+            <h2>{g.name}</h2>
+            <p>{g.summary}</p>
+            <a class="link" href={`/hoi-doan/${g.id}/`}>Vào trang {g.name}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="mist">
+    <div class="wrap section">
+      <div class="head"><h2>Các hội đoàn khác</h2><span class="small">Tên gợi ý, chờ giáo xứ gửi danh sách</span></div>
+      <ul>{otherGroups.map((g) => <li><h3 class="serif">{g.name}</h3><p class="muted">{g.note}</p></li>)}</ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .top { padding-block: 3.75rem 4.5rem; }
+  .lead { margin-block: 0.9rem 2.25rem; max-width: 54ch; font-size: 1.25rem; }
+  .cards { display: flex; flex-wrap: wrap; gap: 1.75rem; }
+  article { flex: 1 1 26rem; min-width: 0; color: #fff; }
+  article img { height: clamp(15rem, 27vw, 23rem); object-position: 50% 60%; }
+  article div { padding: 1.5rem clamp(1.4rem, 2.6vw, 2.1rem) 1.6rem; }
+  article p { margin-block: 0.5rem 0.9rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+  li { flex: 1 1 18.75rem; min-width: 0; padding-block: 1rem 0.75rem; border-top: 1px solid var(--line-strong); }
+</style>

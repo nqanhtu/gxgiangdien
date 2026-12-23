@@ -1,0 +1,14 @@
+---
+interface Props { date: string; title: string; body: string }
+const { date, title, body } = Astro.props;
+---
+<article>
+  <p class="small">{date}</p>
+  <h3 class="serif">{title}</h3>
+  <p>{body}</p>
+</article>
+
+<style>
+  article { padding-block: 1.25rem; border-top: 1px solid var(--line-strong); }
+  h3 { margin: 0.1rem 0 0.25rem; }
+</style>

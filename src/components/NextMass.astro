@@ -1,0 +1,47 @@
+---
+// Lễ kế tiếp tính trên máy người xem, vì trang được dựng sẵn từ trước.
+interface Props { variant: 'panel' | 'line' }
+const { variant } = Astro.props;
+---
+<div data-next-mass class={variant}>
+  {variant === 'panel' ? (
+    <>
+      <p>Thánh lễ kế tiếp</p>
+      <p class="time" data-time>&nbsp;</p>
+      <p class="when"><span data-day></span>, <span data-left></span></p>
+    </>
+  ) : (
+    <p>Lễ kế tiếp: <strong><span data-day></span>, <span data-time></span></strong>, <span data-left></span></p>
+  )}
+  <p><span data-name></span>, tại <span data-place></span></p>
+  <p class="warn" data-warn hidden>Giờ lễ hôm nay có thể khác ngày thường. Xin xem thông báo.</p>
+  <noscript><style>[data-next-mass] { display: none; }</style></noscript>
+</div>
+
+<style>
+  .panel .time { font-size: clamp(5rem, 8.4vw, 7rem); min-height: 1em; }
+  .panel .when { margin-top: 1.4rem; font-size: 1.25rem; }
+  .panel .warn { margin-top: 0.9rem; font-size: 1rem; font-weight: 600; color: var(--season); }
+  .line { font-size: 1.25rem; }
+  .line strong { font-weight: 600; }
+  .line .warn { color: var(--gold); }
+</style>
+
+<script>
+  import { formatLeft, isUncertain, nextMass } from '../lib/lich.ts';
+
+  function update() {
+    const now = new Date();
+    const { mass, day, minutesLeft } = nextMass(now);
+    const values = { time: mass.time, day, left: formatLeft(minutesLeft), name: mass.name, place: mass.place };
+    for (const root of document.querySelectorAll('[data-next-mass]')) {
+      for (const [key, value] of Object.entries(values)) {
+        const el = root.querySelector(`[data-${key}]`);
+        if (el && el.textContent !== value) el.textContent = value;
+      }
+      root.querySelector<HTMLElement>('[data-warn]')!.hidden = !isUncertain(now);
+    }
+  }
+  update();
+  setInterval(update, 30_000);
+</script>

@@ -1,0 +1,57 @@
+:root {
+  --ink: #13262f;
+  --muted: #4a5c64;
+  --line: #d3dadc;
+  --line-strong: #a9b6ba;
+  --mist: #edf1f1;
+  --night: #0c1b22;
+  --gold: #e3be7b;
+
+  --vong: #5b3a7a;
+  --chay: #5b3a7a;
+  --giang-sinh: #7f5a14;
+  --phuc-sinh: #7f5a14;
+  --thuong-nien: #2f6b4f;
+  /* Màu nhấn theo mùa phụng vụ, script ở Layout đổi khi mở trang */
+  --season: var(--thuong-nien);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--font-noi-dung);
+}
+h1, h2, h3, p, dl, dd, ul, blockquote { margin: 0; }
+ul { list-style: none; padding: 0; }
+img { display: block; width: 100%; object-fit: cover; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #b98a3c; outline-offset: 3px; }
+
+h1, h2, .serif { font-family: var(--font-tieu-de); font-weight: 500; }
+h1 { font-size: clamp(3.2rem, 7.4vw, 6.5rem); line-height: 1; }
+h2 { font-size: clamp(2.1rem, 3.8vw, 3.1rem); line-height: 1.15; text-wrap: balance; }
+h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+h3.serif { font-size: 1.7rem; font-weight: 500; line-height: 1.25; }
+h3.serif.large { font-size: 2.35rem; line-height: 1.18; }
+
+.wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: 1.5rem; }
+.section { padding-block: 4.75rem 5.25rem; }
+.mist { background: var(--mist); }
+.cols { display: flex; flex-wrap: wrap; gap: 2.5rem 3.75rem; }
+.cols > * { flex: 1 1 22rem; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.25rem; margin-bottom: 1.9rem; }
+.small { font-size: 1rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.time { font-family: var(--font-tieu-de); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
+.button {
+  display: inline-flex; align-items: center; min-height: 3.1rem; padding-inline: 1.5rem;
+  background: var(--button, #fff); color: var(--button-ink, var(--ink));
+  font-weight: 600; text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+.link { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

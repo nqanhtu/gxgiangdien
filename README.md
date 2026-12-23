@@ -1,0 +1,40 @@
+# Website Giáo xứ Giang Điền
+
+Trang tĩnh dựng bằng [Astro](https://docs.astro.build/). Dữ liệu viết sẵn trong `src/data`, chưa dùng CMS.
+
+## Chạy
+
+Cần Node 22.23.4 trở lên (bản chẵn).
+
+```bash
+npm install
+npm run dev
+```
+
+| Lệnh | Việc |
+|---|---|
+| `npm run dev` | Mở trang ở `http://localhost:4321` |
+| `npm run build` | Dựng ra `dist/` |
+| `npm run check` | Kiểm tra kiểu dữ liệu |
+| `npm test` | Test phần tính giờ lễ và mùa phụng vụ |
+| `npm run cho-trong` | Liệt kê các chỗ `[CÒN THIẾU]` phải điền trước khi lên mạng |
+
+## Sửa nội dung
+
+| Muốn sửa | Tệp |
+|---|---|
+| Giờ lễ, giờ lễ riêng (Giáng Sinh, Tết), ba nơi cử hành | `src/data/gio-le.ts` |
+| Địa chỉ, điện thoại, cha xứ, giờ giải tội | `src/data/giao-xu.ts` |
+| Thông báo (đang là mẫu) | `src/data/thong-bao.ts` |
+| Mục "Tôi muốn…" (đang là mẫu, cần cha xứ duyệt) | `src/data/toi-muon.ts` |
+| Hội đoàn và chuyên trang | `src/data/hoi-doan.ts` |
+| Các ngày lễ trên trang chủ | `src/data/ngay-le.ts` |
+
+Thêm một mục vào `groups` trong `hoi-doan.ts` là có trang `/hoi-doan/<id>/`.
+
+Khi có giờ lễ riêng, thay `masses: null` bằng **toàn bộ** các lễ trong ngày đó. Đồng hồ "Thánh lễ kế tiếp" sẽ theo lịch này.
+
+## Ghi chú
+
+- Lễ kế tiếp và mùa phụng vụ tính trên máy người xem, theo giờ Việt Nam. Mùa tính từ ngày Phục Sinh nên không phải sửa hằng năm; `ngay-le.ts` và `specialDays` thì phải cập nhật.
+- Hình trong `src/assets` là hình vẽ tạm, trừ `huyhieu.png` là huy hiệu Xứ Đoàn Truyền Tin. Thay ảnh thật cùng tên tệp là được, nhớ sửa phần mô tả `alt`.

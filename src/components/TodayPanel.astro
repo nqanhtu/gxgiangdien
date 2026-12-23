@@ -1,0 +1,92 @@
+---
+import { parish } from '../data/giao-xu.ts';
+import { weekGroups } from '../data/gio-le.ts';
+import MassList from './MassList.astro';
+import NextMass from './NextMass.astro';
+
+const [weekday, saturday, sunday] = weekGroups;
+const tabs = ['Giờ lễ', 'Giải tội', 'Văn phòng'];
+---
+<section class="wrap" aria-label="Hôm nay">
+  <div class="panel">
+    <div class="today">
+      <h2><span data-today>Hôm nay</span></h2>
+      <p class="season" data-season>&nbsp;</p>
+      <NextMass variant="panel" />
+    </div>
+    <div class="info">
+      <div class="tabs" role="tablist" aria-label="Thông tin nhanh">
+        {tabs.map((t, i) => (
+          <button type="button" role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t}</button>
+        ))}
+      </div>
+      <div role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+        <div class="week">
+          <div><MassList {...weekday} /><MassList {...saturday} /></div>
+          <MassList {...sunday} />
+        </div>
+      </div>
+      <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+        <dl>
+          <div><dt>Giờ giải tội</dt><dd>{parish.confession}</dd></div>
+          <div><dt>Giờ khác</dt><dd>Hẹn với cha xứ</dd></div>
+        </dl>
+      </div>
+      <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+        <dl>
+          <div><dt>Mở cửa</dt><dd>{parish.officeHours}</dd></div>
+          <div><dt>Điện thoại</dt><dd>{parish.officePhone}</dd></div>
+          <div><dt>Xức dầu, khẩn cấp</dt><dd>{parish.emergencyPhone}</dd></div>
+        </dl>
+      </div>
+      <p class="small">Giờ ghi là giờ chuông II. <a href="/gio-le/">Xem trang Giờ lễ</a></p>
+    </div>
+  </div>
+</section>
+<noscript><style is:inline>[role='tabpanel'][hidden] { display: block; } [role='tablist'] { display: none; }</style></noscript>
+
+<style>
+  section { position: relative; margin-top: -3.5rem; }
+  .panel { display: flex; flex-wrap: wrap; background: #fff; border-top: 5px solid var(--season); box-shadow: 0 14px 40px rgb(12 27 34 / 0.14); }
+  .today { flex: 1 1 21rem; min-width: 0; padding: clamp(1.5rem, 3.4vw, 2.75rem); background: var(--mist); }
+  .today h2 { font: 600 1.2rem/1.6 var(--font-noi-dung); }
+  .season { margin-bottom: 1.6rem; color: var(--season); font-weight: 600; }
+  .info { flex: 1.6 1 29rem; min-width: 0; padding: clamp(1.1rem, 2.6vw, 2.1rem) clamp(1.5rem, 3.4vw, 2.75rem) 2rem; }
+  .tabs { display: flex; flex-wrap: wrap; column-gap: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 0.4rem; }
+  button { min-height: 3rem; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  button[aria-selected='true'] { border-bottom-color: var(--season); }
+  .week { display: flex; flex-wrap: wrap; column-gap: 2.5rem; }
+  .week > :global(*) { flex: 1 1 14rem; min-width: 0; }
+  dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+  dd { font-weight: 600; }
+  .small { margin-top: 1rem; }
+</style>
+
+<script>
+  import { dayNames } from '../data/gio-le.ts';
+  import { toVietnam } from '../lib/lich.ts';
+
+  const d = toVietnam(new Date());
+  document.querySelector('[data-today]')!.textContent =
+    `Hôm nay, ${dayNames[d.getUTCDay()].replace('Thứ', 'thứ')} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
+
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  function select(tab: HTMLButtonElement) {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    }
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+</script>

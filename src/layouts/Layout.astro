@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { parish } from '../data/giao-xu.ts';
+
+interface Props { title?: string; description?: string }
+const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${parish.name}, ${parish.diocese}.` } = Astro.props;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title ? `${title} | ${parish.name}` : parish.name}</title>
+    <meta name="description" content={description} />
+    <Font cssVariable="--font-tieu-de" preload />
+    <Font cssVariable="--font-noi-dung" />
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <Footer />
+    <script>
+      import { seasonNames, seasonOf } from '../lib/lich.ts';
+      const season = seasonOf(new Date());
+      document.documentElement.style.setProperty('--season', `var(--${season})`);
+      for (const el of document.querySelectorAll('[data-season]')) el.textContent = seasonNames[season];
+    </script>
+  </body>
+</html>
