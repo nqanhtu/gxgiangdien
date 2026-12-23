@@ -5,6 +5,8 @@
   --line-strong: #a9b6ba;
   --mist: #edf1f1;
   --night: #0c1b22;
+  /* Nền đầu trang và chân trang */
+  --band: var(--ink);
   --gold: #e3be7b;
 
   --vong: #5b3a7a;
@@ -12,7 +14,7 @@
   --giang-sinh: #7f5a14;
   --phuc-sinh: #7f5a14;
   --thuong-nien: #2f6b4f;
-  /* Màu nhấn theo mùa phụng vụ, script ở Layout đổi khi mở trang */
+  /* Màu nhấn theo mùa phụng vụ, đổi trong src/data/giao-dien.ts */
   --season: var(--thuong-nien);
 }
 

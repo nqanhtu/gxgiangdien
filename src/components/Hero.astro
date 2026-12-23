@@ -6,6 +6,9 @@ import leavesRight from '../assets/hero-la-phai.webp';
 import leavesLeft from '../assets/hero-la-trai.webp';
 import scene from '../assets/hero.jpg';
 import { parish } from '../data/giao-xu.ts';
+import guide from '../assets/giang-sinh/sao-dan-duong.svg?url';
+import starsA from '../assets/giang-sinh/sao-a.svg?url';
+import starsB from '../assets/giang-sinh/sao-b.svg?url';
 import TodayWidget from './TodayWidget.astro';
 
 const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loading: 'eager' as const };
@@ -17,6 +20,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
     <Image class="leaves right" src={leavesRight} {...layer} />
     <div class="night"></div>
     <div class="ground"></div>
+    {[starsA, starsB, guide].map((src, i) => <img class:list={["star", `star-${i}`]} src={src} alt="" width="1800" height="1000" />)}
     <Image class="lights" src={lights} {...layer} />
   </div>
   <div class="shade"></div>
@@ -36,7 +40,6 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   try {
     if (sessionStorage.getItem('dawn')) document.getElementById('hero').dataset.seen = '';
     sessionStorage.setItem('dawn', '1');
-    if (localStorage.getItem('motion') === 'off') document.documentElement.dataset.motion = 'off';
   } catch {}
 </script>
 
@@ -46,10 +49,19 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   .scene { display: grid; height: var(--h); overflow: hidden; }
   .scene img { height: var(--h); object-position: 75% 60%; }
   .night { background: linear-gradient(#0a1424, #1a2a44); mix-blend-mode: multiply; opacity: 0; }
+  .star { display: none; }
+  /* Đêm Giáng Sinh: trời khuya, sao lấp lánh, một ngôi sao dẫn đường trên mái nhà thờ */
+  :global([data-theme='giang-sinh']) .star { display: block; position: relative; }
+  :global([data-theme='giang-sinh']) .lights { position: relative; }
+  :global([data-theme='giang-sinh']) .night { opacity: 0.84; background: linear-gradient(#0d1a3a, #24335c 45%, #5b5470); }
+  :global([data-theme='giang-sinh']) .lights { filter: brightness(1.12) saturate(1.1); }
+  :global([data-theme='giang-sinh']) button { margin-top: 5rem; }
+  :global([data-theme='chay']) .scene { filter: saturate(0.7); }
   .ground { background: linear-gradient(rgb(11 26 34 / 0) 70%, rgb(11 26 34 / 0.5) 88%, rgb(11 26 34 / 0.97)); }
   .shade { background: linear-gradient(90deg, rgb(12 27 34 / 0.72), rgb(12 27 34 / 0.45) 30%, rgb(12 27 34 / 0) 44%); }
   .title { position: relative; align-self: end; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
   .today { position: relative; align-self: start; padding-top: clamp(1.5rem, 3.4vw, 3rem); }
+  :global([data-theme='giang-sinh']) .today { padding-top: 4.75rem; }
   .title p { margin-top: 0.6rem; font-size: 1.25rem; }
   h1 { font-size: clamp(3.2rem, 6.4vw, 5.6rem); letter-spacing: -0.01em; }
 
@@ -62,11 +74,20 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   button[hidden], .play, [aria-pressed='true'] .pause { display: none; }
   [aria-pressed='true'] .play { display: inline; }
 
-  @media (max-width: 60rem) {
+  @media (min-width: 75.01rem) {
+    /* Khung đếm ngược cao hơn, cần thêm chỗ phía trên tên giáo xứ */
+    .hero:has(:global([data-counting])) { --h: 50rem; }
+  }
+  @media (max-width: 75rem) {
     .hero { --h: clamp(30rem, 62vw, 36rem); }
     .scene img { object-position: 84% 50%; }
-    .hero > .today { grid-area: 2 / 1; margin-top: -3rem; padding: 0; }
+    .hero > .today.today { grid-area: 2 / 1; margin-top: -3rem; padding: 0; }
     .hero > .title { grid-area: 3 / 1; margin-top: 1.75rem; }
+  }
+  @media (min-width: 48rem) and (max-width: 75rem) {
+    .hero { grid-template-columns: auto minmax(0, 1fr); }
+    .hero > :not(.today, .title) { grid-column: 1 / -1; }
+    .hero > .title { grid-area: 2 / 2; }
     .hero > .shade { display: none; }
   }
 
@@ -74,11 +95,17 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
     .night { animation: dawn 4.5s cubic-bezier(0.4, 0, 0.3, 1) backwards; }
     .lights { animation: lit 1.8s 0.7s ease-out backwards; }
     .hero[data-seen] .night, .hero[data-seen] .lights { animation: none; }
+    .star-0, .star-1 { animation: shine 3.4s ease-in-out infinite alternate; }
+    .star-1 { animation-delay: -3.4s; }
+    .star-2 { transform-origin: 62.2% 17%; animation: guide 4s ease-in-out infinite alternate; }
+    :global([data-motion='off']) .star { animation-play-state: paused; }
     .leaves { will-change: transform; animation: sway 7s ease-in-out infinite alternate; }
     .left { transform-origin: 4% 96%; }
     .right { transform-origin: 98% 96%; animation-duration: 9s; animation-delay: -4s; }
     :global([data-motion='off']) .leaves { animation-play-state: paused; }
   }
+  @keyframes shine { from { opacity: 0.35; } }
+  @keyframes guide { from { opacity: 0.7; } }
   @keyframes dawn { from { opacity: 0.9; } }
   @keyframes lit { from { opacity: 0; } }
   /* Phóng nhẹ để mép ảnh không lộ ra khi lá nghiêng */

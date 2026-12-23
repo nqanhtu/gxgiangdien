@@ -70,13 +70,13 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
 </Layout>
 
 <style>
-  .top { background: #0d171c; color: #fff; }
+  .top { background: var(--night); color: #fff; }
   .top img { height: clamp(18.75rem, 32vw, 28.75rem); object-position: 50% 42%; }
   .top .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; padding-block: 1.4rem 3rem; }
   .days { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.6rem; }
   button { flex: 1 1 8rem; min-height: 4.25rem; border: 1px solid #8a9a9f; background: #fff; color: var(--ink); font: inherit; font-weight: 600; line-height: 1.3; cursor: pointer; }
   button:hover { background: var(--mist); }
-  button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  button[aria-pressed='true'] { background: var(--band); color: #fff; }
   @media (prefers-reduced-motion: no-preference) { button { transition: background-color 0.2s ease, color 0.2s ease; } }
   button span { display: block; font-size: 1rem; font-weight: 400; }
   .result { margin-top: 1.25rem; padding: clamp(1.5rem, 3.4vw, 2.75rem); background: var(--mist); border-top: 5px solid var(--season); }

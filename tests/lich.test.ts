@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { baptismOfTheLord, easter, formatLeft, isoDate, isUncertain, minutesOf, nextMass, ordinaryDays, seasonOf } from '../src/lib/lich.ts';
+import { baptismOfTheLord, easter, formatLeft, isoDate, isUncertain, minutesOf, nextCountdown, nextMass, ordinaryDays, seasonOf, themeCalendar, themeOf } from '../src/lib/lich.ts';
 import { specialDays, weekly } from '../src/data/gio-le.ts';
 
 const vn = (s: string) => new Date(`${s}+07:00`);
@@ -79,4 +79,26 @@ test('lịch thường bỏ những ngày đã có giờ lễ riêng', () => {
   assert.equal(at('2026-12-22T12:00'), 'Thứ Hai đến thứ Tư');
   assert.equal(at('2026-12-24T12:00', [5]), '');
   assert.equal(at('2027-02-05T12:00', [6]), 'Thứ Bảy');
+});
+
+test('đếm ngược tới Lễ Vọng Giáng Sinh', () => {
+  const left = (s: string) => {
+    const c = nextCountdown(vn(s));
+    return c && (c.at - vn(s).getTime()) / 60_000;
+  };
+  assert.equal(left('2026-12-15T19:59'), undefined);
+  assert.equal(left('2026-12-24T02:00'), 18 * 60);
+  assert.equal(left('2026-12-24T19:59'), 1);
+  assert.equal(left('2026-12-24T20:00'), undefined);
+});
+
+test('giao diện theo mùa', () => {
+  assert.equal(themeOf(vn('2026-12-23T23:59')), 'vong');
+  assert.equal(themeOf(vn('2026-12-24T00:00')), 'giang-sinh');
+  assert.equal(seasonOf(vn('2026-12-24T16:59')), 'vong');
+  assert.equal(seasonOf(vn('2026-12-24T17:00')), 'giang-sinh');
+  assert.deepEqual(themeCalendar(vn('2026-12-24T02:00'), 200), [
+    ['2026-12-24', 'giang-sinh'], ['2027-01-11', 'thuong-nien'], ['2027-02-05', 'tet'], ['2027-02-10', 'chay'], ['2027-03-28', 'phuc-sinh'],
+    ['2027-05-01', 'bon-mang'], ['2027-05-02', 'phuc-sinh'], ['2027-05-17', 'thuong-nien'],
+  ]);
 });

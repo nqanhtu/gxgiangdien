@@ -1,23 +1,111 @@
 ---
 import NextMass from './NextMass.astro';
+const units = ['ngày', 'giờ', 'phút', 'giây'];
 ---
 <section class="widget" aria-label="Hôm nay" data-today-widget>
   <h2><span data-today>Hôm nay</span><span class="season" data-season>&nbsp;</span></h2>
-  <NextMass variant="widget" />
+  <div class="count" data-count hidden>
+    <p class="label">Còn tới <span data-count-name></span><b data-count-when></b></p>
+    <div class="clock" role="timer" aria-live="off" data-clock>
+      {units.map((u) => <div class="unit" aria-hidden="true"><span class="num time"><span class="digit"><b>0</b></span><span class="digit"><b>0</b></span></span><span>{u}</span></div>)}
+    </div>
+    <div class="road" aria-hidden="true"><svg width="22" height="22" viewBox="-11 -11 22 22"><path d="M0-11Q1.500-1.500 11 0 1.500 1.500 0 11-1.500 1.500-11 0-1.500-1.500 0-11Z" fill="currentColor"></path></svg></div>
+  </div>
+  <div class="next" data-next><NextMass variant="widget" /><NextMass variant="line" /></div>
   <noscript><style is:inline>[data-today-widget] { display: none; }</style></noscript>
 </section>
 
 <style>
-  .widget { width: min(100%, 27rem); padding: 1rem 1.4rem 1.2rem; background: #fff; color: var(--ink); border-top: 5px solid var(--season); box-shadow: 0 14px 40px rgb(12 27 34 / 0.3); }
-  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); font: 600 1.0625rem/1.6 var(--font-noi-dung); }
-  .season { color: var(--season); }
+  .widget {
+    --accent: var(--season); --rule: var(--line);
+    width: min(100%, 27rem); padding: 1rem 1.4rem 1.2rem; background: #fff; color: var(--ink);
+    border-top: 5px solid var(--season); box-shadow: 0 14px 40px rgb(12 27 34 / 0.3);
+  }
+  :global([data-theme='giang-sinh']) .widget {
+    --accent: #f3cf8c; --rule: rgb(243 207 140 / 0.35);
+    background: linear-gradient(160deg, #5a1522, #35091a); color: #fff; border-top-color: #d9a441;
+  }
+  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); font: 600 1.0625rem/1.6 var(--font-noi-dung); }
+  .season, .label span { color: var(--accent); }
+  .count { padding-top: 0.8rem; }
+  .label { font-weight: 600; }
+  .label b { font-weight: inherit; }
+  .clock { display: flex; gap: clamp(0.9rem, 4vw, 1.5rem); margin-top: 0.5rem; }
+  .unit { display: grid; justify-items: center; font-size: 1rem; line-height: 1.5; }
+  .unit[hidden] { display: none; }
+  .num { display: flex; color: var(--accent); font-size: clamp(3.5rem, 5vw, 4.4rem); }
+  .digit { display: grid; width: 0.52em; height: 1em; overflow: clip; overflow-clip-margin: 0.05em; }
+  .digit b { grid-area: 1 / 1; font-weight: inherit; text-align: center; }
+  /* Ngôi sao đi dần tới hết đường trong 24 giờ cuối */
+  .road { --p: 0; position: relative; height: 22px; margin-top: 0.4rem; color: var(--accent); }
+  .road::before, .road::after { content: ''; position: absolute; top: 10px; left: 0; height: 2px; width: 100%; background: var(--rule); }
+  .road::after { width: calc(var(--p) * 100%); background: var(--accent); }
+  .road svg { position: absolute; z-index: 1; left: calc(var(--p) * (100% - 22px)); }
+  .next :global(.line) { display: none; font-size: 1.0625rem; line-height: 1.5; }
+  [data-counting] .next { margin-top: 0.6rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); }
+  [data-counting] .next :global(.line) { display: block; }
+  [data-counting] .next :global(.widget) { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .road svg { animation: beat 2s ease-in-out infinite alternate; }
+    :global([data-motion='off']) .road svg { animation-play-state: paused; }
+  }
+  @keyframes beat { from { scale: 0.75; opacity: 0.8; } to { scale: 1.15; } }
 </style>
 
 <script>
   import { dayNames } from '../data/gio-le.ts';
-  import { toVietnam } from '../lib/lich.ts';
+  import { nextCountdown, nextMass, toVietnam } from '../lib/lich.ts';
 
-  const d = toVietnam(new Date());
-  document.querySelector('[data-today]')!.textContent =
-    `Hôm nay, ${dayNames[d.getUTCDay()].replace('Thứ', 'thứ')} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
+  const widget = document.querySelector<HTMLElement>('[data-today-widget]')!;
+  const find = (name: string) => widget.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const units = [...widget.querySelectorAll<HTMLElement>('.unit')];
+  const digits = [...widget.querySelectorAll<HTMLElement>('.digit')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** Chữ số cũ trôi xuống, chữ số mới rơi vào thay */
+  function roll(digit: HTMLElement, value: string, animate: boolean) {
+    const old = digit.lastElementChild as HTMLElement;
+    if (old.textContent === value) return;
+    const next = old.cloneNode() as HTMLElement;
+    next.textContent = value;
+    digit.replaceChildren(...(animate ? [old, next] : [next]));
+    if (!animate) return;
+    const timing = { duration: 420, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' };
+    next.animate([{ transform: 'translateY(-85%)', opacity: 0 }, {}], timing);
+    old.animate([{}, { transform: 'translateY(85%)', opacity: 0 }], { ...timing, fill: 'forwards' }).onfinish = () => old.remove();
+  }
+
+  let first = true;
+  function tick() {
+    const now = new Date();
+    const d = toVietnam(now);
+    const today = `Hôm nay, ${dayNames[d.getUTCDay()].replace('Thứ', 'thứ')} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
+    if (find('today').textContent !== today) find('today').textContent = today;
+
+    const target = nextCountdown(now);
+    find('count').hidden = !target;
+    widget.toggleAttribute('data-counting', Boolean(target));
+    // Lễ kế tiếp chính là lễ đang đếm thì không nhắc lại
+    find('next').hidden = target !== undefined && nextMass(now).mass === target.mass;
+    if (target) {
+      const left = Math.ceil((target.at - now.getTime()) / 1000);
+      const parts = [Math.floor(left / 86_400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+      units[0].hidden = parts[0] === 0;
+      const animate = !first && !still.matches && document.documentElement.dataset.motion !== 'off';
+      parts.map((p) => String(p).padStart(2, '0')).join('').split('').forEach((v, i) => roll(digits[i], v, animate));
+      widget.querySelector<HTMLElement>('.road')!.style.setProperty('--p', String(Math.max(0, 1 - left / 86_400)));
+
+      const label = `Còn ${parts[0] ? `${parts[0]} ngày ` : ''}${parts[1]} giờ ${parts[2]} phút`;
+      if (find('clock').ariaLabel !== label) find('clock').ariaLabel = label;
+      const t = toVietnam(new Date(target.at));
+      const when = `, ${target.mass.time}${t.getUTCDate() === d.getUTCDate() ? '' : ` ngày ${t.getUTCDate()}/${t.getUTCMonth() + 1}`}`;
+      if (find('count-when').textContent !== when) {
+        find('count-name').textContent = target.mass.countdown!;
+        find('count-when').textContent = when;
+      }
+    }
+    first = false;
+    setTimeout(tick, 1000 - (Date.now() % 1000));
+  }
+  tick();
 </script>

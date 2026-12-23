@@ -4,9 +4,16 @@ import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { allowSearch, parish } from '../data/giao-xu.ts';
+import { themes as looks, type Theme } from '../data/giao-dien.ts';
+import { themeCalendar } from '../lib/lich.ts';
 
 interface Props { title?: string; description?: string }
 const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${parish.name}, ${parish.deanery}, ${parish.diocese}.` } = Astro.props;
+const themes = themeCalendar(new Date());
+const themeIds = Object.keys(looks);
+const themeCss = Object.entries<Theme>(looks)
+  .map(([id, { band, mist, season, more }]) => `:root[data-theme='${id}']{${Object.entries({ band, mist, season, ...more }).map(([k, v]) => `--${k}:${v}`).join(';')}}`)
+  .join('');
 ---
 <!doctype html>
 <html lang="vi">
@@ -17,6 +24,14 @@ const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${pa
     <title>{title ? `${title} | ${parish.name}` : parish.name}</title>
     <meta name="description" content={description} />
     {!allowSearch && <meta name="robots" content="noindex" />}
+    <style is:inline set:html={themeCss}></style>
+    <script is:inline define:vars={{ themes, themeIds }}>
+      const today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+      const wanted = new URLSearchParams(location.search).get('mua');
+      const now = themes.filter(([from]) => from <= today).at(-1) ?? themes[0];
+      document.documentElement.dataset.theme = themeIds.includes(wanted) ? wanted : now[1];
+      try { if (localStorage.getItem('motion') === 'off') document.documentElement.dataset.motion = 'off'; } catch {}
+    </script>
     <Font cssVariable="--font-tieu-de" preload />
     <Font cssVariable="--font-noi-dung" />
   </head>
@@ -27,7 +42,6 @@ const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${pa
     <script>
       import { seasonNames, seasonOf } from '../lib/lich.ts';
       const season = seasonOf(new Date());
-      document.documentElement.style.setProperty('--season', `var(--${season})`);
       for (const el of document.querySelectorAll('[data-season]')) el.textContent = seasonNames[season];
     </script>
   </body>

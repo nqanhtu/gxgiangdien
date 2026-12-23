@@ -22,12 +22,12 @@ const { variant } = Astro.props;
 </div>
 
 <style>
-  .widget { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.25rem; padding-top: 0.8rem; }
+  .widget { color: inherit; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.25rem; padding-top: 0.8rem; }
   .widget .time { flex: none; font-size: clamp(3.75rem, 5vw, 4.5rem); }
   .widget > div { flex: 1 1 10rem; min-width: 0; line-height: 1.45; }
   .widget .label { flex-basis: 100%; font-weight: 600; }
   .at { white-space: nowrap; }
-  .widget .warn { flex-basis: 100%; font-size: 1rem; font-weight: 600; color: var(--season); }
+  .widget .warn { flex-basis: 100%; font-size: 1rem; font-weight: 600; color: var(--accent, var(--season)); }
   .line { font-size: 1.25rem; }
   .line strong { font-weight: 600; }
   .line .warn { color: var(--gold); }

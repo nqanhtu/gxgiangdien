@@ -4,6 +4,8 @@ export interface Mass {
   time: string;
   name: string;
   place: string;
+  /** Có tên này thì trang chủ đếm ngược tới giờ lễ, bắt đầu trước chín ngày */
+  countdown?: string;
 }
 
 export interface SpecialDay {
@@ -57,7 +59,7 @@ export const specialDays: SpecialDay[] = [
     name: 'Vọng Giáng Sinh',
     masses: [
       { time: '4g30', name: 'Lễ sáng', place: CHURCH },
-      { time: '20g00', name: 'Canh thức và lễ đêm Giáng Sinh', place: CHURCH },
+      { time: '20g00', name: 'Canh thức và lễ đêm Giáng Sinh', place: CHURCH, countdown: 'Lễ Vọng Giáng Sinh' },
     ],
   },
   {

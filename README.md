@@ -28,11 +28,16 @@ npm run dev
 | Thông báo | `src/data/thong-bao.ts` |
 | Mục "Tôi muốn…" (đang là mẫu nên ẩn, bật bằng `approved` trong `giao-xu.ts`) | `src/data/toi-muon.ts` |
 | Hội đoàn và chuyên trang | `src/data/hoi-doan.ts` |
+| Giao diện theo mùa và theo dịp (màu, ngày đổi) | `src/data/giao-dien.ts` |
 | Các ngày lễ trên trang chủ | `src/data/ngay-le.ts` |
 
 Thêm một mục vào `groups` trong `hoi-doan.ts` là có trang `/hoi-doan/<id>/`.
 
 Khi có giờ lễ riêng, thay `masses: null` bằng **toàn bộ** các lễ trong ngày đó. Giờ này thay hẳn lịch thường của ngày đó ở đồng hồ "Thánh lễ kế tiếp", bảng giờ lễ và phần chọn ngày. Nhớ sửa cả chương trình trong `thong-bao.ts` nếu có.
+
+Thêm `countdown: 'Tên lễ'` vào một lễ thì trang chủ đếm ngược tới giờ lễ đó, bắt đầu trước chín ngày.
+
+Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` vào địa chỉ; tên các giao diện ở `giao-dien.ts`. Dây đèn và bầu trời sao của Giáng Sinh vẽ bằng `tranh-ve/ve-giang-sinh.py`.
 
 ## Đưa lên mạng
 
@@ -42,7 +47,7 @@ Trang đang chặn máy tìm kiếm. Khi nội dung đã đủ, đổi `allowSea
 
 ## Ghi chú
 
-- Lễ kế tiếp và mùa phụng vụ tính trên máy người xem, theo giờ Việt Nam. Mùa tính từ ngày Phục Sinh nên không phải sửa hằng năm; `ngay-le.ts` và `specialDays` thì phải cập nhật.
+- Lễ kế tiếp và mùa phụng vụ tính trên máy người xem, theo giờ Việt Nam. Mùa tính từ ngày Phục Sinh nên không phải sửa hằng năm; `ngay-le.ts` `specialDays` và ngày Tết trong `giao-dien.ts` thì phải cập nhật.
 - Hình trong `src/assets` là hình vẽ tạm, trừ `huyhieu.png` là huy hiệu Xứ Đoàn Truyền Tin. Nhà thờ trong `hero`, `densao`, `gianhang` vẽ theo ảnh thật của Nhà thờ Giang Điền. Thay ảnh thật cùng tên tệp là được, nhớ sửa phần mô tả `alt`.
 - Cảnh đầu trang chủ (`src/components/Hero.astro`) ghép từ `hero.jpg` và ba lớp `hero-*.webp` cùng cỡ. Khi thay bằng ảnh thật, bỏ ba lớp này.
 - Hiệu ứng tự tắt khi máy người xem bật "giảm chuyển động". Nút góc trên bên phải trang chủ dừng lá và ánh sao.

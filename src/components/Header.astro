@@ -1,4 +1,7 @@
 ---
+import garland from '../assets/giang-sinh/day-den.svg?url';
+import garlandA from '../assets/giang-sinh/day-den-a.svg?url';
+import garlandB from '../assets/giang-sinh/day-den-b.svg?url';
 import { approved, parish } from '../data/giao-xu.ts';
 
 const links = [
@@ -22,14 +25,31 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
       {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
     </nav>
   </div>
+  <div class="garland" aria-hidden="true" style={`--day: url("${garland}")`}>
+    <i style={`--day: url("${garlandA}")`}></i><i style={`--day: url("${garlandB}")`}></i>
+  </div>
 </header>
 
 <style>
-  header { view-transition-name: site-header; background: var(--ink); color: #fff; }
+  header { position: relative; z-index: 2; view-transition-name: site-header; background: var(--band); color: #fff; }
   .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-block: 0.75rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-size: 1.55rem; text-decoration: none; }
   nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
   nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
   nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
   nav a[aria-current] { text-decoration-color: var(--gold); }
+
+  /* Dây đèn chỉ treo trong mùa Giáng Sinh */
+  .garland { display: none; }
+  .garland, .garland i { position: absolute; left: 0; right: 0; height: 74px; background: var(--day) 50% 0 / 300px 74px repeat-x; pointer-events: none; }
+  .garland { top: calc(100% - 3px); }
+  .garland i { top: 0; }
+  :global([data-theme='giang-sinh']) header { border-bottom: 1px solid #b98a3c; }
+  :global([data-theme='giang-sinh']) .garland { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .garland i { animation: twinkle 2.6s ease-in-out infinite alternate; }
+    .garland i + i { animation-delay: -2.6s; }
+    :global([data-motion='off']) .garland i { animation-play-state: paused; }
+  }
+  @keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
 </style>

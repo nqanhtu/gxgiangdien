@@ -1,4 +1,5 @@
 // Tính lịch theo giờ Việt Nam (UTC+7, không đổi giờ mùa hè), dù người xem ở đâu.
+import { occasions, type ThemeId } from '../data/giao-dien.ts';
 import { dayNames, specialDays, weekly, type Mass, type SpecialDay } from '../data/gio-le.ts';
 
 const DAY = 86_400_000;
@@ -32,6 +33,14 @@ export function nextMass(now: Date, special: SpecialDay[] = specialDays): NextMa
     }
   }
   throw new Error('Lịch lễ trống');
+}
+
+/** Lễ gần nhất có đếm ngược trong chín ngày tới, `at` là thời điểm bắt đầu */
+export function nextCountdown(now: Date, special: SpecialDay[] = specialDays): { mass: Mass; at: number } | undefined {
+  return special
+    .flatMap((s) => (s.masses ?? []).filter((m) => m.countdown).map((mass) => ({ mass, at: Date.parse(`${s.date}T00:00:00+07:00`) + minutesOf(mass.time) * 60_000 })))
+    .filter(({ at }) => at > now.getTime() && at - now.getTime() <= 9 * DAY)
+    .sort((a, b) => a.at - b.at)[0];
 }
 
 /** Hôm nay là ngày đặc biệt nhưng chưa có giờ lễ riêng */
@@ -104,5 +113,25 @@ export function seasonOf(now: Date): SeasonId {
   if (today < e) return 'chay';
   if (today <= e + 49 * DAY) return 'phuc-sinh';
   if (today < advent) return 'thuong-nien';
-  return today <= dec24.getTime() ? 'vong' : 'giang-sinh';
+  // Mùa Giáng Sinh bắt đầu từ Kinh Chiều I ngày 24/12
+  const evening = today === dec24.getTime() && vn.getUTCHours() >= 17;
+  return today <= dec24.getTime() && !evening ? 'vong' : 'giang-sinh';
+}
+
+/** Giao diện của ngày: dịp riêng trước, không có thì theo mùa phụng vụ */
+export function themeOf(now: Date): ThemeId {
+  const date = isoDate(toVietnam(now));
+  return occasions.find(({ from, to }) => date.slice(-from.length) >= from && date.slice(-to.length) <= to)?.theme ?? seasonOf(now);
+}
+
+/** Các ngày đổi giao diện, tính sẵn khi dựng trang để đặt màu trước lần vẽ đầu tiên */
+export function themeCalendar(from: Date, days = 1100): [string, ThemeId][] {
+  const noon = Date.parse(`${isoDate(toVietnam(from))}T12:00:00+07:00`);
+  const list: [string, ThemeId][] = [];
+  for (let i = 0; i < days; i++) {
+    const date = new Date(noon + i * DAY);
+    const theme = themeOf(date);
+    if (list.at(-1)?.[1] !== theme) list.push([isoDate(toVietnam(date)), theme]);
+  }
+  return list;
 }
