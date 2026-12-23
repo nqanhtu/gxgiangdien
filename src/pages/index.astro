@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import lanterns from '../assets/densao.jpg';
 import bible from '../assets/giaoly.jpg';
 import crib from '../assets/hangda.jpg';
-import hero from '../assets/hero.jpg';
 import nave from '../assets/nave.jpg';
 import workshop from '../assets/xuongmoc.jpg';
+import Hero from '../components/Hero.astro';
 import PostItem from '../components/PostItem.astro';
 import TodayPanel from '../components/TodayPanel.astro';
 import { parish } from '../data/giao-xu.ts';
@@ -19,16 +19,7 @@ const full = [640, 960, 1360, 1800];
 const half = [400, 700, 1000, 1200];
 ---
 <Layout>
-  <section class="hero">
-    <Image src={hero} alt="Nhà thờ lúc rạng đông giữa rừng cao su, hình minh họa tạm" widths={full} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="shade" aria-hidden="true"></div>
-    <div class="title">
-      <div class="wrap">
-        <h1>Giáo xứ<br />Giang Điền</h1>
-        <p>{parish.dedication}</p>
-      </div>
-    </div>
-  </section>
+  <Hero />
 
   <TodayPanel />
 
@@ -54,7 +45,9 @@ const half = [400, 700, 1000, 1200];
       <div class="head"><h2>Thông báo</h2>{isSample && <span class="small">Nội dung mẫu</span>}</div>
       <div class="cols">
         <article class="wide">
-          <Image class="ratio" src={crib} alt="Hang đá Giáng Sinh, hình minh họa tạm" widths={half} sizes="(min-width: 60rem) 40rem, 100vw" />
+          <div class="crib">
+            <Image class="ratio" src={crib} alt="Hang đá Giáng Sinh, hình minh họa tạm" widths={half} sizes="(min-width: 60rem) 40rem, 100vw" />
+          </div>
           <h3 class="serif large">{featured.title}</h3>
           <p>{featured.body}</p>
         </article>
@@ -117,19 +110,6 @@ const half = [400, 700, 1000, 1200];
 </Layout>
 
 <style>
-  .hero { position: relative; display: grid; background: var(--night); color: #fff; }
-  .hero > * { grid-area: 1 / 1; }
-  .hero img { height: clamp(35rem, 58.8vw, 50rem); object-position: 68% 40%; }
-  .shade { background: linear-gradient(90deg, rgb(12 27 34 / 0.62), rgb(12 27 34 / 0) 56%); }
-  .title { position: relative; align-self: end; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
-  .title p { margin-top: 0.6rem; font-size: 1.25rem; }
-  h1 { letter-spacing: -0.01em; }
-  @media (max-width: 40rem) {
-    .hero > .title { grid-area: 2 / 1; margin-top: -1rem; }
-    .hero > .shade { display: none; }
-    .hero img { height: 34rem; }
-  }
-
   .lead { margin-block: 0.9rem 0.5rem; max-width: 34ch; }
   #toi-muon { padding-block: 6.5rem 6rem; }
   .requests { flex: 2.4 1 30rem; border-bottom: 1px solid var(--line-strong); }
@@ -137,10 +117,30 @@ const half = [400, 700, 1000, 1200];
   details p { max-width: 52ch; margin-bottom: 0.5rem; }
   details p:last-child { margin-bottom: 1.4rem; }
   details strong { font-weight: 600; }
-  summary { padding-block: 1rem; font-size: 1.75rem; line-height: 1.25; cursor: pointer; }
+  summary { display: flex; align-items: baseline; gap: 0.9rem; padding-block: 1rem; font-size: 1.75rem; line-height: 1.25; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ''; flex: none; width: 0.6rem; height: 0.75rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  details[open] summary::before { transform: rotate(90deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .requests { interpolate-size: allow-keywords; }
+    summary::before { transition: transform 0.3s ease; }
+    details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 0.35s ease, opacity 0.35s ease, content-visibility 0.35s allow-discrete; }
+    details[open]::details-content { height: auto; opacity: 1; }
+  }
 
   .cols > .wide { flex: 1.35 1 26rem; }
   .ratio { height: auto; aspect-ratio: 4 / 3; }
+  /* Quầng sáng đặt đúng vị trí ngôi sao trong hangda.jpg, đổi ảnh thì bỏ .crib::after */
+  .crib { position: relative; overflow: hidden; }
+  .crib::after {
+    content: ''; position: absolute; left: 53.3%; top: 22.8%; width: 46%; aspect-ratio: 1; translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(255 236 184 / 0.75), rgb(255 205 120 / 0.28) 38%, transparent); mix-blend-mode: screen; opacity: 0.25;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .crib::after { animation: glow 3.2s ease-in-out infinite alternate; }
+    :global([data-motion='off']) .crib::after { animation-play-state: paused; }
+  }
+  @keyframes glow { from { opacity: 0.1; scale: 0.8; } to { opacity: 0.85; scale: 1.1; } }
   article h3.serif { margin: 1.2rem 0 0.4rem; }
 
   .nave { background: #0d171c; color: #fff; }

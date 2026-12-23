@@ -10,7 +10,7 @@ import Layout from '../../layouts/Layout.astro';
     <div class="cards">
       {groups.map((g) => (
         <article style={`background: ${g.color}`}>
-          <Image src={g.image} alt={g.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" loading="eager" />
+          <Image class="group-image" style={`view-transition-name: group-${g.id}`} src={g.image} alt={g.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" loading="eager" />
           <div>
             <h2>{g.name}</h2>
             <p>{g.summary}</p>

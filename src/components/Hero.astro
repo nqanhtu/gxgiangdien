@@ -1,0 +1,102 @@
+---
+// Cảnh rạng đông ghép từ nhiều lớp cùng cỡ 1800x1000, nên mọi lớp phải chung object-fit và object-position.
+import { Image } from 'astro:assets';
+import lights from '../assets/hero-den.webp';
+import leavesRight from '../assets/hero-la-phai.webp';
+import leavesLeft from '../assets/hero-la-trai.webp';
+import scene from '../assets/hero.jpg';
+import { parish } from '../data/giao-xu.ts';
+
+const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loading: 'eager' as const };
+---
+<section class="hero" id="hero">
+  <div class="scene">
+    <Image src={scene} alt="Nhà thờ lúc rạng đông giữa rừng cao su, hình minh họa tạm" widths={[640, 960, 1360, 1800]} sizes="max(100vw, 62rem)" loading="eager" fetchpriority="high" />
+    <Image class="leaves left" src={leavesLeft} {...layer} />
+    <Image class="leaves right" src={leavesRight} {...layer} />
+    <div class="night"></div>
+    <div class="ground"></div>
+    <Image class="lights" src={lights} {...layer} />
+  </div>
+  <div class="shade"></div>
+  <div class="title">
+    <div class="wrap">
+      <h1>Giáo xứ<br />Giang Điền</h1>
+      <p>{parish.dedication}</p>
+    </div>
+  </div>
+  <button type="button" aria-pressed="false" aria-label="Dừng chuyển động" data-motion-toggle hidden>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path class="pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path><path class="play" d="M4 2l10 6-10 6z"></path></svg>
+  </button>
+</section>
+<script is:inline>
+  // Bình minh chỉ diễn một lần mỗi phiên. Chạy ngay để không nháy hình.
+  try {
+    if (sessionStorage.getItem('dawn')) document.getElementById('hero').dataset.seen = '';
+    sessionStorage.setItem('dawn', '1');
+    if (localStorage.getItem('motion') === 'off') document.documentElement.dataset.motion = 'off';
+  } catch {}
+</script>
+
+<style>
+  .hero { --h: clamp(35rem, 58.8vw, 50rem); position: relative; display: grid; background: var(--night); color: #fff; }
+  .hero > *, .scene > * { grid-area: 1 / 1; }
+  .scene { display: grid; height: var(--h); overflow: hidden; }
+  .scene img { height: var(--h); object-position: 68% 40%; }
+  .night { background: linear-gradient(#0a1424, #1a2a44); mix-blend-mode: multiply; opacity: 0; }
+  .ground { background: linear-gradient(rgb(11 26 34 / 0) 56%, rgb(11 26 34 / 0.72) 80%, rgb(11 26 34 / 0.97)); }
+  .shade { background: linear-gradient(90deg, rgb(12 27 34 / 0.62), rgb(12 27 34 / 0) 56%); }
+  .title { position: relative; align-self: end; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
+  .title p { margin-top: 0.6rem; font-size: 1.25rem; }
+  h1 { letter-spacing: -0.01em; }
+
+  button {
+    position: relative; align-self: start; justify-self: end; display: grid; place-items: center;
+    width: 2.75rem; height: 2.75rem; margin: 0.75rem; border: 0; border-radius: 50%;
+    background: rgb(12 27 34 / 0.6); color: #fff; cursor: pointer;
+  }
+  button:hover { background: var(--night); }
+  button[hidden], .play, [aria-pressed='true'] .pause { display: none; }
+  [aria-pressed='true'] .play { display: inline; }
+
+  @media (max-width: 40rem) {
+    .hero { --h: 34rem; }
+    .hero > .title { grid-area: 2 / 1; margin-top: -1rem; }
+    .hero > .shade { display: none; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .night { animation: dawn 4.5s cubic-bezier(0.4, 0, 0.3, 1) backwards; }
+    .lights { animation: lit 1.8s 0.7s ease-out backwards; }
+    .hero[data-seen] .night, .hero[data-seen] .lights { animation: none; }
+    .leaves { will-change: transform; animation: sway 7s ease-in-out infinite alternate; }
+    .left { transform-origin: 4% 96%; }
+    .right { transform-origin: 98% 96%; animation-duration: 9s; animation-delay: -4s; }
+    :global([data-motion='off']) .leaves { animation-play-state: paused; }
+  }
+  @keyframes dawn { from { opacity: 0.9; } }
+  @keyframes lit { from { opacity: 0; } }
+  /* Phóng nhẹ để mép ảnh không lộ ra khi lá nghiêng */
+  @keyframes sway {
+    from { transform: scale(1.04) rotate(-0.7deg) skewX(-0.4deg); }
+    to { transform: scale(1.04) rotate(0.7deg) skewX(0.6deg); }
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function show() {
+    const off = root.dataset.motion === 'off';
+    button.hidden = still.matches;
+    button.setAttribute('aria-pressed', String(off));
+  }
+  button.addEventListener('click', () => {
+    root.dataset.motion = root.dataset.motion === 'off' ? 'on' : 'off';
+    try { localStorage.setItem('motion', root.dataset.motion); } catch {}
+    show();
+  });
+  still.addEventListener('change', show);
+  show();
+</script>
