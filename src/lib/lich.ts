@@ -38,6 +38,24 @@ export function nextMass(now: Date, special: SpecialDay[] = specialDays): NextMa
 export const isUncertain = (now: Date, special: SpecialDay[] = specialDays) =>
   special.some((s) => s.date === isoDate(toVietnam(now)) && s.masses === null);
 
+/**
+ * Tên các thứ còn theo lịch thường trong bảy ngày tới, bỏ ngày đã có giờ lễ riêng.
+ * Trả về chuỗi rỗng khi mọi ngày trong nhóm đều đã được thay.
+ */
+export function ordinaryDays(now: Date, days: number[], special: SpecialDay[] = specialDays): string {
+  const vn = toVietnam(now);
+  const replaced = new Set<number>();
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(vn.getTime() + i * DAY);
+    if (special.some((s) => s.date === isoDate(date) && s.masses)) replaced.add(date.getUTCDay());
+  }
+  const left = days.filter((d) => !replaced.has(d));
+  if (left.length === 0) return '';
+  const names = left.map((d, i) => (i ? dayNames[d].replace('Thứ', 'thứ') : dayNames[d]));
+  const inARow = left.at(-1)! - left[0] === left.length - 1;
+  return left.length > 2 && inARow ? `${names[0]} đến ${names.at(-1)}` : names.join(', ');
+}
+
 export function formatLeft(minutes: number): string {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;

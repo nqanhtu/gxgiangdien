@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import nave from '../assets/nave.jpg';
 import MassList from '../components/MassList.astro';
 import NextMass from '../components/NextMass.astro';
-import PostItem from '../components/PostItem.astro';
 import { dayNames, places, specialDays, weekGroups, weekly } from '../data/gio-le.ts';
 import Layout from '../layouts/Layout.astro';
 
@@ -28,13 +27,33 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
           <ul>{weekly[d].map((m) => <li><span class="time">{m.time}</span><strong>{m.name}</strong><span class="muted">{m.place}</span></li>)}</ul>
         </div>
       ))}
+      {specialDays.map((s) => s.masses && (
+        <div data-day-masses={s.date} hidden>
+          <h3>{dateText(s.date)}, {s.name}</h3>
+          <ul>{s.masses.map((m) => <li><span class="time">{m.time}</span><strong>{m.name}</strong><span class="muted">{m.place}</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="special" data-special>
+    <div class="wrap section">
+      <h2>Ngày có giờ lễ riêng</h2>
+      <p class="note">Trong những ngày này, giờ dưới đây thay hẳn lịch thường.</p>
+      <div class="groups">
+        {specialDays.map((s) => (
+          <div data-date={s.date}>
+            {s.masses ? <MassList title={`${dateText(s.date)}, ${s.name}`} masses={s.masses} /> : <><h3>{dateText(s.date)}, {s.name}</h3><p class="muted">Giờ lễ sẽ được thông báo sau.</p></>}
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="week">
     <div class="wrap section">
-      <h2>Cả tuần</h2>
-      <p class="note">Giờ ghi là giờ chuông II. Lễ chiều thứ Bảy là lễ Chúa nhật.</p>
+      <h2>Lịch thường trong tuần</h2>
+      <p class="note">Áp dụng cho những ngày không có giờ lễ riêng. Giờ ghi là giờ chuông II. Lễ chiều thứ Bảy là lễ Chúa nhật.</p>
       <div class="groups">{weekGroups.map((g) => <MassList {...g} />)}</div>
     </div>
   </section>
@@ -45,17 +64,6 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
       <ul class="places">
         {places.map((p) => <li><h3 class="serif">{p.name}</h3><p>{p.masses}</p><p class="muted">{p.address}</p></li>)}
       </ul>
-    </div>
-  </section>
-
-  <section class="wrap section" data-special>
-    <h2>Ngày có giờ lễ riêng</h2>
-    <div class="special">
-      {specialDays.map((s) => (
-        <div data-date={s.date}>
-          <PostItem date={dateText(s.date)} title={s.name} body={s.masses?.map((m) => `${m.time} ${m.name}, tại ${m.place}`).join('; ') ?? 'Giờ lễ sẽ được thông báo sau.'} />
-        </div>
-      ))}
     </div>
   </section>
 </Layout>
@@ -82,7 +90,8 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
   .places { display: flex; flex-wrap: wrap; gap: 1.75rem; margin-top: 1.75rem; }
   .places li { flex: 1 1 17.5rem; min-width: 0; padding-top: 1rem; border-top: 1px solid var(--line-strong); }
   .places .muted { margin-top: 0.4rem; }
-  .special { margin-top: 1.5rem; }
+  .special { border-top: 1px solid var(--line); }
+  .special h3 { margin: 1.1rem 0 0.25rem; font-size: 1.125rem; }
 </style>
 
 <script>
@@ -96,16 +105,22 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.dayButton === day));
     for (const l of lists) l.hidden = l.dataset.dayMasses !== day;
   }
-  const today = String(now.getUTCDay());
+  // Bảy ngày tới: ngày nào có giờ lễ riêng thì nút của thứ đó mở giờ riêng
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(now.getTime() + i * 86_400_000);
+    const b = buttons.find((x) => x.dataset.dayButton === String(date.getUTCDay()))!;
+    const own = lists.some((l) => l.dataset.dayMasses === isoDate(date));
+    if (own) b.dataset.dayButton = isoDate(date);
+    if (i === 0) select(b.dataset.dayButton!);
+    b.querySelector('[data-note]')!.textContent = i === 0 ? 'Hôm nay' : own ? `${date.getUTCDate()}/${date.getUTCMonth() + 1}, giờ riêng` : '';
+  }
   for (const b of buttons) {
     b.addEventListener('click', () => {
       if (b.getAttribute('aria-pressed') === 'true') return;
       select(b.dataset.dayButton!);
       reveal(document.querySelectorAll('[data-day-masses]:not([hidden]) li'));
     });
-    if (b.dataset.dayButton === today) b.querySelector('[data-note]')!.textContent = 'Hôm nay';
   }
-  select(today);
 
   const special = [...document.querySelectorAll<HTMLElement>('[data-date]')];
   for (const el of special) el.hidden = el.dataset.date! < isoDate(now);

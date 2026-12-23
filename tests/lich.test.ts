@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { baptismOfTheLord, easter, formatLeft, isoDate, isUncertain, minutesOf, nextMass, seasonOf } from '../src/lib/lich.ts';
-import { weekly } from '../src/data/gio-le.ts';
+import { baptismOfTheLord, easter, formatLeft, isoDate, isUncertain, minutesOf, nextMass, ordinaryDays, seasonOf } from '../src/lib/lich.ts';
+import { specialDays, weekly } from '../src/data/gio-le.ts';
 
 const vn = (s: string) => new Date(`${s}+07:00`);
 const next = (s: string) => {
@@ -33,7 +33,7 @@ test('giờ lễ riêng thay lịch thường, chưa có giờ thì nhắc', () 
 });
 
 test('lịch từng ngày xếp theo giờ tăng dần', () => {
-  for (const day of weekly) {
+  for (const day of [...weekly, ...specialDays.flatMap((s) => (s.masses ? [s.masses] : []))]) {
     const times = day.map((m) => minutesOf(m.time));
     assert.deepEqual(times, times.toSorted((a, b) => a - b));
   }
@@ -56,4 +56,27 @@ test('thời gian còn lại', () => {
   assert.equal(formatLeft(265), 'còn 4 giờ 25 phút');
   assert.equal(formatLeft(120), 'còn 2 giờ');
   assert.equal(formatLeft(5), 'còn 5 phút');
+});
+
+test('Giáng Sinh 2026 theo chương trình của giáo xứ', () => {
+  const at = (s: string) => {
+    const n = nextMass(vn(s));
+    return [n.day, n.mass.time];
+  };
+  assert.deepEqual(at('2026-12-24T01:30'), ['Hôm nay', '4g30']);
+  assert.deepEqual(at('2026-12-24T12:00'), ['Hôm nay', '20g00']);
+  assert.deepEqual(at('2026-12-24T21:00'), ['Ngày mai', '5g00']);
+  assert.deepEqual(at('2026-12-25T06:00'), ['Hôm nay', '17g00']);
+  assert.deepEqual(at('2026-12-25T18:00'), ['Ngày mai', '4g30']);
+  assert.equal(isUncertain(vn('2026-12-24T12:00')), false);
+});
+
+test('lịch thường bỏ những ngày đã có giờ lễ riêng', () => {
+  const at = (s: string, days = [1, 2, 3, 4, 5]) => ordinaryDays(vn(s), days);
+  assert.equal(at('2026-12-24T12:00'), 'Thứ Hai đến thứ Tư');
+  assert.equal(at('2026-12-25T12:00'), 'Thứ Hai đến thứ Năm');
+  assert.equal(at('2026-12-26T00:10'), 'Thứ Hai đến thứ Sáu');
+  assert.equal(at('2026-12-22T12:00'), 'Thứ Hai đến thứ Tư');
+  assert.equal(at('2026-12-24T12:00', [5]), '');
+  assert.equal(at('2027-02-05T12:00', [6]), 'Thứ Bảy');
 });

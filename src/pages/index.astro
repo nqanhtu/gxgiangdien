@@ -11,7 +11,7 @@ import TodayPanel from '../components/TodayPanel.astro';
 import { parish } from '../data/giao-xu.ts';
 import { groups } from '../data/hoi-doan.ts';
 import { feasts } from '../data/ngay-le.ts';
-import { featured, isSample, notices } from '../data/thong-bao.ts';
+import { featured, notices } from '../data/thong-bao.ts';
 import { requests } from '../data/toi-muon.ts';
 import Layout from '../layouts/Layout.astro';
 
@@ -42,16 +42,24 @@ const half = [400, 700, 1000, 1200];
 
   <section id="thong-bao" class="mist">
     <div class="wrap section">
-      <div class="head"><h2>Thông báo</h2>{isSample && <span class="small">Nội dung mẫu</span>}</div>
+      <div class="head"><h2>Thông báo</h2></div>
       <div class="cols">
         <article class="wide">
           <div class="crib">
             <Image class="ratio" src={crib} alt="Hang đá Giáng Sinh, hình minh họa tạm" widths={half} sizes="(min-width: 60rem) 40rem, 100vw" />
           </div>
           <h3 class="serif large">{featured.title}</h3>
-          <p>{featured.body}</p>
+          <ul class="notes">{featured.notes.map((n) => <li>{n}</li>)}</ul>
         </article>
-        <div>{notices.map((n) => <PostItem {...n} />)}</div>
+        <div>
+          {featured.days.map((d) => (
+            <section class="day">
+              <h3>{d.name}</h3>
+              <dl>{d.items.map((i) => <><dt>{i.when}</dt><dd>{i.text}</dd></>)}</dl>
+            </section>
+          ))}
+          {notices.map((n) => <PostItem {...n} />)}
+        </div>
       </div>
     </div>
   </section>
@@ -142,6 +150,12 @@ const half = [400, 700, 1000, 1200];
   }
   @keyframes glow { from { opacity: 0.1; scale: 0.8; } to { opacity: 0.85; scale: 1.1; } }
   article h3.serif { margin: 1.2rem 0 0.4rem; }
+
+  .notes li { padding-left: 1.1rem; position: relative; margin-top: 0.4rem; }
+  .notes li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #b98a3c; }
+  .day { padding-block: 1.1rem 1.4rem; border-top: 1px solid var(--line-strong); }
+  .day dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 1.25rem; margin-top: 0.6rem; }
+  .day dt { font-weight: 600; }
 
   .nave { background: #0d171c; color: #fff; }
   .nave img { height: clamp(26rem, 50vw, 45rem); }

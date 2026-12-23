@@ -25,14 +25,14 @@ npm run dev
 |---|---|
 | Giờ lễ, giờ lễ riêng (Giáng Sinh, Tết), ba nơi cử hành | `src/data/gio-le.ts` |
 | Địa chỉ, điện thoại, cha xứ, giờ giải tội | `src/data/giao-xu.ts` |
-| Thông báo (đang là mẫu) | `src/data/thong-bao.ts` |
+| Thông báo | `src/data/thong-bao.ts` |
 | Mục "Tôi muốn…" (đang là mẫu, cần cha xứ duyệt) | `src/data/toi-muon.ts` |
 | Hội đoàn và chuyên trang | `src/data/hoi-doan.ts` |
 | Các ngày lễ trên trang chủ | `src/data/ngay-le.ts` |
 
 Thêm một mục vào `groups` trong `hoi-doan.ts` là có trang `/hoi-doan/<id>/`.
 
-Khi có giờ lễ riêng, thay `masses: null` bằng **toàn bộ** các lễ trong ngày đó. Đồng hồ "Thánh lễ kế tiếp" sẽ theo lịch này.
+Khi có giờ lễ riêng, thay `masses: null` bằng **toàn bộ** các lễ trong ngày đó. Giờ này thay hẳn lịch thường của ngày đó ở đồng hồ "Thánh lễ kế tiếp", bảng giờ lễ và phần chọn ngày. Nhớ sửa cả chương trình trong `thong-bao.ts` nếu có.
 
 ## Đưa lên mạng
 

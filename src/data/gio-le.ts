@@ -46,14 +46,28 @@ export const weekly: Mass[][] = [sunday, weekday, weekday, weekday, weekday, wee
 export const dayNames = ['Chúa nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
 export const weekGroups = [
-  { title: 'Thứ Hai đến thứ Sáu', masses: weekday },
-  { title: 'Thứ Bảy', masses: saturday },
-  { title: 'Chúa nhật', masses: sunday },
+  { title: 'Thứ Hai đến thứ Sáu', days: [1, 2, 3, 4, 5], masses: weekday },
+  { title: 'Thứ Bảy', days: [6], masses: saturday },
+  { title: 'Chúa nhật', days: [0], masses: sunday },
 ];
 
 export const specialDays: SpecialDay[] = [
-  { date: '2026-12-24', name: 'Lễ đêm Giáng Sinh', masses: null },
-  { date: '2026-12-25', name: 'Chúa Giáng Sinh', masses: null },
+  {
+    date: '2026-12-24',
+    name: 'Vọng Giáng Sinh',
+    masses: [
+      { time: '4g30', name: 'Lễ sáng', place: CHURCH },
+      { time: '20g00', name: 'Canh thức và lễ đêm Giáng Sinh', place: CHURCH },
+    ],
+  },
+  {
+    date: '2026-12-25',
+    name: 'Chúa Giáng Sinh',
+    masses: [
+      { time: '5g00', name: 'Lễ Giáng Sinh, sáng', place: CHURCH },
+      { time: '17g00', name: 'Lễ Giáng Sinh, chiều', place: CHURCH },
+    ],
+  },
   { date: '2027-02-06', name: 'Mùng Một Tết Đinh Mùi', masses: null },
 ];
 
