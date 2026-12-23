@@ -4,6 +4,7 @@ import nave from '../assets/nave.jpg';
 import MassList from '../components/MassList.astro';
 import NextMass from '../components/NextMass.astro';
 import { dayNames, places, specialDays, weekGroups, weekly } from '../data/gio-le.ts';
+import { filled } from '../lib/noi-dung.ts';
 import Layout from '../layouts/Layout.astro';
 
 const order = [1, 2, 3, 4, 5, 6, 0];
@@ -62,7 +63,7 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
     <div class="wrap section">
       <h2>Ba nơi cử hành</h2>
       <ul class="places">
-        {places.map((p) => <li><h3 class="serif">{p.name}</h3><p>{p.masses}</p><p class="muted">{p.address}</p></li>)}
+        {places.map((p) => <li><h3 class="serif">{p.name}</h3><p>{p.masses}</p>{filled(p.address) && <p class="muted">{p.address}</p>}</li>)}
       </ul>
     </div>
   </section>

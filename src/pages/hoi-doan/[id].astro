@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import PostItem from '../../components/PostItem.astro';
 import { groups, type Group } from '../../data/hoi-doan.ts';
 import Layout from '../../layouts/Layout.astro';
+import { filled } from '../../lib/noi-dung.ts';
 
 export function getStaticPaths() {
   return groups.map((group) => ({ params: { id: group.id }, props: { group } }));
@@ -10,6 +11,10 @@ export function getStaticPaths() {
 
 interface Props { group: Group }
 const { group: g } = Astro.props;
+const facts = g.facts.filter((f) => filled(f.value));
+const divisions = (g.divisions ?? []).filter((d) => filled(d.age, d.schedule));
+const hasFeature = filled(g.feature.date, g.feature.title, g.feature.body);
+const posts = g.posts.filter((p) => filled(p.date, p.title, p.body));
 const others = groups.filter((o) => o.id !== g.id);
 ---
 <Layout title={g.name} description={g.summary}>
@@ -32,17 +37,17 @@ const others = groups.filter((o) => o.id !== g.id);
       <div>
         <h2>{g.massTitle}</h2>
         <div class="masses">{g.masses.map((m) => <div><p class="time">{m.time}</p><p>{m.label}</p></div>)}</div>
-        <p class="intro">{g.intro}</p>
+        {filled(g.intro) && <p class="intro">{g.intro}</p>}
       </div>
-      <dl>{g.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+      <dl>{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
     </section>
 
-    {g.divisions && (
+    {divisions.length > 0 && (
       <section class="wrap divisions">
-        <div class="head"><h2>Các ngành</h2><span class="small">Chờ xứ đoàn xác nhận</span></div>
+        <div class="head"><h2>Các ngành</h2></div>
         <table>
           <thead><tr><th scope="col">Ngành</th><th scope="col">Độ tuổi</th><th scope="col">Giờ sinh hoạt</th></tr></thead>
-          <tbody>{g.divisions.map((d) => <tr><th scope="row">{d.name}</th><td>{d.age}</td><td>{d.schedule}</td></tr>)}</tbody>
+          <tbody>{divisions.map((d) => <tr><th scope="row">{d.name}</th><td>{d.age}</td><td>{d.schedule}</td></tr>)}</tbody>
         </table>
       </section>
     )}
@@ -51,13 +56,13 @@ const others = groups.filter((o) => o.id !== g.id);
       <div class="wrap section">
         <h2>Tin và hoạt động</h2>
         <div class="cols news">
-          <article>
+          {hasFeature && <article>
             <Image src={g.feature.image} alt={g.feature.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 60rem) 40rem, 100vw" />
             <p class="small">{g.feature.date}</p>
             <h3 class="serif large">{g.feature.title}</h3>
             <p>{g.feature.body}</p>
-          </article>
-          <div>{g.posts.map((p) => <PostItem {...p} />)}<a class="link" href={g.facebook}>Xem thêm trên Facebook</a></div>
+          </article>}
+          <div>{posts.map((p) => <PostItem {...p} />)}<a class="link" href={g.facebook}>Xem thêm trên Facebook</a></div>
         </div>
       </div>
     </section>

@@ -1,17 +1,26 @@
 ---
 import { parish } from '../data/giao-xu.ts';
+import { filled } from '../lib/noi-dung.ts';
+
+const office = [
+  ['Điện thoại', parish.officePhone],
+  ['Giờ làm việc', parish.officeHours],
+  ['Email', parish.email],
+].filter(([, value]) => filled(value));
 ---
 <footer id="lien-he">
   <div class="wrap">
     <div class="main">
       <h2>{parish.church}</h2>
-      <p>{parish.address}<br />{parish.area}</p>
+      <p>{filled(parish.address) && <>{parish.address}<br /></>}{parish.area}</p>
       <a class="button" href={parish.mapUrl}>Chỉ đường đến nhà thờ</a>
     </div>
-    <div>
-      <h3>Văn phòng giáo xứ</h3>
-      <p>Điện thoại: {parish.officePhone}<br />Giờ làm việc: {parish.officeHours}<br />Email: {parish.email}</p>
-    </div>
+    {office.length > 0 && (
+      <div>
+        <h3>Văn phòng giáo xứ</h3>
+        {office.map(([label, value]) => <p>{label}: {value}</p>)}
+      </div>
+    )}
     <div>
       <h3>Trực thuộc</h3>
       <p>{parish.deanery}<br />{parish.diocese}</p>

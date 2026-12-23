@@ -1,9 +1,9 @@
 ---
-import { parish } from '../data/giao-xu.ts';
+import { approved, parish } from '../data/giao-xu.ts';
 
 const links = [
   { label: 'Giờ lễ', href: '/gio-le/' },
-  { label: 'Tôi muốn', href: '/#toi-muon' },
+  ...(approved.requests ? [{ label: 'Tôi muốn', href: '/#toi-muon' }] : []),
   { label: 'Thông báo', href: '/#thong-bao' },
   { label: 'Hội đoàn', href: '/hoi-doan/' },
   { label: 'Giáo xứ', href: '/#giao-xu' },

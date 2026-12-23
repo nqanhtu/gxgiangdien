@@ -1,6 +1,7 @@
 ---
 import { parish } from '../data/giao-xu.ts';
 import { dayNames, specialDays, weekGroups } from '../data/gio-le.ts';
+import { filled } from '../lib/noi-dung.ts';
 import MassList from './MassList.astro';
 import NextMass from './NextMass.astro';
 
@@ -10,7 +11,19 @@ const special = specialDays.flatMap((s) => {
   const day = dayNames[new Date(s.date).getUTCDay()];
   return [{ date: s.date, title: `${day} ${Number(s.date.slice(8))}/${Number(s.date.slice(5, 7))}, ${s.name}`, masses: s.masses }];
 });
-const tabs = ['Giờ lễ', 'Giải tội', 'Văn phòng'];
+const confession = filled(parish.confession) ? [['Giờ giải tội', parish.confession], ['Giờ khác', 'Hẹn với cha xứ']] : [];
+const office = [
+  ['Mở cửa', parish.officeHours],
+  ['Điện thoại', parish.officePhone],
+  ['Xức dầu, khẩn cấp', parish.emergencyPhone],
+].filter(([, value]) => filled(value));
+// Thẻ nào chưa có thông tin thì không hiện
+const tables = [
+  { name: 'Giải tội', rows: confession },
+  { name: 'Văn phòng', rows: office },
+].filter((t) => t.rows.length > 0);
+const tabs = ['Giờ lễ', ...tables.map((t) => t.name)];
+const hasTabs = tabs.length > 1;
 ---
 <section class="wrap" aria-label="Hôm nay">
   <div class="panel">
@@ -20,12 +33,12 @@ const tabs = ['Giờ lễ', 'Giải tội', 'Văn phòng'];
       <NextMass variant="panel" />
     </div>
     <div class="info">
-      <div class="tabs" role="tablist" aria-label="Thông tin nhanh">
+      {hasTabs ? <div class="tabs" role="tablist" aria-label="Thông tin nhanh">
         {tabs.map((t, i) => (
           <button type="button" role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t}</button>
         ))}
-      </div>
-      <div role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+      </div> : <h2>Giờ lễ</h2>}
+      <div role={hasTabs ? 'tabpanel' : undefined} id="panel-0" aria-labelledby={hasTabs ? 'tab-0' : undefined}>
         {special.length > 0 && (
           <div class="special" data-special-week>
             <p>Giờ lễ riêng, thay lịch thường</p>
@@ -37,19 +50,11 @@ const tabs = ['Giờ lễ', 'Giải tội', 'Văn phòng'];
           <MassList {...sunday} />
         </div>
       </div>
-      <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
-        <dl>
-          <div><dt>Giờ giải tội</dt><dd>{parish.confession}</dd></div>
-          <div><dt>Giờ khác</dt><dd>Hẹn với cha xứ</dd></div>
-        </dl>
-      </div>
-      <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
-        <dl>
-          <div><dt>Mở cửa</dt><dd>{parish.officeHours}</dd></div>
-          <div><dt>Điện thoại</dt><dd>{parish.officePhone}</dd></div>
-          <div><dt>Xức dầu, khẩn cấp</dt><dd>{parish.emergencyPhone}</dd></div>
-        </dl>
-      </div>
+      {tables.map((t, i) => (
+        <div role="tabpanel" id={`panel-${i + 1}`} aria-labelledby={`tab-${i + 1}`} hidden>
+          <dl>{t.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </div>
+      ))}
       <p class="small">Giờ ghi là giờ chuông II. <a href="/gio-le/">Xem trang Giờ lễ</a></p>
     </div>
   </div>
@@ -63,6 +68,7 @@ const tabs = ['Giờ lễ', 'Giải tội', 'Văn phòng'];
   .today h2 { font: 600 1.2rem/1.6 var(--font-noi-dung); }
   .season { margin-bottom: 1.6rem; color: var(--season); font-weight: 600; }
   .info { flex: 1.6 1 29rem; min-width: 0; padding: clamp(1.1rem, 2.6vw, 2.1rem) clamp(1.5rem, 3.4vw, 2.75rem) 2rem; }
+  .info h2 { font-size: 1.75rem; }
   .tabs { display: flex; flex-wrap: wrap; column-gap: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 0.4rem; }
   button { position: relative; min-height: 3rem; padding: 0 2px 3px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
   button::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--season); scale: 0 1; }

@@ -17,7 +17,7 @@ npm run dev
 | `npm run build` | Dựng ra `dist/` |
 | `npm run check` | Kiểm tra kiểu dữ liệu |
 | `npm test` | Test phần tính giờ lễ và mùa phụng vụ |
-| `npm run cho-trong` | Liệt kê các chỗ `[CÒN THIẾU]` phải điền trước khi lên mạng |
+| `npm run cho-trong` | Liệt kê các chỗ `[CÒN THIẾU]` còn phải điền, trang đang tự ẩn |
 
 ## Sửa nội dung
 
@@ -26,7 +26,7 @@ npm run dev
 | Giờ lễ, giờ lễ riêng (Giáng Sinh, Tết), ba nơi cử hành | `src/data/gio-le.ts` |
 | Địa chỉ, điện thoại, cha xứ, giờ giải tội | `src/data/giao-xu.ts` |
 | Thông báo | `src/data/thong-bao.ts` |
-| Mục "Tôi muốn…" (đang là mẫu, cần cha xứ duyệt) | `src/data/toi-muon.ts` |
+| Mục "Tôi muốn…" (đang là mẫu nên ẩn, bật bằng `approved` trong `giao-xu.ts`) | `src/data/toi-muon.ts` |
 | Hội đoàn và chuyên trang | `src/data/hoi-doan.ts` |
 | Các ngày lễ trên trang chủ | `src/data/ngay-le.ts` |
 

@@ -2,11 +2,14 @@
 import { Image } from 'astro:assets';
 import { groups, otherGroups } from '../../data/hoi-doan.ts';
 import Layout from '../../layouts/Layout.astro';
+import { filled } from '../../lib/noi-dung.ts';
+
+const others = otherGroups.filter((g) => filled(g.name, g.note));
 ---
-<Layout title="Hội đoàn" description="Các hội đoàn của Giáo xứ Giang Điền: giờ sinh hoạt và người liên hệ.">
+<Layout title="Hội đoàn" description="Các hội đoàn của Giáo xứ Giang Điền: giờ lễ, sinh hoạt và cách liên hệ.">
   <section class="wrap top">
     <h1>Hội đoàn</h1>
-    <p class="lead">Tìm nhóm phù hợp với bạn, xem giờ sinh hoạt và người để liên hệ.</p>
+    <p class="lead">Tìm nhóm phù hợp với bạn, xem giờ lễ, sinh hoạt và cách liên hệ.</p>
     <div class="cards">
       {groups.map((g) => (
         <article style={`background: ${g.color}`}>
@@ -20,12 +23,12 @@ import Layout from '../../layouts/Layout.astro';
       ))}
     </div>
   </section>
-  <section class="mist">
+  {others.length > 0 && <section class="mist">
     <div class="wrap section">
-      <div class="head"><h2>Các hội đoàn khác</h2><span class="small">Tên gợi ý, chờ giáo xứ gửi danh sách</span></div>
-      <ul>{otherGroups.map((g) => <li><h3 class="serif">{g.name}</h3><p class="muted">{g.note}</p></li>)}</ul>
+      <div class="head"><h2>Các hội đoàn khác</h2></div>
+      <ul>{others.map((g) => <li><h3 class="serif">{g.name}</h3><p class="muted">{g.note}</p></li>)}</ul>
     </div>
-  </section>
+  </section>}
 </Layout>
 
 <style>

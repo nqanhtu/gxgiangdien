@@ -1,6 +1,6 @@
 import { parish } from './giao-xu.ts';
 
-// NỘI DUNG MẪU, cần cha xứ duyệt trước khi đưa lên mạng.
+// NỘI DUNG MẪU, đang ẩn. Cha xứ duyệt xong thì đổi approved.requests trong giao-xu.ts.
 export const requests = [
   { title: 'Đi lễ lần đầu', body: 'Bạn cứ đến trước giờ lễ khoảng 10 phút, ngồi chỗ nào cũng được.', action: 'Có thể hỏi ban tiếp đón ở cửa chính.' },
   { title: 'Xưng tội', body: 'Đến trong giờ giải tội, hoặc hẹn riêng với cha xứ.', action: parish.confession },
