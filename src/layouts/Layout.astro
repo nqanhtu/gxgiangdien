@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import MusicButton from '../components/MusicButton.astro';
 import { allowSearch, parish } from '../data/giao-xu.ts';
 import { themes as looks, type Theme } from '../data/giao-dien.ts';
 import { themeCalendar } from '../lib/lich.ts';
@@ -39,6 +40,7 @@ const themeCss = Object.entries<Theme>(looks)
     <Header />
     <main><slot /></main>
     <Footer />
+    <MusicButton />
     <script>
       import { seasonNames, seasonOf } from '../lib/lich.ts';
       const season = seasonOf(new Date());

@@ -39,6 +39,8 @@ Thêm `countdown: 'Tên lễ'` vào một lễ thì trang chủ đếm ngược 
 
 Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` vào địa chỉ; tên các giao diện ở `giao-dien.ts`. Dây đèn và bầu trời sao của Giáng Sinh vẽ bằng `tranh-ve/ve-giang-sinh.py`.
 
+Nhạc nền khai báo ở `music` trong `giao-dien.ts`. Bản "Đêm Thánh Vô Cùng" do `tranh-ve/soan-dem-thanh.py` tự tổng hợp từ giai điệu đã hết bản quyền. Khi thay bằng bản thu khác, giáo xứ phải có quyền dùng bản thu đó.
+
 ## Đưa lên mạng
 
 Repo kết nối với Cloudflare Workers: mỗi lần `main` thay đổi, Cloudflare chạy `npm run build` rồi `npx wrangler deploy`. Cấu hình ở `wrangler.jsonc`; `name` phải trùng tên Worker trên Cloudflare.
