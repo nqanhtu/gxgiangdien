@@ -4,7 +4,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
 ---
 <section class="widget" aria-label="Hôm nay" data-today-widget>
   <h2><span data-today>Hôm nay</span><span class="season" data-season>&nbsp;</span></h2>
-  <div class="count" data-count hidden>
+  <div class="count" data-count>
     <p class="label">Còn tới <span data-count-name></span><b data-count-when></b></p>
     <div class="clock" role="timer" aria-live="off" data-clock>
       {units.map((u) => <div class="unit" aria-hidden="true"><span class="num time"><span class="digit"><b>0</b></span><span class="digit"><b>0</b></span></span><span>{u}</span></div>)}
@@ -25,12 +25,13 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
     --accent: #f3cf8c; --rule: rgb(243 207 140 / 0.35);
     background: linear-gradient(160deg, #5a1522, #35091a); color: #fff; border-top-color: #d9a441;
   }
-  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); font: 600 1rem/1.6 var(--font-noi-dung); }
+  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); font: 600 1rem/1.6 var(--font-noi-dung); }
   .season, .label span { color: var(--accent); }
-  .count { padding-top: 0.5rem; }
-  .label { font-weight: 600; }
+  .count { display: none; padding-top: 0.5rem; }
+  :global([data-counting]) .count { display: block; }
+  .label { font-size: 1rem; letter-spacing: -0.01em; font-weight: 600; }
   .label b { font-weight: inherit; }
-  .clock { display: flex; gap: clamp(0.9rem, 4vw, 1.5rem); margin-top: 0.35rem; }
+  .clock { display: flex; flex-wrap: wrap; gap: 0.5rem clamp(0.9rem, 4vw, 1.5rem); margin-top: 0.35rem; }
   .unit { display: grid; justify-items: center; font-size: 1rem; line-height: 1.5; }
   .unit[hidden] { display: none; }
   .num { display: flex; color: var(--accent); font-size: 3.4rem; }
@@ -42,13 +43,14 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
   .road::after { width: calc(var(--p) * 100%); background: var(--accent); }
   .road svg { position: absolute; z-index: 1; left: calc(var(--p) * (100% - 22px)); }
   .next :global(.line) { display: none; font-size: 1.0625rem; line-height: 1.5; }
-  [data-counting] .next { margin-top: 0.6rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); }
-  [data-counting] .next :global(.line) { display: block; }
-  [data-counting] .next :global(.widget) { display: none; }
+  :global([data-counting]) .next { margin-top: 0.6rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); }
+  :global([data-counting]) .next :global(.line) { display: block; }
+  :global([data-counting]) .next :global(.widget) { display: none; }
   @media (min-width: 48rem) {
     .widget { width: 27rem; padding: 1rem 1.4rem 1.2rem; }
     h2 { padding-bottom: 0.6rem; font-size: 1.0625rem; }
     .count { padding-top: 0.8rem; }
+    .label { font-size: inherit; letter-spacing: normal; }
     .num { font-size: clamp(3.5rem, 5vw, 4.4rem); }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -89,8 +91,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
     if (find('today').textContent !== today) find('today').textContent = today;
 
     const target = nextCountdown(now);
-    find('count').hidden = !target;
-    widget.toggleAttribute('data-counting', Boolean(target));
+    document.documentElement.toggleAttribute('data-counting', Boolean(target));
     // Lễ kế tiếp chính là lễ đang đếm thì không nhắc lại
     find('next').hidden = target !== undefined && nextMass(now).mass === target.mass;
     if (target) {

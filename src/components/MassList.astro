@@ -18,7 +18,11 @@ const { title, masses, days } = Astro.props;
 
 <style>
   h3 { margin: 1.1rem 0 0.25rem; font-size: 1.125rem; }
-  li { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); line-height: 1.4; }
+  /* Người xem phóng chữ lớn thì tên lễ xuống dưới giờ */
+  ul { container-type: inline-size; }
+  li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); line-height: 1.4; }
   .time { flex: 0 0 4.6rem; font-size: 1.7rem; line-height: 1.2; }
+  li > :last-child { flex: 1 1 100%; min-width: 0; }
+  @container (min-width: 13rem) { li > :last-child { flex-basis: 0; } }
   .place { display: block; font-size: 1rem; color: var(--muted); }
 </style>

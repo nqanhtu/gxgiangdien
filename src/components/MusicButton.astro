@@ -16,7 +16,6 @@ const music = Object.fromEntries(Object.entries<Theme>(themes).flatMap(([id, t])
 <style>
   .music {
     /* Điện thoại: nằm cạnh tên giáo xứ ở đầu trang nên không che gì */
-    position: absolute; z-index: 5; top: 0.35rem; right: 1.125rem;
     display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; min-width: 2.75rem; justify-content: center; padding: 0 0.8rem;
     border: 1px solid #d9a441; border-radius: 1.5rem; background: var(--band); color: #fff;
     font: 600 1rem/1.3 var(--font-noi-dung); cursor: pointer;
@@ -40,11 +39,14 @@ const music = Object.fromEntries(Object.entries<Theme>(themes).flatMap(([id, t])
   .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (min-width: 48rem) {
     .music {
-      position: fixed; top: auto; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
-      min-height: 3rem; padding-inline: 1.15rem; gap: 0.6rem; box-shadow: 0 6px 20px rgb(12 20 34 / 0.35);
+      position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+      min-height: 3rem; min-width: 3rem; padding-inline: 0.8rem; box-shadow: 0 6px 20px rgb(12 20 34 / 0.35);
     }
-    .full { position: static; width: auto; height: auto; clip-path: none; }
     .short { display: none; }
+  }
+  @media (min-width: 64rem) {
+    .music { padding-inline: 1.15rem; gap: 0.6rem; }
+    .full { position: static; width: auto; height: auto; clip-path: none; }
   }
   @media print { .music { display: none; } }
 </style>

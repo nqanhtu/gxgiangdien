@@ -3,15 +3,15 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import MusicButton from '../components/MusicButton.astro';
 import { allowSearch, parish } from '../data/giao-xu.ts';
 import { themes as looks, type Theme } from '../data/giao-dien.ts';
-import { themeCalendar } from '../lib/lich.ts';
+import { countdownTimes, themeCalendar } from '../lib/lich.ts';
 
 interface Props { title?: string; description?: string }
 const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${parish.name}, ${parish.deanery}, ${parish.diocese}.` } = Astro.props;
 const themes = themeCalendar(new Date());
-const themeIds = Object.keys(looks);
+const bands = Object.fromEntries(Object.entries(looks).map(([id, t]) => [id, t.band]));
+const countdowns = countdownTimes();
 const themeCss = Object.entries<Theme>(looks)
   .map(([id, { band, mist, season, more }]) => `:root[data-theme='${id}']{${Object.entries({ band, mist, season, ...more }).map(([k, v]) => `--${k}:${v}`).join(';')}}`)
   .join('');
@@ -22,15 +22,20 @@ const themeCss = Object.entries<Theme>(looks)
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#15302a" />
     <title>{title ? `${title} | ${parish.name}` : parish.name}</title>
     <meta name="description" content={description} />
     {!allowSearch && <meta name="robots" content="noindex" />}
     <style is:inline set:html={themeCss}></style>
-    <script is:inline define:vars={{ themes, themeIds }}>
+    <script is:inline define:vars={{ themes, bands, countdowns }}>
       const today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
       const wanted = new URLSearchParams(location.search).get('mua');
       const now = themes.filter(([from]) => from <= today).at(-1) ?? themes[0];
-      document.documentElement.dataset.theme = themeIds.includes(wanted) ? wanted : now[1];
+      const theme = wanted in bands ? wanted : now[1];
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name=theme-color]').content = bands[theme];
+      // Biết trước có đếm ngược hay không để khung không nhảy khi trang vừa mở
+      if (countdowns.some((at) => at > Date.now() && at - Date.now() <= 9 * 86400000)) document.documentElement.dataset.counting = '';
       try { if (localStorage.getItem('motion') === 'off') document.documentElement.dataset.motion = 'off'; } catch {}
     </script>
     <Font cssVariable="--font-tieu-de" preload />
@@ -40,7 +45,6 @@ const themeCss = Object.entries<Theme>(looks)
     <Header />
     <main><slot /></main>
     <Footer />
-    <MusicButton />
     <script>
       import { seasonNames, seasonOf } from '../lib/lich.ts';
       const season = seasonOf(new Date());

@@ -35,6 +35,10 @@ export function nextMass(now: Date, special: SpecialDay[] = specialDays): NextMa
   throw new Error('Lịch lễ trống');
 }
 
+/** Thời điểm mọi lễ có đếm ngược, tính sẵn khi dựng trang */
+export const countdownTimes = (special: SpecialDay[] = specialDays): number[] =>
+  special.flatMap((s) => (s.masses ?? []).filter((m) => m.countdown).map((m) => Date.parse(`${s.date}T00:00:00+07:00`) + minutesOf(m.time) * 60_000));
+
 /** Lễ gần nhất có đếm ngược trong chín ngày tới, `at` là thời điểm bắt đầu */
 export function nextCountdown(now: Date, special: SpecialDay[] = specialDays): { mass: Mass; at: number } | undefined {
   return special

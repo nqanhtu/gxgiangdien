@@ -27,7 +27,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   <div class="title">
     <div class="wrap">
       <h1>Giáo xứ<br />Giang Điền</h1>
-      <p>{parish.dedication}<br />{parish.deanery}, {parish.diocese}</p>
+      <p>{parish.dedication}<br />{parish.deanery}, <span>{parish.diocese}</span></p>
     </div>
   </div>
   <div class="today"><div class="wrap"><TodayWidget /></div></div>
@@ -45,7 +45,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
 
 <style>
   /* Điện thoại: tranh, rồi khung hôm nay đè lên mép tranh, rồi tên giáo xứ */
-  .hero { --h: 19.5rem; position: relative; display: grid; background: var(--night); color: #fff; }
+  .hero { --h: 19.5rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--night); color: #fff; }
   .hero > *, .scene > * { grid-area: 1 / 1; }
   .scene { display: grid; height: var(--h); overflow: hidden; }
   .scene img { height: var(--h); object-position: 84% 50%; }
@@ -63,6 +63,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   .hero > .today { position: relative; grid-area: 2 / 1; margin-top: -2.75rem; }
   .hero > .title { position: relative; grid-area: 3 / 1; margin-top: 1.5rem; padding-bottom: 5rem; }
   .title p { text-wrap: balance; margin-top: 0.6rem; font-size: 1.125rem; }
+  .title span { display: inline-block; }
   h1 { font-size: clamp(3.2rem, 6.4vw, 5.6rem); letter-spacing: -0.01em; }
 
   button {
@@ -85,7 +86,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   @media (min-width: 75rem) {
     .hero { --h: clamp(35rem, 58.8vw, 50rem); grid-template-columns: minmax(0, 1fr); }
     /* Khung đếm ngược cao hơn, cần thêm chỗ phía trên tên giáo xứ */
-    .hero:has(:global([data-counting])) { --h: 50rem; }
+    :global([data-counting]) .hero { --h: 50rem; }
     .scene img { object-position: 75% 60%; }
     .hero > .shade { display: block; }
     .hero > .today { grid-area: 1 / 1; align-self: start; margin-top: 0; padding-top: 3rem; }

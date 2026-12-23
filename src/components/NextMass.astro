@@ -14,7 +14,7 @@ const { variant } = Astro.props;
       </div>
     </>
   ) : (
-    <p>Lễ kế tiếp: <strong><span data-day></span>, <span data-time></span></strong>, <span data-left></span></p>
+    <p>Lễ kế tiếp: <strong><span data-day></span>, <span data-time></span></strong>, <span class="at" data-left></span></p>
   )}
   {variant === 'line' && <p><span data-name></span>, tại <span data-place></span></p>}
   <p class="warn" data-warn hidden>Giờ lễ hôm nay có thể khác ngày thường. Xin xem thông báo.</p>
