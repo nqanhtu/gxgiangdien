@@ -1,27 +1,33 @@
 ---
 // Lễ kế tiếp tính trên máy người xem, vì trang được dựng sẵn từ trước.
-interface Props { variant: 'panel' | 'line' }
+interface Props { variant: 'widget' | 'line' }
 const { variant } = Astro.props;
 ---
 <div data-next-mass class={variant}>
-  {variant === 'panel' ? (
+  {variant === 'widget' ? (
     <>
-      <p>Thánh lễ kế tiếp</p>
+      <p class="label">Thánh lễ kế tiếp</p>
       <p class="time" data-time>&nbsp;</p>
-      <p class="when"><span data-day></span>, <span data-left></span></p>
+      <div>
+        <p><span data-day>&nbsp;</span>, <span data-left></span></p>
+        <p><span data-name>&nbsp;</span>, <span class="at">tại <span data-place></span></span></p>
+      </div>
     </>
   ) : (
     <p>Lễ kế tiếp: <strong><span data-day></span>, <span data-time></span></strong>, <span data-left></span></p>
   )}
-  <p><span data-name></span>, tại <span data-place></span></p>
+  {variant === 'line' && <p><span data-name></span>, tại <span data-place></span></p>}
   <p class="warn" data-warn hidden>Giờ lễ hôm nay có thể khác ngày thường. Xin xem thông báo.</p>
   <noscript><style>[data-next-mass] { display: none; }</style></noscript>
 </div>
 
 <style>
-  .panel .time { font-size: clamp(5rem, 8.4vw, 7rem); min-height: 1em; }
-  .panel .when { margin-top: 1.4rem; font-size: 1.25rem; }
-  .panel .warn { margin-top: 0.9rem; font-size: 1rem; font-weight: 600; color: var(--season); }
+  .widget { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.25rem; padding-top: 0.8rem; }
+  .widget .time { flex: none; font-size: clamp(3.75rem, 5vw, 4.5rem); }
+  .widget > div { flex: 1 1 10rem; min-width: 0; line-height: 1.45; }
+  .widget .label { flex-basis: 100%; font-weight: 600; }
+  .at { white-space: nowrap; }
+  .widget .warn { flex-basis: 100%; font-size: 1rem; font-weight: 600; color: var(--season); }
   .line { font-size: 1.25rem; }
   .line strong { font-weight: 600; }
   .line .warn { color: var(--gold); }

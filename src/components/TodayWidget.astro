@@ -1,0 +1,23 @@
+---
+import NextMass from './NextMass.astro';
+---
+<section class="widget" aria-label="Hôm nay" data-today-widget>
+  <h2><span data-today>Hôm nay</span><span class="season" data-season>&nbsp;</span></h2>
+  <NextMass variant="widget" />
+  <noscript><style is:inline>[data-today-widget] { display: none; }</style></noscript>
+</section>
+
+<style>
+  .widget { width: min(100%, 27rem); padding: 1rem 1.4rem 1.2rem; background: #fff; color: var(--ink); border-top: 5px solid var(--season); box-shadow: 0 14px 40px rgb(12 27 34 / 0.3); }
+  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); font: 600 1.0625rem/1.6 var(--font-noi-dung); }
+  .season { color: var(--season); }
+</style>
+
+<script>
+  import { dayNames } from '../data/gio-le.ts';
+  import { toVietnam } from '../lib/lich.ts';
+
+  const d = toVietnam(new Date());
+  document.querySelector('[data-today]')!.textContent =
+    `Hôm nay, ${dayNames[d.getUTCDay()].replace('Thứ', 'thứ')} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
+</script>

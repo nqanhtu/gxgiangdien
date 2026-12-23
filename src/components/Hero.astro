@@ -6,6 +6,7 @@ import leavesRight from '../assets/hero-la-phai.webp';
 import leavesLeft from '../assets/hero-la-trai.webp';
 import scene from '../assets/hero.jpg';
 import { parish } from '../data/giao-xu.ts';
+import TodayWidget from './TodayWidget.astro';
 
 const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loading: 'eager' as const };
 ---
@@ -25,6 +26,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
       <p>{parish.dedication}<br />{parish.deanery}, {parish.diocese}</p>
     </div>
   </div>
+  <div class="today"><div class="wrap"><TodayWidget /></div></div>
   <button type="button" aria-pressed="false" aria-label="Dừng chuyển động" data-motion-toggle hidden>
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path class="pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path><path class="play" d="M4 2l10 6-10 6z"></path></svg>
   </button>
@@ -47,6 +49,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   .ground { background: linear-gradient(rgb(11 26 34 / 0) 70%, rgb(11 26 34 / 0.5) 88%, rgb(11 26 34 / 0.97)); }
   .shade { background: linear-gradient(90deg, rgb(12 27 34 / 0.72), rgb(12 27 34 / 0.45) 30%, rgb(12 27 34 / 0) 44%); }
   .title { position: relative; align-self: end; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
+  .today { position: relative; align-self: start; padding-top: clamp(1.5rem, 3.4vw, 3rem); }
   .title p { margin-top: 0.6rem; font-size: 1.25rem; }
   h1 { font-size: clamp(3.2rem, 6.4vw, 5.6rem); letter-spacing: -0.01em; }
 
@@ -62,7 +65,8 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   @media (max-width: 60rem) {
     .hero { --h: clamp(30rem, 62vw, 36rem); }
     .scene img { object-position: 84% 50%; }
-    .hero > .title { grid-area: 2 / 1; margin-top: -1rem; }
+    .hero > .today { grid-area: 2 / 1; margin-top: -3rem; padding: 0; }
+    .hero > .title { grid-area: 3 / 1; margin-top: 1.75rem; }
     .hero > .shade { display: none; }
   }
 

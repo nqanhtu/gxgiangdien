@@ -7,7 +7,7 @@ import nave from '../assets/nave.jpg';
 import workshop from '../assets/xuongmoc.jpg';
 import Hero from '../components/Hero.astro';
 import PostItem from '../components/PostItem.astro';
-import TodayPanel from '../components/TodayPanel.astro';
+import MassPanel from '../components/MassPanel.astro';
 import { approved, parish } from '../data/giao-xu.ts';
 import { groups } from '../data/hoi-doan.ts';
 import { feasts } from '../data/ngay-le.ts';
@@ -22,7 +22,7 @@ const half = [400, 700, 1000, 1200];
 <Layout>
   <Hero />
 
-  <TodayPanel />
+  <MassPanel />
 
   {approved.requests && <section id="toi-muon" class="wrap section cols">
     <div>
