@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import { allowSearch, parish } from '../data/giao-xu.ts';
 
 interface Props { title?: string; description?: string }
-const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${parish.name}, ${parish.diocese}.` } = Astro.props;
+const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${parish.name}, ${parish.deanery}, ${parish.diocese}.` } = Astro.props;
 ---
 <!doctype html>
 <html lang="vi">

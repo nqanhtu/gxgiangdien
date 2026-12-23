@@ -1,7 +1,7 @@
 // Thông tin chung. Chỗ trong [NGOẶC VUÔNG] là chưa có, chạy `npm run cho-trong` để liệt kê.
 export const parish = {
   name: 'Giáo xứ Giang Điền',
-  dedication: 'Kính Thánh Giuse Thợ, Giáo phận Xuân Lộc',
+  dedication: 'Kính Thánh Giuse Thợ',
   church: 'Nhà thờ Giang Điền',
   address: '[SỐ NHÀ, TÊN ĐƯỜNG]',
   area: 'Trảng Bom, Đồng Nai',
