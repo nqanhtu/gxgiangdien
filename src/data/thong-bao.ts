@@ -1,5 +1,6 @@
 export interface Featured {
   title: string;
+  place: string;
   /** Chương trình từng ngày, giờ lễ phải khớp với specialDays trong gio-le.ts */
   days: { date: string; name: string; items: { when: string; text: string }[] }[];
   notes: string[];
@@ -8,6 +9,7 @@ export interface Featured {
 // Theo bảng "Chương trình mừng đại lễ Chúa Giáng Sinh 2026" của giáo xứ
 export const featured: Featured = {
   title: 'Chương trình mừng đại lễ Chúa Giáng Sinh 2026',
+  place: 'Các thánh lễ cử hành tại Nhà thờ Giáo xứ Giang Điền.',
   days: [
     {
       date: '2026-12-24',
