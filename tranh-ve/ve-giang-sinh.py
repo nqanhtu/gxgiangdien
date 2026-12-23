@@ -25,18 +25,15 @@ ray = lambda a, l, w: f'<path transform="rotate({a})" d="M0 {-l}Q{w} {-w} {w} 0Q
     '<defs><radialGradient id="q"><stop stop-color="#ffe9b0" stop-opacity=".75"/><stop offset=".3" stop-color="#ffd67e" stop-opacity=".28"/><stop offset="1" stop-color="#ffd67e" stop-opacity="0"/></radialGradient>'
     '<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient></defs>'))
 
-# Dây đèn lặp ngang, mỗi nhịp treo một đèn ông sao
-W, H = 300, 74
-sag = lambda x: 5 + 26 * (1 - (2 * x / W - 1) ** 2)
-wire = f'<path d="M0 5Q{W / 2} 57 {W} 5" fill="none" stroke="#6d5426" stroke-width="1.6"/>'
-bulbs = [x for x in range(15, W, 30) if abs(x - W / 2) > 12]
-bulb = lambda x, c: f'<path d="M{x} {f(sag(x))}v4" stroke="#6d5426" stroke-width="3"/><ellipse cx="{x}" cy="{f(sag(x) + 8)}" rx="3.2" ry="4.6" fill="{c}"/>'
-pts = lambda R, r: ' '.join(f'{f((R if i % 2 == 0 else r) * math.sin(i * math.pi / 5))},{f(-(R if i % 2 == 0 else r) * math.cos(i * math.pi / 5))}' for i in range(10))
-lantern = (f'<path d="M{W / 2} 31v5" stroke="#6d5426" stroke-width="1.4"/><g transform="translate({W / 2} 51)">'
-           f'<circle r="15.5" fill="none" stroke="#d9a441" stroke-width="1.4"/><polygon points="{pts(15.5, 6.4)}" fill="#c3272f"/>'
-           f'<polygon points="{pts(8.5, 3.5)}" fill="#ffd77a"/><path d="M-9 12.500l-2 8M9 12.500l2 8" stroke="#d9a441" stroke-width="1.6"/></g>')
+# Dây đèn lặp ngang, bóng năm màu
+W, H = 300, 60
+sag = lambda x: 5 + 24 * (1 - (2 * x / W - 1) ** 2)
+colors = ['#e5484d', '#f2b63c', '#3fae6a', '#4c8df0', '#ee8a3a']
+bulbs = [(x, colors[i % 5]) for i, x in enumerate(range(15, W, 30))]
 tile = lambda body, defs='': f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{defs}{body}</svg>'
-(out / 'day-den.svg').write_text(tile(wire + ''.join(bulb(x, '#d6a54e') for x in bulbs) + lantern))
-glow = '<defs><radialGradient id="g"><stop stop-color="#fff3c9"/><stop offset=".3" stop-color="#ffd67e" stop-opacity=".6"/><stop offset="1" stop-color="#ffc65c" stop-opacity="0"/></radialGradient></defs>'
+bulb = lambda x, c: (f'<g transform="translate({x} {f(sag(x))}) rotate({f((x - W / 2) / 15)})"><path d="M0-1v5" stroke="#2f4a35" stroke-width="5"/>'
+                     f'<path d="M-3.600 4H3.600C6.500 9 4 15 0 18.500-4 15-6.500 9-3.600 4Z" fill="{c}"/><path d="M-1.800 7q-1 3 .3 5.500" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.2" stroke-linecap="round"/></g>')
+(out / 'day-den.svg').write_text(tile(f'<path d="M0 5Q{W / 2} 53 {W} 5" fill="none" stroke="#2f4a35" stroke-width="2"/>' + ''.join(bulb(x, c) for x, c in bulbs)))
+glow = '<defs>' + ''.join(f'<radialGradient id="g{i}"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".28" stop-color="{c}" stop-opacity=".7"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>' for i, c in enumerate(colors)) + '</defs>'
 for name, part in (('a', bulbs[::2]), ('b', bulbs[1::2])):
-    (out / f'day-den-{name}.svg').write_text(tile(''.join(f'<circle cx="{x}" cy="{f(sag(x) + 8)}" r="11" fill="url(#g)"/>' for x in part), glow))
+    (out / f'day-den-{name}.svg').write_text(tile(''.join(f'<circle cx="{x}" cy="{f(sag(x) + 11)}" r="15" fill="url(#g{colors.index(c)})"/>' for x, c in part), glow))
