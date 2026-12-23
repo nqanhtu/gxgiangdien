@@ -1,6 +1,6 @@
 ---
 // Nhạc nền của giao diện đang dùng (trường `music` trong giao-dien.ts).
-// Trình duyệt chặn nhạc tự phát nên chỉ tải và phát khi người xem bấm.
+// Tự phát khi mở trang nếu trình duyệt cho phép, không thì chờ người xem bấm nút.
 import { themes, type Theme } from '../data/giao-dien.ts';
 const music = Object.fromEntries(Object.entries<Theme>(themes).flatMap(([id, t]) => (t.music ? [[id, t.music]] : [])));
 ---
@@ -15,10 +15,11 @@ const music = Object.fromEntries(Object.entries<Theme>(themes).flatMap(([id, t])
 
 <style>
   .music {
-    position: fixed; z-index: 5; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
-    display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0 1.15rem;
+    /* Điện thoại: nằm cạnh tên giáo xứ ở đầu trang nên không che gì */
+    position: absolute; z-index: 5; top: 0.35rem; right: 1.125rem;
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; min-width: 2.75rem; justify-content: center; padding: 0 0.8rem;
     border: 1px solid #d9a441; border-radius: 1.5rem; background: var(--band); color: #fff;
-    font: 600 1rem/1.3 var(--font-noi-dung); box-shadow: 0 6px 20px rgb(12 20 34 / 0.35); cursor: pointer;
+    font: 600 1rem/1.3 var(--font-noi-dung); cursor: pointer;
   }
   .music:hover { text-decoration: underline; text-underline-offset: 0.25em; }
   svg { flex: none; color: #f3cf8c; }
@@ -33,12 +34,17 @@ const music = Object.fromEntries(Object.entries<Theme>(themes).flatMap(([id, t])
     :global([data-motion='off']) .bars rect { animation-play-state: paused; }
   }
   @keyframes level { from { scale: 1 0.3; } to { scale: 1 1; } }
+  /* Nút gọn, trình đọc màn hình vẫn đọc câu đầy đủ */
   .short { display: none; }
-  /* Màn hình nhỏ: nút gọn để không che đồng hồ đếm ngược, trình đọc màn hình vẫn đọc câu đầy đủ */
-  @media (max-width: 48rem) {
-    .music { padding-inline: 0.9rem; gap: 0.45rem; }
-    .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .short { display: inline; }
+  @media (min-width: 22rem) { .short { display: inline; } }
+  .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (min-width: 48rem) {
+    .music {
+      position: fixed; top: auto; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+      min-height: 3rem; padding-inline: 1.15rem; gap: 0.6rem; box-shadow: 0 6px 20px rgb(12 20 34 / 0.35);
+    }
+    .full { position: static; width: auto; height: auto; clip-path: none; }
+    .short { display: none; }
   }
   @media print { .music { display: none; } }
 </style>
@@ -123,16 +129,19 @@ const music = Object.fromEntries(Object.entries<Theme>(themes).flatMap(([id, t])
     document.addEventListener('visibilitychange', () => {
       if (source) document.hidden ? context!.suspend() : context!.resume();
     });
-    // Đang nghe mà sang trang khác thì phát tiếp. Trình duyệt chưa cho thì chờ lần chạm đầu tiên.
+    // Đang nghe mà sang trang khác, trình duyệt chưa cho phát tiếp thì chờ lần chạm đầu tiên
     if (store('music') === 'on') {
       const go = (e: Event) => { if (!button.contains(e.target as Node) && !source) play(); };
       addEventListener('pointerup', go, { once: true });
       addEventListener('keydown', go, { once: true });
+    }
+    // Tự phát, trừ khi người xem đã bấm tắt
+    if (store('music') !== 'off') {
       const probe = new AudioContext();
       setTimeout(() => {
         const allowed = probe.state === 'running';
         probe.close();
-        if (allowed && !wanted && store('music') === 'on') play();
+        if (allowed && !wanted && !document.hidden && store('music') !== 'off') play();
       }, 150);
     }
   }

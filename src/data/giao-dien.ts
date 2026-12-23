@@ -11,7 +11,7 @@ export interface Theme {
   season: string;
   /** Các biến màu khác trong global.css, nếu muốn đổi thêm */
   more?: Record<string, string>;
-  /** Nhạc nền, tệp mp3 đặt trong public/nhac. Người xem bấm nút mới phát. */
+  /** Nhạc nền, tệp mp3 đặt trong public/nhac. Tự phát nếu trình duyệt cho phép. */
   music?: { src: string; title: string };
 }
 

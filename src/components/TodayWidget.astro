@@ -18,22 +18,22 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
 <style>
   .widget {
     --accent: var(--season); --rule: var(--line);
-    width: min(100%, 27rem); padding: 1rem 1.4rem 1.2rem; background: #fff; color: var(--ink);
+    width: 100%; padding: 0.65rem 1.1rem 0.9rem; background: #fff; color: var(--ink);
     border-top: 5px solid var(--season); box-shadow: 0 14px 40px rgb(12 27 34 / 0.3);
   }
   :global([data-theme='giang-sinh']) .widget {
     --accent: #f3cf8c; --rule: rgb(243 207 140 / 0.35);
     background: linear-gradient(160deg, #5a1522, #35091a); color: #fff; border-top-color: #d9a441;
   }
-  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); font: 600 1.0625rem/1.6 var(--font-noi-dung); }
+  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); font: 600 1rem/1.6 var(--font-noi-dung); }
   .season, .label span { color: var(--accent); }
-  .count { padding-top: 0.8rem; }
+  .count { padding-top: 0.5rem; }
   .label { font-weight: 600; }
   .label b { font-weight: inherit; }
-  .clock { display: flex; gap: clamp(0.9rem, 4vw, 1.5rem); margin-top: 0.5rem; }
+  .clock { display: flex; gap: clamp(0.9rem, 4vw, 1.5rem); margin-top: 0.35rem; }
   .unit { display: grid; justify-items: center; font-size: 1rem; line-height: 1.5; }
   .unit[hidden] { display: none; }
-  .num { display: flex; color: var(--accent); font-size: clamp(3.5rem, 5vw, 4.4rem); }
+  .num { display: flex; color: var(--accent); font-size: 3.4rem; }
   .digit { display: grid; width: 0.52em; height: 1em; overflow: clip; overflow-clip-margin: 0.05em; }
   .digit b { grid-area: 1 / 1; font-weight: inherit; text-align: center; }
   /* Ngôi sao đi dần tới hết đường trong 24 giờ cuối */
@@ -45,6 +45,12 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
   [data-counting] .next { margin-top: 0.6rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); }
   [data-counting] .next :global(.line) { display: block; }
   [data-counting] .next :global(.widget) { display: none; }
+  @media (min-width: 48rem) {
+    .widget { width: 27rem; padding: 1rem 1.4rem 1.2rem; }
+    h2 { padding-bottom: 0.6rem; font-size: 1.0625rem; }
+    .count { padding-top: 0.8rem; }
+    .num { font-size: clamp(3.5rem, 5vw, 4.4rem); }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .road svg { animation: beat 2s ease-in-out infinite alternate; }
     :global([data-motion='off']) .road svg { animation-play-state: paused; }

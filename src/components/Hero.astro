@@ -44,10 +44,11 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
 </script>
 
 <style>
-  .hero { --h: clamp(35rem, 58.8vw, 50rem); position: relative; display: grid; background: var(--night); color: #fff; }
+  /* Điện thoại: tranh, rồi khung hôm nay đè lên mép tranh, rồi tên giáo xứ */
+  .hero { --h: 19.5rem; position: relative; display: grid; background: var(--night); color: #fff; }
   .hero > *, .scene > * { grid-area: 1 / 1; }
   .scene { display: grid; height: var(--h); overflow: hidden; }
-  .scene img { height: var(--h); object-position: 75% 60%; }
+  .scene img { height: var(--h); object-position: 84% 50%; }
   .night { background: linear-gradient(#0a1424, #1a2a44); mix-blend-mode: multiply; opacity: 0; }
   .star { display: none; }
   /* Đêm Giáng Sinh: trời khuya, sao lấp lánh, một ngôi sao dẫn đường trên mái nhà thờ */
@@ -55,14 +56,13 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   :global([data-theme='giang-sinh']) .lights { position: relative; }
   :global([data-theme='giang-sinh']) .night { opacity: 0.84; background: linear-gradient(#0d1a3a, #24335c 45%, #5b5470); }
   :global([data-theme='giang-sinh']) .lights { filter: brightness(1.12) saturate(1.1); }
-  :global([data-theme='giang-sinh']) button { margin-top: 5rem; }
+  :global([data-theme='giang-sinh']) button { margin-top: 3.6rem; }
   :global([data-theme='chay']) .scene { filter: saturate(0.7); }
   .ground { background: linear-gradient(rgb(11 26 34 / 0) 70%, rgb(11 26 34 / 0.5) 88%, rgb(11 26 34 / 0.97)); }
-  .shade { background: linear-gradient(90deg, rgb(12 27 34 / 0.72), rgb(12 27 34 / 0.45) 30%, rgb(12 27 34 / 0) 44%); }
-  .title { position: relative; align-self: end; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
-  .today { position: relative; align-self: start; padding-top: clamp(1.5rem, 3.4vw, 3rem); }
-  :global([data-theme='giang-sinh']) .today { padding-top: 4.75rem; }
-  .title p { margin-top: 0.6rem; font-size: 1.25rem; }
+  .shade { display: none; background: linear-gradient(90deg, rgb(12 27 34 / 0.72), rgb(12 27 34 / 0.45) 30%, rgb(12 27 34 / 0) 44%); }
+  .hero > .today { position: relative; grid-area: 2 / 1; margin-top: -2.75rem; }
+  .hero > .title { position: relative; grid-area: 3 / 1; margin-top: 1.5rem; padding-bottom: 5rem; }
+  .title p { text-wrap: balance; margin-top: 0.6rem; font-size: 1.125rem; }
   h1 { font-size: clamp(3.2rem, 6.4vw, 5.6rem); letter-spacing: -0.01em; }
 
   button {
@@ -74,21 +74,24 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   button[hidden], .play, [aria-pressed='true'] .pause { display: none; }
   [aria-pressed='true'] .play { display: inline; }
 
-  @media (min-width: 75.01rem) {
+  @media (min-width: 48rem) {
+    .hero { --h: clamp(30rem, 62vw, 36rem); grid-template-columns: auto minmax(0, 1fr); }
+    .hero > :not(.today, .title) { grid-column: 1 / -1; }
+    .hero > .today { margin-top: -3rem; }
+    .hero > .title { grid-area: 2 / 2; margin-top: 1.75rem; padding-bottom: 6rem; }
+    .title p { font-size: 1.25rem; }
+  }
+  /* Máy tính: tên giáo xứ và khung hôm nay nằm trên tranh, bên trái nhà thờ */
+  @media (min-width: 75rem) {
+    .hero { --h: clamp(35rem, 58.8vw, 50rem); grid-template-columns: minmax(0, 1fr); }
     /* Khung đếm ngược cao hơn, cần thêm chỗ phía trên tên giáo xứ */
     .hero:has(:global([data-counting])) { --h: 50rem; }
-  }
-  @media (max-width: 75rem) {
-    .hero { --h: clamp(30rem, 62vw, 36rem); }
-    .scene img { object-position: 84% 50%; }
-    .hero > .today.today { grid-area: 2 / 1; margin-top: -3rem; padding: 0; }
-    .hero > .title { grid-area: 3 / 1; margin-top: 1.75rem; }
-  }
-  @media (min-width: 48rem) and (max-width: 75rem) {
-    .hero { grid-template-columns: auto minmax(0, 1fr); }
-    .hero > :not(.today, .title) { grid-column: 1 / -1; }
-    .hero > .title { grid-area: 2 / 2; }
-    .hero > .shade { display: none; }
+    .scene img { object-position: 75% 60%; }
+    .hero > .shade { display: block; }
+    .hero > .today { grid-area: 1 / 1; align-self: start; margin-top: 0; padding-top: 3rem; }
+    :global([data-theme='giang-sinh']) .hero > .today { padding-top: 4.75rem; }
+    .hero > .title { grid-area: 1 / 1; align-self: end; margin-top: 0; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
+    :global([data-theme='giang-sinh']) button { margin-top: 5rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {

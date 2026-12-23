@@ -32,14 +32,20 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
 </Layout>
 
 <style>
-  .top { padding-block: 3.75rem 4.5rem; }
-  :global([data-theme='giang-sinh']) .top { padding-top: 6rem; }
-  .lead { margin-block: 0.9rem 2.25rem; max-width: 54ch; font-size: 1.25rem; }
+  .top { padding-block: 2rem 3rem; }
+  :global([data-theme='giang-sinh']) .top { padding-top: 4.25rem; }
+  .lead { margin-block: 0.6rem 1.5rem; max-width: 54ch; }
   .cards { display: flex; flex-wrap: wrap; gap: 1.75rem; }
   article { flex: 1 1 26rem; min-width: 0; color: #fff; }
-  article img { height: clamp(15rem, 27vw, 23rem); object-position: 50% 60%; }
+  article img { height: clamp(11.5rem, 27vw, 23rem); object-position: 50% 60%; }
   article div { padding: 1.5rem clamp(1.4rem, 2.6vw, 2.1rem) 1.6rem; }
   article p { margin-block: 0.5rem 0.9rem; }
   ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
   li { flex: 1 1 18.75rem; min-width: 0; padding-block: 1rem 0.75rem; border-top: 1px solid var(--line-strong); }
+
+  @media (min-width: 48rem) {
+    .top { padding-block: 3.75rem 4.5rem; }
+    :global([data-theme='giang-sinh']) .top { padding-top: 6rem; }
+    .lead { margin-block: 0.9rem 2.25rem; font-size: 1.25rem; }
+  }
 </style>

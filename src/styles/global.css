@@ -40,12 +40,12 @@ h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
 h3.serif { font-size: 1.7rem; font-weight: 500; line-height: 1.25; }
 h3.serif.large { font-size: 2.35rem; line-height: 1.18; }
 
-.wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: 1.5rem; }
-.section { padding-block: 4.75rem 5.25rem; }
+.wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: 1.125rem; }
+.section { padding-block: 2.75rem 3rem; }
 .mist { background: var(--mist); }
-.cols { display: flex; flex-wrap: wrap; gap: 2.5rem 3.75rem; }
+.cols { display: flex; flex-wrap: wrap; gap: 1.75rem 3.75rem; }
 .cols > * { flex: 1 1 22rem; min-width: 0; }
-.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.25rem; margin-bottom: 1.9rem; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.25rem; margin-bottom: 1.25rem; }
 .small { font-size: 1rem; color: var(--muted); }
 .muted { color: var(--muted); }
 .time { font-family: var(--font-tieu-de); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; line-height: 1; }
@@ -56,6 +56,12 @@ h3.serif.large { font-size: 2.35rem; line-height: 1.18; }
 }
 .button:hover { text-decoration: underline; }
 .link { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 600; }
+
+@media (min-width: 48rem) {
+  .wrap { padding-inline: 1.5rem; }
+  .section { padding-block: 4.75rem 5.25rem; }
+  .cols { row-gap: 2.5rem; }
+}
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 

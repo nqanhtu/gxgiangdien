@@ -32,12 +32,18 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
 
 <style>
   header { position: relative; z-index: 2; view-transition-name: site-header; background: var(--band); color: #fff; }
-  .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-block: 0.75rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-size: 1.55rem; text-decoration: none; }
-  nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-block: 0.35rem 0.2rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 1.4rem; text-decoration: none; }
+  /* Điện thoại: menu nằm gọn một hàng, trải đều */
+  nav { display: flex; flex: 1 1 100%; flex-wrap: wrap; justify-content: space-between; font-size: 0.9375rem; letter-spacing: -0.01em; }
   nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
   nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
   nav a[aria-current] { text-decoration-color: var(--gold); }
+  @media (min-width: 48rem) {
+    .wrap { padding-block: 0.75rem; }
+    .brand { gap: 0.75rem; font-size: 1.55rem; }
+    nav { flex: none; column-gap: 1.5rem; font-size: inherit; letter-spacing: normal; }
+  }
 
   /* Dây đèn chỉ treo trong mùa Giáng Sinh */
   .garland { display: none; }
