@@ -12,6 +12,8 @@ export interface SpecialDay {
   /** yyyy-mm-dd */
   date: string;
   name: string;
+  /** Tên dịp, ghi thành tiêu đề "Giờ lễ Giáng Sinh" ở trang chủ */
+  occasion: string;
   /**
    * TẤT CẢ các lễ trong ngày đó, thay hẳn lịch thường.
    * Để null khi chưa có giờ: trang sẽ nhắc giờ có thể khác.
@@ -57,6 +59,7 @@ export const specialDays: SpecialDay[] = [
   {
     date: '2026-12-24',
     name: 'Vọng Giáng Sinh',
+    occasion: 'Giáng Sinh',
     masses: [
       { time: '4g30', name: 'Lễ sáng', place: CHURCH },
       { time: '20g00', name: 'Canh thức và lễ đêm Giáng Sinh', place: CHURCH, countdown: 'Lễ Vọng Giáng Sinh' },
@@ -65,12 +68,13 @@ export const specialDays: SpecialDay[] = [
   {
     date: '2026-12-25',
     name: 'Chúa Giáng Sinh',
+    occasion: 'Giáng Sinh',
     masses: [
       { time: '5g00', name: 'Lễ Giáng Sinh, sáng', place: CHURCH },
       { time: '17g00', name: 'Lễ Giáng Sinh, chiều', place: CHURCH },
     ],
   },
-  { date: '2027-02-06', name: 'Mùng Một Tết Đinh Mùi', masses: null },
+  { date: '2027-02-06', name: 'Mùng Một Tết Đinh Mùi', occasion: 'Tết', masses: null },
 ];
 
 export const places = [

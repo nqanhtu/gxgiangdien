@@ -2,6 +2,9 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
+  // Ngay sau khi cập nhật, vài máy chủ Cloudflare còn bản cũ và báo 404 cho tệp mới.
+  // CSS nằm sẵn trong trang thì không bao giờ mất màu.
+  build: { inlineStylesheets: 'always' },
   fonts: [
     {
       name: 'EB Garamond',

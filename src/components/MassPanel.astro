@@ -8,7 +8,7 @@ const [weekday, saturday, sunday] = weekGroups;
 const special = specialDays.flatMap((s) => {
   if (!s.masses) return [];
   const day = dayNames[new Date(s.date).getUTCDay()];
-  return [{ date: s.date, title: `${day} ${Number(s.date.slice(8))}/${Number(s.date.slice(5, 7))}, ${s.name}`, masses: s.masses }];
+  return [{ date: s.date, occasion: s.occasion, title: `${day} ${Number(s.date.slice(8))}/${Number(s.date.slice(5, 7))}, ${s.name}`, masses: s.masses }];
 });
 const confession = filled(parish.confession) ? [['Giờ giải tội', parish.confession], ['Giờ khác', 'Hẹn với cha xứ']] : [];
 const office = [
@@ -35,8 +35,8 @@ const hasTabs = tabs.length > 1;
       <div role={hasTabs ? 'tabpanel' : undefined} id="panel-0" aria-labelledby={hasTabs ? 'tab-0' : undefined}>
         {special.length > 0 && (
           <div class="special" data-special-week>
-            <p>Giờ lễ riêng, thay lịch thường</p>
-            <div class="week">{special.map(({ date, ...s }) => <div data-special-date={date}><MassList {...s} /></div>)}</div>
+            <p data-special-title>Giờ lễ {[...new Set(special.map((s) => s.occasion))].join(', ')}</p>
+            <div class="week">{special.map(({ date, occasion, ...s }) => <div data-special-date={date} data-occasion={occasion}><MassList {...s} /></div>)}</div>
           </div>
         )}
         <div class="week">
@@ -85,7 +85,11 @@ const hasTabs = tabs.length > 1;
   const special = [...document.querySelectorAll<HTMLElement>('[data-special-date]')];
   for (const el of special) el.hidden = el.dataset.specialDate! < isoDate(d) || el.dataset.specialDate! > until;
   const box = document.querySelector<HTMLElement>('[data-special-week]');
-  if (box) box.hidden = special.every((el) => el.hidden);
+  if (box) {
+    const names = new Set(special.filter((el) => !el.hidden).map((el) => el.dataset.occasion));
+    box.hidden = names.size === 0;
+    box.querySelector('[data-special-title]')!.textContent = `Giờ lễ ${[...names].join(', ')}`;
+  }
 
   // Bảng lịch thường bỏ những ngày đã có giờ riêng
   for (const el of document.querySelectorAll<HTMLElement>('.info [data-days]')) {

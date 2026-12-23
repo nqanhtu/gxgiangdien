@@ -26,10 +26,10 @@ test('tính theo giờ Việt Nam dù đang là hôm trước theo UTC', () => {
 });
 
 test('giờ lễ riêng thay lịch thường, chưa có giờ thì nhắc', () => {
-  const night = [{ date: '2026-12-24', name: 'Lễ đêm', masses: [{ time: '20g00', name: 'Lễ đêm', place: 'Nhà thờ' }] }];
+  const night = [{ date: '2026-12-24', name: 'Lễ đêm', occasion: 'Giáng Sinh', masses: [{ time: '20g00', name: 'Lễ đêm', place: 'Nhà thờ' }] }];
   assert.equal(nextMass(vn('2026-12-24T03:00'), night).mass.time, '20g00');
   assert.equal(isUncertain(vn('2026-12-24T03:00'), night), false);
-  assert.equal(isUncertain(vn('2026-12-24T03:00'), [{ date: '2026-12-24', name: 'Lễ đêm', masses: null }]), true);
+  assert.equal(isUncertain(vn('2026-12-24T03:00'), [{ date: '2026-12-24', name: 'Lễ đêm', occasion: 'Giáng Sinh', masses: null }]), true);
 });
 
 test('lịch từng ngày xếp theo giờ tăng dần', () => {

@@ -39,8 +39,8 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
 
   <section class="special" data-special>
     <div class="wrap section">
-      <h2>Ngày có giờ lễ riêng</h2>
-      <p class="note">Trong những ngày này, giờ dưới đây thay hẳn lịch thường.</p>
+      <h2>Giờ lễ dịp lễ, Tết</h2>
+      <p class="note">Những ngày này giờ lễ khác ngày thường.</p>
       <div class="groups">
         {specialDays.map((s) => (
           <div data-date={s.date}>
@@ -53,8 +53,8 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
 
   <section class="week">
     <div class="wrap section">
-      <h2>Lịch thường trong tuần</h2>
-      <p class="note">Áp dụng cho những ngày không có giờ lễ riêng. Giờ ghi là giờ chuông II. Lễ chiều thứ Bảy là lễ Chúa nhật.</p>
+      <h2>Giờ lễ trong tuần</h2>
+      <p class="note">Giờ ghi là giờ chuông II. Lễ chiều thứ Bảy là lễ Chúa nhật. Dịp lễ, Tết giờ lễ có thể khác.</p>
       <div class="groups">{weekGroups.map((g) => <MassList {...g} />)}</div>
     </div>
   </section>
@@ -113,7 +113,7 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
     const own = lists.some((l) => l.dataset.dayMasses === isoDate(date));
     if (own) b.dataset.dayButton = isoDate(date);
     if (i === 0) select(b.dataset.dayButton!);
-    b.querySelector('[data-note]')!.textContent = i === 0 ? 'Hôm nay' : own ? `${date.getUTCDate()}/${date.getUTCMonth() + 1}, giờ riêng` : '';
+    b.querySelector('[data-note]')!.textContent = i === 0 ? 'Hôm nay' : own ? `${date.getUTCDate()}/${date.getUTCMonth() + 1}` : '';
   }
   for (const b of buttons) {
     b.addEventListener('click', () => {
