@@ -43,6 +43,6 @@ Trang đang chặn máy tìm kiếm. Khi nội dung đã đủ, đổi `allowSea
 ## Ghi chú
 
 - Lễ kế tiếp và mùa phụng vụ tính trên máy người xem, theo giờ Việt Nam. Mùa tính từ ngày Phục Sinh nên không phải sửa hằng năm; `ngay-le.ts` và `specialDays` thì phải cập nhật.
-- Hình trong `src/assets` là hình vẽ tạm, trừ `huyhieu.png` là huy hiệu Xứ Đoàn Truyền Tin. Thay ảnh thật cùng tên tệp là được, nhớ sửa phần mô tả `alt`.
+- Hình trong `src/assets` là hình vẽ tạm, trừ `huyhieu.png` là huy hiệu Xứ Đoàn Truyền Tin. Nhà thờ trong `hero`, `densao`, `gianhang` vẽ theo ảnh thật của Nhà thờ Giang Điền. Thay ảnh thật cùng tên tệp là được, nhớ sửa phần mô tả `alt`.
 - Cảnh đầu trang chủ (`src/components/Hero.astro`) ghép từ `hero.jpg` và ba lớp `hero-*.webp` cùng cỡ. Khi thay bằng ảnh thật, bỏ ba lớp này.
 - Hiệu ứng tự tắt khi máy người xem bật "giảm chuyển động". Nút góc trên bên phải trang chủ dừng lá và ánh sao.
