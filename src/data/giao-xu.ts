@@ -17,3 +17,6 @@ export const parish = {
   confession: '[GIỜ GIẢI TỘI]',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Nhà thờ Giang Điền'),
 };
+
+// Đổi thành true khi nội dung đã đủ, để Google được đưa trang vào kết quả tìm kiếm
+export const allowSearch = false;

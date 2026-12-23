@@ -34,6 +34,12 @@ Thêm một mục vào `groups` trong `hoi-doan.ts` là có trang `/hoi-doan/<id
 
 Khi có giờ lễ riêng, thay `masses: null` bằng **toàn bộ** các lễ trong ngày đó. Đồng hồ "Thánh lễ kế tiếp" sẽ theo lịch này.
 
+## Đưa lên mạng
+
+Repo kết nối với Cloudflare Workers: mỗi lần `main` thay đổi, Cloudflare chạy `npm run build` rồi `npx wrangler deploy`. Cấu hình ở `wrangler.jsonc`; `name` phải trùng tên Worker trên Cloudflare.
+
+Trang đang chặn máy tìm kiếm. Khi nội dung đã đủ, đổi `allowSearch` thành `true` trong `src/data/giao-xu.ts`.
+
 ## Ghi chú
 
 - Lễ kế tiếp và mùa phụng vụ tính trên máy người xem, theo giờ Việt Nam. Mùa tính từ ngày Phục Sinh nên không phải sửa hằng năm; `ngay-le.ts` và `specialDays` thì phải cập nhật.

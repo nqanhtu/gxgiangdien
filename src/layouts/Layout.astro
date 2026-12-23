@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { parish } from '../data/giao-xu.ts';
+import { allowSearch, parish } from '../data/giao-xu.ts';
 
 interface Props { title?: string; description?: string }
 const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${parish.name}, ${parish.diocese}.` } = Astro.props;
@@ -16,6 +16,7 @@ const { title, description = `Giờ lễ, thông báo và sinh hoạt của ${pa
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title ? `${title} | ${parish.name}` : parish.name}</title>
     <meta name="description" content={description} />
+    {!allowSearch && <meta name="robots" content="noindex" />}
     <Font cssVariable="--font-tieu-de" preload />
     <Font cssVariable="--font-noi-dung" />
   </head>
