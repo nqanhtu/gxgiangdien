@@ -24,17 +24,6 @@ const themeCss = Object.entries<Theme>(looks)
     <title>{title ? `${title} | ${parish.name}` : parish.name}</title>
     <meta name="description" content={description} />
     {!allowSearch && <meta name="robots" content="noindex" />}
-    <script is:inline>
-      // Thiếu tệp script vì trang vừa cập nhật: tải lại sau 3 giây, mỗi phút nhiều nhất một lần
-      addEventListener('error', (e) => {
-        if (e.target?.tagName !== 'SCRIPT') return;
-        try {
-          if (Date.now() - Number(sessionStorage.getItem('reloaded')) < 60000) return;
-          sessionStorage.setItem('reloaded', String(Date.now()));
-          setTimeout(() => location.reload(), 3000);
-        } catch {}
-      }, true);
-    </script>
     <style is:inline set:html={themeCss}></style>
     <script is:inline define:vars={{ themes, themeIds }}>
       const today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);

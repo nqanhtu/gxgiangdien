@@ -15,7 +15,8 @@
     "cho-trong": "node scripts/tim-cho-trong.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "rolldown": "^1.5.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

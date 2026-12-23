@@ -1,10 +1,12 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { inlineScripts } from './scripts/gop-script.mjs';
 
 export default defineConfig({
   // Ngay sau khi cập nhật, vài máy chủ Cloudflare còn bản cũ và báo 404 cho tệp mới.
-  // CSS nằm sẵn trong trang thì không bao giờ mất màu.
+  // CSS và script nằm sẵn trong trang thì không bao giờ mất màu hay đứng đồng hồ.
   build: { inlineStylesheets: 'always' },
+  integrations: [inlineScripts()],
   fonts: [
     {
       name: 'EB Garamond',
