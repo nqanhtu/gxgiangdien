@@ -37,7 +37,7 @@ Khi có giờ lễ riêng, thay `masses: null` bằng **toàn bộ** các lễ t
 
 Thêm `countdown: 'Tên lễ'` vào một lễ thì trang chủ đếm ngược tới giờ lễ đó, bắt đầu trước chín ngày.
 
-Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` vào địa chỉ; tên các giao diện ở `giao-dien.ts`. Dây đèn và bầu trời sao của Giáng Sinh vẽ bằng `tranh-ve/ve-giang-sinh.py`.
+Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` vào địa chỉ; tên các giao diện ở `giao-dien.ts`. Dây đèn, sao, mây và quầng sáng vẽ bằng `tranh-ve/ve-giang-sinh.py`.
 
 Nhạc nền khai báo ở `music` trong `giao-dien.ts`. Bản "Đêm Thánh Vô Cùng" do `tranh-ve/soan-dem-thanh.py` tự tổng hợp từ giai điệu đã hết bản quyền. Khi thay bằng bản thu khác, giáo xứ phải có quyền dùng bản thu đó.
 
@@ -50,7 +50,8 @@ Trang đang chặn máy tìm kiếm. Khi nội dung đã đủ, đổi `allowSea
 ## Ghi chú
 
 - Lễ kế tiếp và mùa phụng vụ tính trên máy người xem, theo giờ Việt Nam. Mùa tính từ ngày Phục Sinh nên không phải sửa hằng năm; `ngay-le.ts` `specialDays` và ngày Tết trong `giao-dien.ts` thì phải cập nhật.
-- Hình trong `src/assets` là hình vẽ tạm, trừ `huyhieu.png` là huy hiệu Xứ Đoàn Truyền Tin. Nhà thờ trong `hero`, `densao`, `gianhang` vẽ theo ảnh thật của Nhà thờ Giang Điền. Thay ảnh thật cùng tên tệp là được, nhớ sửa phần mô tả `alt`.
+- Hình trong `src/assets` là hình vẽ tạm, trừ `huyhieu.png` là huy hiệu Xứ Đoàn Truyền Tin. Nhà thờ trong `hero-nha-tho`, `densao`, `gianhang` vẽ theo ảnh thật của Nhà thờ Giang Điền. Thay ảnh thật cùng tên tệp là được, nhớ sửa phần mô tả `alt`.
 - Trang lấy tone sáng làm chủ đạo, mùa nào cũng vậy. Mỗi mùa chỉ đổi màu nhấn, màu nền nhạt và chân trang.
-- Cảnh đầu trang chủ (`src/components/Hero.astro`) ghép từ `hero.jpg` và lớp đèn `hero-den.webp` cùng cỡ. Khi thay bằng ảnh thật, bỏ lớp đèn.
+- Cảnh đầu trang chủ (`src/components/Hero.astro`) ghép từ nhà thờ nền trong suốt `hero-nha-tho.webp`, lớp đèn `hero-den.webp` và trời, mây, sao trong `src/assets/troi`, cùng cỡ.
+- Cảnh trời sáng tối theo giờ thật ở Việt Nam, tính từ độ cao mặt trời tại Giang Điền. Màu và các mốc ở `src/lib/troi.js`. Xem thử giờ khác bằng cách thêm `?gio=18:30` vào địa chỉ trang chủ.
 - Hiệu ứng tự tắt khi máy người xem bật "giảm chuyển động". Nút ở góc trên tranh trang chủ (điện thoại bên trái, màn hình lớn bên phải) dừng dây đèn và ngôi sao đếm ngược; mùa không có gì chuyển động thì nút tự ẩn.

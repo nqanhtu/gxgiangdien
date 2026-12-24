@@ -10,8 +10,7 @@ for x in range(-600,2500,210): b+=f'<path d="M{1120+(x-1120)*.55:.0f} 868L{x} 10
 for y in(886,914,955): b+=R(0,y,1800,2,'#a79e90','opacity=".45"')
 b+=T+G.church_front()+'</g>'
 d+=G.defs()
-save('hero',1800,1000,d,b)
 def raw(n,body): open(f'img/{n}.html','w').write(f'<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000"><defs>{F}{GL}{G.defs()}{G.LIGHTDEFS}</defs>{body}</svg>')
-raw('lights',T+G.lights()+'</g>')
+raw('hero',b); raw('lights',T+G.lights()+'</g>')
 '''
 exec(compile(head+hero,'x','exec'))

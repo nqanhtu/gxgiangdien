@@ -35,8 +35,7 @@ def church(cx,g,k,wall,sh,roof,lit):
     return s
 # 1 hero
 d=lg('sky',[(0,'#86c1df',1),(.32,'#bcdeea',1),(.52,'#f6ecd6',1),(.7,'#fbdfb4',1)])+lg('mist',[(0,'#fdf1dc',0),(.5,'#fdf1dc',.6),(1,'#fdf1dc',0)])+lg('dark',[(0,'#0b1a22',0),(.55,'#0b1a22',.72),(1,'#0b1a22',.97)])+lg('path',[(0,'#ffd891',.8),(1,'#f0b867',0)])
-b=R(0,0,1800,1000,'url(#sky)')+f'<ellipse cx="1210" cy="600" rx="620" ry="420" fill="url(#warm)"/>'
-for y,x,l,o in[(170,300,560,.75),(240,860,560,.7),(320,120,460,.7),(365,1250,520,.7)]: b+=f'<ellipse cx="{x+l/2}" cy="{y}" rx="{l/2}" ry="13" fill="#ffffff" opacity="{o}" filter="url(#b6)"/>'
+b=''  # trời, mây, quầng sáng nằm riêng trong Hero.astro và ve-troi.py để đổi theo giờ
 b+=Pa(ridge(694,16,120,1800,1000),'#6f9c7c')+foliage(700,696,700,640,12,'#5f8f6e',11)
 b+=church(1210,800,1.02,'#d9d0bf','#7d8784','#36474c','#ffd78e')+f'<ellipse cx="1210" cy="735" rx="170" ry="120" fill="url(#warm)" opacity=".7"/>'
 b+=Pa(ridge(812,7,140,1800,1000),'#1c3533')+Pa("M1160 812H1260L1400 1000H980z",'url(#path)','opacity=".28" filter="url(#b20)"')
