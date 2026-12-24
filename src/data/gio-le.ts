@@ -62,7 +62,7 @@ export const specialDays: SpecialDay[] = [
     occasion: 'Giáng Sinh',
     masses: [
       { time: '4g30', name: 'Lễ sáng', place: CHURCH },
-      { time: '20g00', name: 'Canh thức và lễ đêm Giáng Sinh', place: CHURCH, countdown: 'Lễ Vọng Giáng Sinh' },
+      { time: '20g00', name: 'Canh thức và lễ đêm Giáng Sinh', place: CHURCH, countdown: 'Lễ Đêm Giáng Sinh' },
     ],
   },
   {

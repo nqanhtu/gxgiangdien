@@ -78,7 +78,7 @@ test('xem thử ngày khác bằng ?ngay=', () => {
   assert.equal(day(''), isoDate(toVietnam(new Date())));
 });
 
-test('đếm ngược tới Lễ Vọng Giáng Sinh', () => {
+test('đếm ngược tới Lễ Đêm Giáng Sinh', () => {
   const left = (s: string) => {
     const c = nextCountdown(vn(s));
     return c && (c.at - vn(s).getTime()) / 60_000;
