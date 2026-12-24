@@ -63,8 +63,12 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
   :global([data-theme='giang-sinh']) .guide { display: block; }
   :global([data-theme='giang-sinh']) button { margin-top: 3.6rem; }
   :global([data-theme='chay']) .scene { filter: saturate(0.7); }
-  /* Lớp trắng mờ để tên giáo xứ đọc rõ trên tranh */
-  .shade { display: none; background: linear-gradient(90deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.8) 30%, rgb(255 255 255 / 0) 48%); }
+  /* Lớp mờ để tên giáo xứ đọc rõ trên tranh. Phải có position, không thì .scene (isolation) vẽ đè lên.
+     Mép mờ tính theo cột nội dung nên màn hình rộng cỡ nào cũng phủ đủ chữ. Ban ngày màu trắng, chiều xuống ngả theo màu trời */
+  .shade {
+    --edge: max(0px, (100% - 75rem) / 2); --fade: linear-gradient(90deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.8) calc(var(--edge) + 22rem), rgb(0 0 0 / 0) calc(var(--edge) + 36.5rem));
+    position: relative; display: none; background: var(--tint); -webkit-mask-image: var(--fade); mask-image: var(--fade);
+  }
   .hero > .today { position: relative; grid-area: 2 / 1; margin-top: -2.75rem; padding-bottom: 4.25rem; }
   /* Tên lớn chỉ dành cho trình đọc màn hình */
   .hero > .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -101,7 +105,7 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
     .hero > .shade { display: block; }
     /* Trời tối thì chữ trên tranh màu trắng */
     .hero[data-dark] > .title { color: #fff; }
-    .hero[data-dark] > .shade { background: linear-gradient(90deg, rgb(10 18 44 / 0.62), rgb(10 18 44 / 0.45) 30%, rgb(10 18 44 / 0) 48%); }
+    .hero[data-dark] > .shade { background: rgb(10 18 44 / 0.7); }
     .hero > .today { grid-area: 1 / 1; align-self: start; margin-top: 0; padding-top: 3rem; }
     :global([data-theme='giang-sinh']) .hero > .today { padding-top: 4.75rem; }
     .hero > .title { grid-area: 1 / 1; align-self: end; margin-top: 0; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
