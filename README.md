@@ -28,7 +28,7 @@ npm run dev
 | Địa chỉ, điện thoại, cha xứ, giờ giải tội | `src/data/giao-xu.ts` |
 | Thông báo | `src/data/thong-bao.ts` |
 | Mục "Tôi muốn…" (đang là mẫu nên ẩn, bật bằng `approved` trong `giao-xu.ts`) | `src/data/toi-muon.ts` |
-| Hội đoàn và chuyên trang | `src/data/hoi-doan.ts` |
+| Thiếu nhi, Giới trẻ và chuyên trang | `src/data/hoi-doan.ts` |
 | Giao diện theo mùa và theo dịp (màu, ngày đổi) | `src/data/giao-dien.ts` |
 | Các ngày lễ trên trang chủ | `src/data/ngay-le.ts` |
 

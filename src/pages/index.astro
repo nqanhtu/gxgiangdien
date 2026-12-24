@@ -46,7 +46,7 @@ const news = latestNews(groups);
   </section>
 
   {news.length > 0 && <section class="wrap section" data-news>
-    <div class="head"><h2>Tin hội đoàn</h2><a class="link" href="/hoi-doan/">Xem tất cả hội đoàn</a></div>
+    <div class="head"><h2>Tin Thiếu nhi và Giới trẻ</h2><a class="link" href="/nguoi-tre/">Vào trang của hai nhóm</a></div>
     <ul class="news">
       {news.map((n) => (
         <li data-date={n.date} style={`--group: ${n.group.color}`}>
@@ -109,8 +109,8 @@ const news = latestNews(groups);
       <dl>
         {filled(parish.priest) && <><dt>Cha xứ</dt><dd>{parish.priest}</dd></>}
         {filled(parish.subparishes) && <><dt>Giáo khu</dt><dd>{parish.subparishes}</dd></>}
-        <dt>Hội đoàn</dt>
-        <dd>{groups.map((g) => <><a href={`/${g.id}/`}>{g.name}</a>, </>)}<a href="/hoi-doan/">xem tất cả</a></dd>
+        <dt>Người trẻ</dt>
+        <dd>{groups.map((g, i) => <>{i > 0 && ', '}<a href={`/${g.id}/`}>{g.name}</a></>)}</dd>
       </dl>
     </div>
   </section>

@@ -11,7 +11,7 @@ const links = [
   { label: 'Giờ lễ', href: '/gio-le/' },
   ...(approved.requests ? [{ label: 'Tôi muốn', href: '/#toi-muon' }] : []),
   { label: 'Thông báo', href: '/thong-bao/' },
-  { label: 'Hội đoàn', href: '/hoi-doan/' },
+  { label: 'Người trẻ', href: '/nguoi-tre/', full: 'Thiếu nhi và Giới trẻ' },
   { label: 'Giáo xứ', href: '/#giao-xu' },
   { label: 'Liên hệ', href: '#lien-he' },
 ];
@@ -25,7 +25,7 @@ const path = Astro.url.pathname;
     </a>
     <p class="under">{parish.deanery}, <span>{parish.diocese}</span></p>
     <nav aria-label="Trang">
-      {links.map((l) => <a href={l.href} aria-current={current(l.href, path)}>{l.home && <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11 12 3.500 20.500 11M5.500 9.500V20.500H10V14.500H14V20.500H18.500V9.500"></path></svg>}<span class:list={{ home: l.home }}>{l.label}</span></a>)}
+      {links.map((l) => <a href={l.href} aria-current={current(l.href, path)}>{l.home && <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11 12 3.500 20.500 11M5.500 9.500V20.500H10V14.500H14V20.500H18.500V9.500"></path></svg>}<span class:list={{ home: l.home }}>{l.full ? <><span class="short">{l.label}</span><span class="full">{l.full}</span></> : l.label}</span></a>)}
     </nav>
   </div>
   <div class="garland" aria-hidden="true" style={`--day: url("${garland}")`}>
@@ -45,6 +45,8 @@ const path = Astro.url.pathname;
   /* Điện thoại dùng thanh dưới cùng, xem TabBar.astro */
   nav { display: none; }
   nav a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
+  /* Tên đầy đủ chỉ hiện khi màn hình đủ rộng */
+  .full { display: none; }
   nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
   nav a[aria-current] { text-decoration-color: var(--season); }
   @media (min-width: 48rem) {
@@ -59,6 +61,8 @@ const path = Astro.url.pathname;
   @media (min-width: 64rem) {
     nav { column-gap: 1.5rem; font-size: inherit; }
     .home { position: static; width: auto; height: auto; clip-path: none; }
+    .short { display: none; }
+    .full { display: inline; }
   }
 
   /* Dây đèn chỉ treo trong mùa Giáng Sinh */

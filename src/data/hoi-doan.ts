@@ -156,7 +156,7 @@ export const groups: Group[] = [
   },
 ];
 
-// Tên gợi ý, chờ giáo xứ gửi danh sách
+// Tên gợi ý, chưa hiện ở đâu. Khi giáo xứ gửi đủ danh sách thì mở lại trang Hội đoàn ở /hoi-doan/ và bỏ chuyển hướng 302 trong public/_redirects
 export const otherGroups = [
   { name: 'Ca đoàn', note: '[TÊN CÁC CA ĐOÀN, GIỜ TẬP HÁT]' },
   { name: 'Gia trưởng', note: '[NGƯỜI LIÊN HỆ]' },

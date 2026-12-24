@@ -9,6 +9,7 @@ export default defineConfig({
   build: { inlineStylesheets: 'always', redirects: false },
   // Link cũ của chuyên trang, chỉ dùng ở localhost. Trên web thật dùng public/_redirects
   redirects: {
+    '/hoi-doan': '/nguoi-tre/',
     '/hoi-doan/gioi-tre': '/gioi-tre/',
     '/hoi-doan/xu-doan-truyen-tin': '/xu-doan-truyen-tin/',
   },

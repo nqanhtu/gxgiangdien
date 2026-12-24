@@ -1,14 +1,11 @@
 ---
 import Photo from '../../components/Photo.astro';
-import { groups, otherGroups } from '../../data/hoi-doan.ts';
+import { groups } from '../../data/hoi-doan.ts';
 import Layout from '../../layouts/Layout.astro';
-import { filled } from '../../lib/noi-dung.ts';
-
-const others = otherGroups.filter((g) => filled(g.name, g.note));
 ---
-<Layout title="Hội đoàn" description="Các hội đoàn của Giáo xứ Giang Điền: giờ lễ, sinh hoạt và cách liên hệ.">
+<Layout title="Thiếu nhi và Giới trẻ" description="Trang của Xứ Đoàn Truyền Tin và Giới Trẻ Giáo xứ Giang Điền: giờ lễ, sinh hoạt và cách liên hệ.">
   <section class="wrap top">
-    <h1>Hội đoàn</h1>
+    <h1>Thiếu nhi và Giới trẻ</h1>
     <div class="cards">
       {groups.map((g) => (
         <article style={`--group: ${g.color}`}>
@@ -21,12 +18,6 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
       ))}
     </div>
   </section>
-  {others.length > 0 && <section class="mist">
-    <div class="wrap section">
-      <div class="head"><h2>Các hội đoàn khác</h2></div>
-      <ul>{others.map((g) => <li><h3 class="serif">{g.name}</h3><p class="muted">{g.note}</p></li>)}</ul>
-    </div>
-  </section>}
 </Layout>
 
 <style>
@@ -42,8 +33,6 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
   article .link::after { content: ''; position: absolute; inset: 0; }
   /* Khung hẹp thì chữ trên nút gọn lại, trình đọc màn hình vẫn đọc đủ tên */
   article .link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
-  li { flex: 1 1 18.75rem; min-width: 0; padding-block: 1rem 0.75rem; border-top: 1px solid var(--line-strong); }
 
   @media (min-width: 48rem) {
     .top { padding-block: 3.75rem 4.5rem; }
