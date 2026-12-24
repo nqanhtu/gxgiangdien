@@ -2,11 +2,10 @@
 // Bảng thông báo, dùng ở trang chủ và trang Thông báo.
 // Dáng một tờ sách lễ Rôma: khung chỉ vàng, chữ đỏ cho lời chỉ dẫn, hình đặt trong hốc tường vòm tròn.
 // Không dùng huy hiệu hay con dấu của Tòa Thánh, để không ai hiểu lầm đây là văn bản của Vatican.
-import { Image } from 'astro:assets';
-import crib from '../assets/hangda.jpg';
 import { dayNames } from '../data/gio-le.ts';
 import { featured, notices } from '../data/thong-bao.ts';
 import { shortDate } from '../lib/lich.ts';
+import Photo from './Photo.astro';
 import PostItem from './PostItem.astro';
 
 interface Props { heading?: 'h1' | 'h2' }
@@ -21,11 +20,7 @@ const { heading: Heading = 'h2' } = Astro.props;
     <p class="none" data-notice-none hidden>Hiện chưa có chương trình đặc biệt nào. Khi có, giáo xứ sẽ đăng ở đây.</p>
     <article data-notice data-date={featured.days.at(-1)!.date}>
       <div class="niche">
-        <div class="arch">
-          <div class="picture">
-            <Image src={crib} alt="Hang đá Giáng Sinh, hình minh họa tạm" widths={[400, 700, 1000, 1200]} sizes="(min-width: 64rem) 45rem, 30rem" />
-          </div>
-        </div>
+        <Photo class="arch" src="hang-da-giang-sinh" alt="Hang đá Giáng Sinh trong khuôn viên giáo xứ: Đức Mẹ, Thánh Giuse bên Chúa Hài Đồng" widths={[]} sizes="(min-width: 64rem) 28rem, 15rem" />
       </div>
       <div class="program">
         <h3 class="serif title">{featured.title.replace('đại lễ', 'đại\u00a0lễ')}</h3>
@@ -60,18 +55,8 @@ const { heading: Heading = 'h2' } = Astro.props;
   /* Hốc tường: vòm nửa hình tròn, bệ đá bên dưới */
   .niche { width: 100%; max-width: 14.5rem; margin-inline: auto; padding: 0.5rem 0.5rem 0; border: 1px solid var(--gold); border-bottom: 0; border-radius: 50vw 50vw 0 0; }
   .niche::after { content: ''; display: block; height: 0.6rem; margin: 0.5rem -1rem 0; border: 1px solid var(--gold); background: #f4ead4; }
-  .arch { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 50vw 50vw 0 0; }
-  .picture { position: absolute; left: 50%; height: 100%; aspect-ratio: 4 / 3; translate: -51% 0; }
-  .picture img { height: 100%; }
-  /* Quầng sáng đặt đúng vị trí ngôi sao trong hangda.jpg, đổi ảnh thì bỏ .picture::after */
-  .picture::after {
-    content: ''; position: absolute; left: 53.3%; top: 22.8%; width: 46%; aspect-ratio: 1; translate: -50% -50%;
-    background: radial-gradient(closest-side, rgb(255 236 184 / 0.75), rgb(255 205 120 / 0.28) 38%, transparent); mix-blend-mode: screen; opacity: 0.25;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .picture::after { animation: glow 3.2s ease-in-out infinite alternate; }
-  }
-  @keyframes glow { from { opacity: 0.1; scale: 0.8; } to { opacity: 0.85; scale: 1.1; } }
+  /* Khung vuông để cả Thánh Gia nằm trọn dưới vòm */
+  .arch { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50vw 50vw 0 0; }
 
   .title, h4 { font-variant-numeric: lining-nums; }
   .title { font-size: clamp(1.7rem, 2.9vw, 2.35rem); line-height: 1.25; text-align: center; text-wrap: balance; }

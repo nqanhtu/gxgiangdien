@@ -12,7 +12,7 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
     <div class="cards">
       {groups.map((g) => (
         <article style={`--group: ${g.color}`}>
-          <Photo class="group-image" style={`view-transition-name: group-${g.id}`} src={g.image} alt={g.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 80rem) 36rem, 50vw" loading="eager" />
+          <Photo class="group-image" style={`view-transition-name: group-${g.id}`} src={g.image} alt={g.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 80rem) 75rem, 104vw" loading="eager" />
           <div>
             <h2>{g.name}</h2>
             <a class="link" href={`/${g.id}/`}>Vào trang<span>&nbsp;{g.name}</span></a>
