@@ -1,4 +1,6 @@
 ---
+import { current } from '../lib/dang-mo.ts';
+
 // Thanh dưới cùng trên điện thoại. Máy tính dùng menu ở đầu trang.
 const tabs = [
   { label: 'Trang chủ', href: '/', icon: 'M3.500 11 12 3.500 20.500 11M5.500 9.500V20.500H10V14.500H14V20.500H18.500V9.500' },
@@ -7,11 +9,10 @@ const tabs = [
   { label: 'Hội đoàn', href: '/hoi-doan/', icon: 'M9 4.500a3.500 3.500 0 1 0 0 7a3.500 3.500 0 1 0 0-7ZM2.500 20.500V19a5 5 0 0 1 5-5H10.500a5 5 0 0 1 5 5V20.500M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300a5 5 0 0 1 3.500 4.700V20.500' },
 ];
 const path = Astro.url.pathname;
-const current = (href: string) => (path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined);
 ---
 <nav class="tabs" aria-label="Mục chính">
   {tabs.map((t) => (
-    <a href={t.href} aria-current={current(t.href)}>
+    <a href={t.href} aria-current={current(t.href, path)}>
       <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={t.icon}></path></svg>
       <span>{t.label}</span>
     </a>

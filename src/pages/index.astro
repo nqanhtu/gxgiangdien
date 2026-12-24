@@ -89,7 +89,7 @@ const half = [400, 700, 1000, 1200];
         {filled(parish.priest) && <><dt>Cha xứ</dt><dd>{parish.priest}</dd></>}
         {filled(parish.subparishes) && <><dt>Giáo khu</dt><dd>{parish.subparishes}</dd></>}
         <dt>Hội đoàn</dt>
-        <dd>{groups.map((g) => <><a href={`/hoi-doan/${g.id}/`}>{g.name}</a>, </>)}<a href="/hoi-doan/">xem tất cả</a></dd>
+        <dd>{groups.map((g) => <><a href={`/${g.id}/`}>{g.name}</a>, </>)}<a href="/hoi-doan/">xem tất cả</a></dd>
       </dl>
     </div>
   </section>

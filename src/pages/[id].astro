@@ -1,11 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import PostItem from '../../components/PostItem.astro';
-import { groups, type Group } from '../../data/hoi-doan.ts';
-import Layout from '../../layouts/Layout.astro';
-import { filled } from '../../lib/noi-dung.ts';
+import PostItem from '../components/PostItem.astro';
+import { groups, type Group } from '../data/hoi-doan.ts';
+import Layout from '../layouts/Layout.astro';
+import { filled } from '../lib/noi-dung.ts';
 
 export function getStaticPaths() {
+  // Trang có sẵn (gio-le, thong-bao…) được ưu tiên, trùng tên thì hội đoàn sẽ mất trang mà không ai biết
+  const taken = Object.keys(import.meta.glob(['./*.astro', './*/index.astro'])).map((file) => file.split('/')[1].replace('.astro', ''));
+  groups.forEach(({ id }, i) => {
+    if (taken.includes(id) || groups.findIndex((g) => g.id === id) !== i) throw new Error(`Hội đoàn "${id}" trùng đường dẫn với trang khác, hãy đổi id trong src/data/hoi-doan.ts`);
+  });
   return groups.map((group) => ({ params: { id: group.id }, props: { group } }));
 }
 
@@ -78,7 +83,7 @@ const others = groups.filter((o) => o.id !== g.id);
       </div>
       <div class="others">
         <h3>Hội đoàn khác</h3>
-        {others.map((o) => <a class="serif" href={`/hoi-doan/${o.id}/`}>{o.name}</a>)}
+        {others.map((o) => <a class="serif" href={`/${o.id}/`}>{o.name}</a>)}
         <a class="serif" href="/hoi-doan/">Tất cả hội đoàn</a>
       </div>
     </section>

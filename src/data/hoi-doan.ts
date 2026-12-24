@@ -8,7 +8,7 @@ import truyenTinEmblem from '../assets/huyhieu.png';
 interface Post { date: string; title: string; body: string }
 
 export interface Group {
-  /** Đường dẫn: /hoi-doan/<id>/ */
+  /** Đường dẫn: /<id>/, không được trùng trang có sẵn như gio-le, thong-bao */
   id: string;
   name: string;
   /** Màu tên hội đoàn và nút, phải đọc rõ trên nền sáng và dưới chữ trắng */

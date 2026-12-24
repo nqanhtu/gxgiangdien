@@ -4,6 +4,7 @@ import garlandA from '../assets/giang-sinh/day-den-a.svg?url';
 import garlandB from '../assets/giang-sinh/day-den-b.svg?url';
 import MusicButton from './MusicButton.astro';
 import { approved, parish } from '../data/giao-xu.ts';
+import { current } from '../lib/dang-mo.ts';
 
 const links = [
   { label: 'Trang chủ', href: '/', home: true },
@@ -15,7 +16,6 @@ const links = [
   { label: 'Liên hệ', href: '#lien-he' },
 ];
 const path = Astro.url.pathname;
-const current = (href: string) => (path === href ? 'page' : href !== '/' && href.startsWith('/') && !href.includes('#') && path.startsWith(href) ? 'true' : undefined);
 ---
 <header>
   <div class="wrap">
@@ -26,7 +26,7 @@ const current = (href: string) => (path === href ? 'page' : href !== '/' && href
     <MusicButton />
     <p class="under">{parish.deanery}, <span>{parish.diocese}</span></p>
     <nav aria-label="Trang">
-      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.home && <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11 12 3.500 20.500 11M5.500 9.500V20.500H10V14.500H14V20.500H18.500V9.500"></path></svg>}<span class:list={{ home: l.home }}>{l.label}</span></a>)}
+      {links.map((l) => <a href={l.href} aria-current={current(l.href, path)}>{l.home && <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11 12 3.500 20.500 11M5.500 9.500V20.500H10V14.500H14V20.500H18.500V9.500"></path></svg>}<span class:list={{ home: l.home }}>{l.label}</span></a>)}
     </nav>
   </div>
   <div class="garland" aria-hidden="true" style={`--day: url("${garland}")`}>

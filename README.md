@@ -31,7 +31,7 @@ npm run dev
 | Giao diện theo mùa và theo dịp (màu, ngày đổi) | `src/data/giao-dien.ts` |
 | Các ngày lễ trên trang chủ | `src/data/ngay-le.ts` |
 
-Thêm một mục vào `groups` trong `hoi-doan.ts` là có trang `/hoi-doan/<id>/`.
+Thêm một mục vào `groups` trong `hoi-doan.ts` là có trang `/<id>/`. `id` không được trùng trang có sẵn như `gio-le`, `thong-bao`; nếu trùng thì `npm run build` báo lỗi.
 
 Khi có giờ lễ riêng, thay `masses: null` bằng **toàn bộ** các lễ trong ngày đó. Giờ này thay hẳn lịch thường của ngày đó ở đồng hồ "Thánh lễ kế tiếp", bảng giờ lễ và phần chọn ngày. Nhớ sửa cả chương trình trong `thong-bao.ts` nếu có.
 
