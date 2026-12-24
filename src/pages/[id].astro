@@ -4,6 +4,7 @@ import PostItem from '../components/PostItem.astro';
 import { groups, type Group } from '../data/hoi-doan.ts';
 import Layout from '../layouts/Layout.astro';
 import { filled } from '../lib/noi-dung.ts';
+import { postDate } from '../lib/tin.ts';
 
 export function getStaticPaths() {
   // Trang có sẵn (gio-le, thong-bao…) được ưu tiên, trùng tên thì hội đoàn sẽ mất trang mà không ai biết
@@ -63,11 +64,11 @@ const others = groups.filter((o) => o.id !== g.id);
         <div class="cols news">
           {hasFeature && <article>
             <Image src={g.feature.image} alt={g.feature.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 60rem) 40rem, 100vw" />
-            <p class="small">{g.feature.date}</p>
+            <p class="small">{postDate(g.feature.date)}</p>
             <h3 class="serif large">{g.feature.title}</h3>
             <p>{g.feature.body}</p>
           </article>}
-          <div>{posts.map((p) => <PostItem {...p} />)}<a class="link" href={g.facebook}>Xem thêm trên Facebook</a></div>
+          <div>{posts.map((p) => <PostItem {...p} date={postDate(p.date)} />)}<a class="link" href={g.facebook}>Xem thêm trên Facebook</a></div>
         </div>
       </div>
     </section>

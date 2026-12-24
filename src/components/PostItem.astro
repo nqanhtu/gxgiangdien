@@ -1,8 +1,12 @@
 ---
-interface Props { date: string; title: string; body: string }
-const { date, title, body } = Astro.props;
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props { date: string; title: string; body: string; image?: ImageMetadata; imageAlt?: string }
+const { date, title, body, image, imageAlt = '' } = Astro.props;
 ---
 <article>
+  {image && <Image src={image} alt={imageAlt} widths={[400, 700, 1000]} sizes="(min-width: 60rem) 30rem, 100vw" />}
   <p class="small">{date}</p>
   <h3 class="serif">{title}</h3>
   <p>{body}</p>
@@ -10,5 +14,6 @@ const { date, title, body } = Astro.props;
 
 <style>
   article { padding-block: 1.25rem; border-top: 1px solid var(--line-strong); }
+  img { height: auto; aspect-ratio: 16 / 9; object-position: 50% 35%; margin-bottom: 0.9rem; }
   h3 { margin: 0.1rem 0 0.25rem; }
 </style>

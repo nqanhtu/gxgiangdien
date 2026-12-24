@@ -5,7 +5,15 @@ import lanterns from '../assets/densao.jpg';
 import bible from '../assets/giaoly.jpg';
 import truyenTinEmblem from '../assets/huyhieu.png';
 
-interface Post { date: string; title: string; body: string }
+interface Post {
+  /** Ghi 2026-12-23 thì tin lên trang chủ trong 30 ngày. Chưa rõ năm thì ghi chữ, tin chỉ nằm ở trang hội đoàn. */
+  date: string;
+  title: string;
+  body: string;
+  /** Ảnh dọc hay ngang đều được, trang tự cắt. Có ảnh thì ghi kèm imageAlt tả ảnh. */
+  image?: ImageMetadata;
+  imageAlt?: string;
+}
 
 export interface Group {
   /** Đường dẫn: /<id>/, không được trùng trang có sẵn như gio-le, thong-bao */
@@ -53,7 +61,7 @@ export const groups: Group[] = [
       { label: 'Điện thoại', value: '[SỐ LIÊN HỆ]' },
     ],
     feature: {
-      date: '23 tháng 12 năm 2026',
+      date: '2026-12-23',
       title: 'Gian hàng ẩm thực của Giới Trẻ',
       body: 'Giới Trẻ giáo xứ mở gian hàng ẩm thực lúc 18g ngày 23/12/2026.',
       image: lanterns,
