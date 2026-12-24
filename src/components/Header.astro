@@ -19,7 +19,7 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
 <header>
   <div class="wrap">
     <a class="brand serif" href="/">
-      <svg aria-hidden="true" width="16" height="26" viewBox="0 0 16 26" fill="#e3be7b"><path d="M6.5 0h3v7H16v3H9.500v16h-3V10H0V7h6.500z"></path></svg>
+      <svg aria-hidden="true" width="16" height="26" viewBox="0 0 16 26"><path d="M6.5 0h3v7H16v3H9.500v16h-3V10H0V7h6.500z"></path></svg>
       {parish.name}
     </a>
     <MusicButton />
@@ -33,14 +33,15 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
 </header>
 
 <style>
-  header { position: relative; z-index: 2; view-transition-name: site-header; background: var(--band); color: #fff; }
+  header { position: relative; z-index: 2; view-transition-name: site-header; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
   .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; padding-block: 0.35rem 0.2rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 1.4rem; text-decoration: none; }
+  .brand svg { fill: var(--season); }
   /* Điện thoại: menu nằm gọn một hàng, trải đều */
   nav { display: flex; flex: 1 1 100%; flex-wrap: wrap; justify-content: space-between; font-size: 0.9375rem; letter-spacing: -0.01em; }
   nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
   nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
-  nav a[aria-current] { text-decoration-color: var(--gold); }
+  nav a[aria-current] { text-decoration-color: var(--season); }
   @media (min-width: 48rem) {
     .wrap { column-gap: 2rem; padding-block: 0.75rem; }
     .brand { gap: 0.75rem; font-size: 1.55rem; }
@@ -52,7 +53,7 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
   .garland, .garland i { position: absolute; left: 0; right: 0; height: 60px; background: var(--day) 50% 0 / 300px 60px repeat-x; pointer-events: none; }
   .garland { top: calc(100% - 3px); }
   .garland i { top: 0; }
-  :global([data-theme='giang-sinh']) header { border-bottom: 1px solid #b98a3c; }
+  :global([data-theme='giang-sinh']) header { border-bottom-color: #b98a3c; }
   :global([data-theme='giang-sinh']) .garland { display: block; }
   @media (prefers-reduced-motion: no-preference) {
     .garland i { animation: twinkle 2.6s ease-in-out infinite alternate; }

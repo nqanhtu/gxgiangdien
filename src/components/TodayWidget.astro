@@ -19,11 +19,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
   .widget {
     --accent: var(--season); --rule: var(--line);
     width: 100%; padding: 0.65rem 1.1rem 0.9rem; background: #fff; color: var(--ink);
-    border-top: 5px solid var(--season); box-shadow: 0 14px 40px rgb(12 27 34 / 0.3);
-  }
-  :global([data-theme='giang-sinh']) .widget {
-    --accent: #f3cf8c; --rule: rgb(243 207 140 / 0.35);
-    background: linear-gradient(160deg, #5a1522, #35091a); color: #fff; border-top-color: #d9a441;
+    border-top: 5px solid var(--season); box-shadow: 0 14px 40px rgb(12 27 34 / 0.16);
   }
   h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); font: 600 1rem/1.6 var(--font-noi-dung); }
   .season, .label span { color: var(--accent); }

@@ -4,10 +4,8 @@
   --line: #d3dadc;
   --line-strong: #a9b6ba;
   --mist: #edf1f1;
-  --night: #0c1b22;
-  /* Nền đầu trang và chân trang */
+  /* Nền chân trang và nút đang chọn */
   --band: var(--ink);
-  --gold: #e3be7b;
 
   --vong: #5b3a7a;
   --chay: #5b3a7a;

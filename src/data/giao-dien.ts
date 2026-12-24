@@ -1,11 +1,12 @@
 // Giao diện theo mùa và theo dịp. Trang tự đổi đúng ngày, tính theo giờ Việt Nam.
+// Trang lấy tone sáng làm chủ đạo: đầu trang nền trắng, phần còn lại trắng xen kẽ `mist`.
 // Thêm một dịp: chép một khối trong `themes`, đặt màu, rồi thêm ngày vào `occasions`.
 // Xem thử: thêm ?mua=tet (hoặc tên khác bên dưới) vào địa chỉ trang.
 export interface Theme {
   name: string;
-  /** Nền đầu trang và chân trang, phải đọc rõ chữ trắng */
+  /** Nền chân trang và nút đang chọn, phải đọc rõ chữ trắng */
   band: string;
-  /** Nền các mục xen kẽ */
+  /** Nền dưới tranh đầu trang và các mục xen kẽ, phải là màu sáng */
   mist: string;
   /** Màu nhấn, phải đọc rõ trên nền trắng và trên `mist` */
   season: string;
@@ -20,7 +21,7 @@ export const themes = {
   vong: { name: 'Mùa Vọng', band: '#251d3d', mist: '#f0eef4', season: '#5b3a7a' },
   'giang-sinh': {
     name: 'Giáng Sinh', band: '#4a111b', mist: '#f8f2e6', season: '#8a1f2c',
-    more: { line: '#e2d6c1', 'line-strong': '#c4b08d', muted: '#5f5148', ink: '#26181a', night: '#0b1426' },
+    more: { line: '#e2d6c1', 'line-strong': '#c4b08d', muted: '#5f5148', ink: '#26181a' },
     music: { src: '/nhac/dem-thanh-vo-cung.mp3', title: 'Đêm Thánh Vô Cùng' },
   },
   chay: { name: 'Mùa Chay', band: '#2a2230', mist: '#f0eeee', season: '#5b3a7a' },

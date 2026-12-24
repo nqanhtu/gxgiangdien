@@ -34,12 +34,12 @@ def church(cx,g,k,wall,sh,roof,lit):
     for i in range(3): s+=R(X(-90-i*16),Y(-i*7),(180+i*32)*k,7*k,lerp(wall,sh,.2+i*.25))
     return s
 # 1 hero
-d=lg('sky',[(0,'#1d3a4c',1),(.38,'#5b7f8a',1),(.62,'#c9b79a',1),(.8,'#f0c88f',1)])+lg('mist',[(0,'#f4dcb8',0),(.5,'#f1dcc0',.55),(1,'#f1dcc0',0)])+lg('dark',[(0,'#0b1a22',0),(.55,'#0b1a22',.72),(1,'#0b1a22',.97)])+lg('path',[(0,'#ffd891',.8),(1,'#f0b867',0)])
+d=lg('sky',[(0,'#86c1df',1),(.32,'#bcdeea',1),(.52,'#f6ecd6',1),(.7,'#fbdfb4',1)])+lg('mist',[(0,'#fdf1dc',0),(.5,'#fdf1dc',.6),(1,'#fdf1dc',0)])+lg('dark',[(0,'#0b1a22',0),(.55,'#0b1a22',.72),(1,'#0b1a22',.97)])+lg('path',[(0,'#ffd891',.8),(1,'#f0b867',0)])
 b=R(0,0,1800,1000,'url(#sky)')+f'<ellipse cx="1210" cy="600" rx="620" ry="420" fill="url(#warm)"/>'
-for y,x,l,o in[(170,300,560,.3),(240,900,700,.28),(320,120,460,.3),(365,1250,520,.35)]: b+=f'<ellipse cx="{x+l/2}" cy="{y}" rx="{l/2}" ry="13" fill="#f6dfc0" opacity="{o}" filter="url(#b6)"/>'
-b+=Pa(ridge(560,34,210,1800,1000),'#8fa09a','filter="url(#b2)" opacity=".85"')+R(0,520,1800,150,'url(#mist)')
-b+=Pa(ridge(622,28,150,1800,1000),'#5d7a74')+foliage(500,628,500,560,13,'#4d6b66',9)+R(0,590,1800,150,'url(#mist)')
-b+=Pa(ridge(694,16,120,1800,1000),'#35534f')+foliage(700,696,700,640,12,'#2c4945',11)
+for y,x,l,o in[(170,300,560,.75),(240,860,560,.7),(320,120,460,.7),(365,1250,520,.7)]: b+=f'<ellipse cx="{x+l/2}" cy="{y}" rx="{l/2}" ry="13" fill="#ffffff" opacity="{o}" filter="url(#b6)"/>'
+b+=Pa(ridge(560,34,210,1800,1000),'#b9cfc9','filter="url(#b2)" opacity=".85"')+R(0,520,1800,150,'url(#mist)')
+b+=Pa(ridge(622,28,150,1800,1000),'#94b7a4')+foliage(500,628,500,560,13,'#83aa94',9)+R(0,590,1800,150,'url(#mist)')
+b+=Pa(ridge(694,16,120,1800,1000),'#6f9c7c')+foliage(700,696,700,640,12,'#5f8f6e',11)
 b+=church(1210,800,1.02,'#d9d0bf','#7d8784','#36474c','#ffd78e')+f'<ellipse cx="1210" cy="735" rx="170" ry="120" fill="url(#warm)" opacity=".7"/>'
 b+=Pa(ridge(812,7,140,1800,1000),'#1c3533')+Pa("M1160 812H1260L1400 1000H980z",'url(#path)','opacity=".28" filter="url(#b20)"')
 for x in range(0,1800,9): b+=f'<path d="M{x} 1000Q{x+r.uniform(-5,5):.0f} 860 {x+r.uniform(-14,14):.0f} {r.uniform(820,870):.0f}" stroke="#152a2a" stroke-width="2.4" fill="none" opacity=".7"/>'
@@ -48,36 +48,35 @@ b+=tree(70,960,46,130,'#0c1d22',330,150,90,19)+tree(1775,960,44,140,'#0c1d22',30
 b+=R(0,560,1800,440,'url(#dark)')
 save('hero',1800,1000,d,b)
 # 2 nave
-b=R(0,0,1800,900,'#0d171c'); vx,vy=900,470; Z=[1,1.28,1.65,2.1,2.7,3.5,4.5,5.8]
+b=R(0,0,1800,900,'#e9dfcd'); vx,vy=900,470; Z=[1,1.28,1.65,2.1,2.7,3.5,4.5,5.8]
 def sec(z): s=1/z; return vx-760*s,vx+760*s,vy+400*s,vy-150*s,760*s,330*s
 for i,z in enumerate(Z):
-    x0,x1,yb,yt,rx,ry=sec(z);t=i/(len(Z)-1);c=lerp('#17242a','#d9ab6a',t**1.25)
+    x0,x1,yb,yt,rx,ry=sec(z);t=i/(len(Z)-1);c=lerp('#efe6d6','#f8dfb0',t**1.25)
     b+=Pa(f"M{x0:.0f} {yb:.0f}V{yt:.0f}A{rx:.0f} {ry:.0f} 0 0 1 {x1:.0f} {yt:.0f}V{yb:.0f}z",c)
     w=64/z
     for sd,x in((1,x0),(-1,x1)):
-        cc=lerp('#22333a','#ecc78c',t**1.1); xx=x if sd>0 else x-w
-        b+=R(xx,yt,w,yb-yt,cc)+R(xx+(w*.62 if sd>0 else 0),yt,w*.38,yb-yt,lerp(cc,'#ffe3b0',.28))+R(xx-w*.16,yt-14/z,w*1.32,16/z,lerp(cc,'#ffe9c4',.3))+R(xx-w*.16,yb-26/z,w*1.32,26/z,lerp(cc,'#0d171c',.3))
-    b+=f'<path d="M{x0:.0f} {yt:.0f}A{rx:.0f} {ry:.0f} 0 0 1 {x1:.0f} {yt:.0f}" fill="none" stroke="{lerp("#2c4048","#ffe2ac",t**1.1)}" stroke-width="{26/z:.1f}"/>'
+        cc=lerp('#d8cab3','#f3d6a2',t**1.1); xx=x if sd>0 else x-w
+        b+=R(xx,yt,w,yb-yt,cc)+R(xx+(w*.62 if sd>0 else 0),yt,w*.38,yb-yt,lerp(cc,'#fffaf0',.5))+R(xx-w*.16,yt-14/z,w*1.32,16/z,lerp(cc,'#ffffff',.5))+R(xx-w*.16,yb-26/z,w*1.32,26/z,lerp(cc,'#8a7456',.3))
+    b+=f'<path d="M{x0:.0f} {yt:.0f}A{rx:.0f} {ry:.0f} 0 0 1 {x1:.0f} {yt:.0f}" fill="none" stroke="{lerp("#cdbb9e","#f0cf98",t**1.1)}" stroke-width="{26/z:.1f}"/>'
     if i<len(Z)-1:
         n=sec(Z[i+1]);
         for a,bx in((x0+w,n[0]),(x1-w,n[1])):
             m=(a+bx)/2;ww=abs(bx-a)*.52
-            if ww>5: b+=arch(m,vy+70/z,ww,270/z,lerp('#5f7f8c','#ffe9be',t),'opacity=".85"')+f'<ellipse cx="{m:.0f}" cy="{vy-60/z:.0f}" rx="{ww*1.5:.0f}" ry="{210/z:.0f}" fill="#cfe3ea" opacity=".10" filter="url(#b20)"/>'
+            if ww>5: b+=arch(m,vy+70/z,ww,270/z,lerp('#a8d2e4','#fff3d6',t),'opacity=".85"')+f'<ellipse cx="{m:.0f}" cy="{vy-60/z:.0f}" rx="{ww*1.5:.0f}" ry="{210/z:.0f}" fill="#cfe3ea" opacity=".10" filter="url(#b20)"/>'
 x0,x1,yb,yt,rx,ry=sec(5.8)
 b+=f'<ellipse cx="900" cy="440" rx="330" ry="290" fill="url(#warm)"/>'
 b+=arch(900,yb,150,190,'#fff0cd')+cross(900,vy+22,92,'#6b4526',7)+R(855,vy+42,90,24,'#fffaf0')+R(866,vy+64,68,8,'#c79a5c')
 for x in(846,954): b+=R(x-1.5,vy+18,3,26,'#fffaf0')+C(x,vy+14,4,'#ffce62')
-b+=Pa(f"M868 {yb:.0f}H932L1090 900H710z",lerp('#17242a','#e2b373',.55),'opacity=".75"')+Pa(f"M880 {yb:.0f}H920L985 900H815z",'#ffe0a0','opacity=".30" filter="url(#b6)"')
+b+=Pa(f"M868 {yb:.0f}H932L1090 900H710z",'#d9b98a','opacity=".75"')+Pa(f"M880 {yb:.0f}H920L985 900H815z",'#ffe0a0','opacity=".30" filter="url(#b6)"')
 zs=[4.6-.0*i for i in range(1)]
 z=4.6
 while z>.95:
-    s=1/z;t=min(1,(z-.95)/3.65);y=vy+400*s;c=lerp('#0b1418','#7a5531',t**.9)
+    s=1/z;t=min(1,(z-.95)/3.65);y=vy+400*s;c=lerp('#8a5a34','#b98a58',t**.9)
     for sd in(-1,1):
         a=vx+sd*150*s;q=vx+sd*640*s;l,ri=min(a,q),max(a,q)
-        b+=R(l,y-118*s,ri-l,118*s,c)+R(l,y-122*s,ri-l,7*s,lerp(c,'#ffd999',.55))+R(a-(0 if sd>0 else 16*s),y-134*s,16*s,134*s,lerp(c,'#ffd999',.28))
+        b+=R(l,y-118*s,ri-l,118*s,c)+R(l,y-122*s,ri-l,7*s,lerp(c,'#ffe9c4',.45))+R(a-(0 if sd>0 else 16*s),y-134*s,16*s,134*s,lerp(c,'#ffd999',.28))
     z*=.862
-b+=R(0,0,1800,900,'url(#vg)')
-save('nave',1800,900,'<radialGradient id="vg" cy=".52" r=".72"><stop offset=".35" stop-color="#0a1318" stop-opacity="0"/><stop offset="1" stop-color="#0a1318" stop-opacity=".82"/></radialGradient>',b)
+save('nave',1800,900,'<radialGradient id="vg" cy=".52" r=".72"><stop offset=".35" stop-color="#c9b391" stop-opacity="0"/><stop offset="1" stop-color="#c9b391" stop-opacity=".82"/></radialGradient>',b)
 def lant(cx,cy,q,a='#c4452c',c='#f0b24a',op=1):
     s=C(cx,cy,q*2.1,'url(#warm)',f'opacity="{.6*op}"');pt=lambda R_,t:(cx+R_*math.sin(t),cy-R_*math.cos(t))
     for i in range(5):
@@ -115,10 +114,10 @@ b+='<path d="M-20 70Q330 250 640 130T1220 90M-20 260Q240 420 520 300" stroke="#c
 for x,y,q in[(110,205,62),(300,262,78),(505,250,66),(705,190,56),(905,170,48),(1090,165,42),(90,395,46),(330,430,58)]: b+=f'<path d="M{x} {y-q}V{y-q-34}" stroke="#c9b98f" stroke-width="2"/>'+lant(x,y,q)
 save('densao',1200,800,d,b)
 # 6 bàn thợ
-d=lg('w',[(0,'#2b4149',1),(1,'#46564f',1)],1,1)+lg('win',[(0,'#dbe7e4',1),(1,'#f7dfb0',1)])+lg('tb',[(0,'#a87749',1),(1,'#4d311c',1)])+lg('ray',[(0,'#ffeec8',.5),(1,'#ffeec8',0)],1,1)
-b=R(0,0,1000,1200,'url(#w)')+arch(300,640,330,540,'#1f3036')+arch(300,628,300,516,'url(#win)')+R(296,112,8,516,'#1f3036')+R(150,300,300,8,'#1f3036')+R(150,460,300,8,'#1f3036')
+d=lg('w',[(0,'#a9c6c0',1),(1,'#cfd3bf',1)],1,1)+lg('win',[(0,'#dbe7e4',1),(1,'#f7dfb0',1)])+lg('tb',[(0,'#a87749',1),(1,'#7d5230',1)])+lg('ray',[(0,'#ffeec8',.5),(1,'#ffeec8',0)],1,1)
+b=R(0,0,1000,1200,'url(#w)')+arch(300,640,330,540,'#4f6764')+arch(300,628,300,516,'url(#win)')+R(296,112,8,516,'#4f6764')+R(150,300,300,8,'#4f6764')+R(150,460,300,8,'#4f6764')
 b+=Pa("M160 260L450 180L1000 800V1000H620z",'url(#ray)','filter="url(#b6)"')
-b+=R(0,850,1000,70,'url(#tb)')+R(0,846,1000,9,'#d9a870')+R(0,920,1000,280,'#2a1b11')+R(90,920,80,280,'#3f2817')+R(820,920,80,280,'#3f2817')
+b+=R(0,850,1000,70,'url(#tb)')+R(0,846,1000,9,'#d9a870')+R(0,920,1000,280,'#8a5d3a')+R(90,920,80,280,'#a5744a')+R(820,920,80,280,'#a5744a')
 b+=Pa("M770 430H806V800H960V836H770z",'#c08a4f')+''.join(R(770,446+i*18,20 if i%4==0 else 11,2.5,'#4d311c') for i in range(20))
 b+=Pa("M160 846V800Q165 776 200 778H470Q505 782 508 806V846z",'#8a5a33')+Pa("M205 780Q196 730 226 716Q250 714 246 740Q240 760 256 780z",'#5e3a20')+Pa("M330 782L372 694L392 700L366 782z",'#cfd6d4')+Pa("M420 780Q414 744 440 742Q462 746 456 780z",'#5e3a20')
 for x,y in[(560,832),(604,838),(530,840)]: b+=f'<path d="M{x} {y}q14 -26 30 -6q4 14 -12 10" stroke="#e8c391" stroke-width="6" fill="none"/>'

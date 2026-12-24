@@ -17,11 +17,11 @@ const music = Object.fromEntries(Object.entries<Theme>(themes).flatMap(([id, t])
   .music {
     /* Điện thoại: nằm cạnh tên giáo xứ ở đầu trang nên không che gì */
     display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; min-width: 2.75rem; justify-content: center; padding: 0 0.8rem;
-    border: 1px solid #d9a441; border-radius: 1.5rem; background: var(--band); color: #fff;
+    border: 1px solid var(--season); border-radius: 1.5rem; background: #fff; color: var(--ink);
     font: 600 1rem/1.3 var(--font-noi-dung); cursor: pointer;
   }
   .music:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-  svg { flex: none; color: #f3cf8c; }
+  svg { flex: none; color: var(--season); }
   .bars, [data-state='on'] .note { display: none; }
   [data-state='on'] .bars { display: inline; }
   .bars rect { transform-box: fill-box; transform-origin: 50% 100%; scale: 1 0.6; }
@@ -40,7 +40,7 @@ const music = Object.fromEntries(Object.entries<Theme>(themes).flatMap(([id, t])
   @media (min-width: 48rem) {
     .music {
       position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
-      min-height: 3rem; min-width: 3rem; padding-inline: 0.8rem; box-shadow: 0 6px 20px rgb(12 20 34 / 0.35);
+      min-height: 3rem; min-width: 3rem; padding-inline: 0.8rem; box-shadow: 0 6px 20px rgb(12 20 34 / 0.22);
     }
     .short { display: none; }
   }

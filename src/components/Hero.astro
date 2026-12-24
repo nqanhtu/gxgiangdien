@@ -1,26 +1,21 @@
 ---
-// Cảnh rạng đông ghép từ nhiều lớp cùng cỡ 1800x1000, nên mọi lớp phải chung object-fit và object-position.
+// Cảnh buổi sáng ghép từ nhiều lớp cùng cỡ 1800x1000, nên mọi lớp phải chung object-fit và object-position.
 import { Image } from 'astro:assets';
 import lights from '../assets/hero-den.webp';
 import leavesRight from '../assets/hero-la-phai.webp';
 import leavesLeft from '../assets/hero-la-trai.webp';
 import scene from '../assets/hero.jpg';
 import { parish } from '../data/giao-xu.ts';
-import guide from '../assets/giang-sinh/sao-dan-duong.svg?url';
-import starsA from '../assets/giang-sinh/sao-a.svg?url';
-import starsB from '../assets/giang-sinh/sao-b.svg?url';
 import TodayWidget from './TodayWidget.astro';
 
 const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loading: 'eager' as const };
 ---
 <section class="hero" id="hero">
   <div class="scene">
-    <Image src={scene} alt="Tranh vẽ Nhà thờ Giang Điền lúc rạng đông: mái nhọn với thánh giá đỏ, cửa kính xanh, tháp chuông bên phải và tượng Thánh Giuse bên trái" widths={[640, 960, 1360, 1800]} sizes="max(100vw, 62rem)" loading="eager" fetchpriority="high" />
+    <Image src={scene} alt="Tranh vẽ Nhà thờ Giang Điền buổi sáng: mái nhọn với thánh giá đỏ, cửa kính xanh, tháp chuông bên phải và tượng Thánh Giuse bên trái" widths={[640, 960, 1360, 1800]} sizes="max(100vw, 62rem)" loading="eager" fetchpriority="high" />
     <Image class="leaves left" src={leavesLeft} {...layer} />
     <Image class="leaves right" src={leavesRight} {...layer} />
     <div class="night"></div>
-    <div class="ground"></div>
-    {[starsA, starsB, guide].map((src, i) => <img class:list={["star", `star-${i}`]} src={src} alt="" width="1800" height="1000" />)}
     <Image class="lights" src={lights} {...layer} />
   </div>
   <div class="shade"></div>
@@ -45,21 +40,15 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
 
 <style>
   /* Điện thoại: tranh, rồi khung hôm nay đè lên mép tranh, rồi tên giáo xứ */
-  .hero { --h: 19.5rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--night); color: #fff; }
+  .hero { --h: 19.5rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--mist); }
   .hero > *, .scene > * { grid-area: 1 / 1; }
   .scene { display: grid; height: var(--h); overflow: hidden; }
   .scene img { height: var(--h); object-position: 84% 50%; }
-  .night { background: linear-gradient(#0a1424, #1a2a44); mix-blend-mode: multiply; opacity: 0; }
-  .star { display: none; }
-  /* Đêm Giáng Sinh: trời khuya, sao lấp lánh, một ngôi sao dẫn đường trên mái nhà thờ */
-  :global([data-theme='giang-sinh']) .star { display: block; position: relative; }
-  :global([data-theme='giang-sinh']) .lights { position: relative; }
-  :global([data-theme='giang-sinh']) .night { opacity: 0.84; background: linear-gradient(#0d1a3a, #24335c 45%, #5b5470); }
-  :global([data-theme='giang-sinh']) .lights { filter: brightness(1.12) saturate(1.1); }
+  .night { background: linear-gradient(#5b7fa8, #e8c9a0); mix-blend-mode: multiply; opacity: 0; }
   :global([data-theme='giang-sinh']) button { margin-top: 3.6rem; }
   :global([data-theme='chay']) .scene { filter: saturate(0.7); }
-  .ground { background: linear-gradient(rgb(11 26 34 / 0) 70%, rgb(11 26 34 / 0.5) 88%, rgb(11 26 34 / 0.97)); }
-  .shade { display: none; background: linear-gradient(90deg, rgb(12 27 34 / 0.72), rgb(12 27 34 / 0.45) 30%, rgb(12 27 34 / 0) 44%); }
+  /* Lớp trắng mờ để tên giáo xứ đọc rõ trên tán cây */
+  .shade { display: none; background: linear-gradient(90deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.8) 30%, rgb(255 255 255 / 0) 48%); }
   .hero > .today { position: relative; grid-area: 2 / 1; margin-top: -2.75rem; }
   .hero > .title { position: relative; grid-area: 3 / 1; margin-top: 1.5rem; padding-bottom: 5rem; }
   .title p { text-wrap: balance; margin-top: 0.6rem; font-size: 1.125rem; }
@@ -72,7 +61,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
     width: 2.75rem; height: 2.75rem; margin: 0.75rem; border: 0; border-radius: 50%;
     background: rgb(12 27 34 / 0.6); color: #fff; cursor: pointer;
   }
-  button:hover { background: var(--night); }
+  button:hover { background: var(--ink); }
   button[hidden], .play, [aria-pressed='true'] .pause { display: none; }
   [aria-pressed='true'] .play { display: inline; }
 
@@ -101,18 +90,12 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
     .night { animation: dawn 4.5s cubic-bezier(0.4, 0, 0.3, 1) backwards; }
     .lights { animation: lit 1.8s 0.7s ease-out backwards; }
     .hero[data-seen] .night, .hero[data-seen] .lights { animation: none; }
-    .star-0, .star-1 { animation: shine 3.4s ease-in-out infinite alternate; }
-    .star-1 { animation-delay: -3.4s; }
-    .star-2 { transform-origin: 62.2% 17%; animation: guide 4s ease-in-out infinite alternate; }
-    :global([data-motion='off']) .star { animation-play-state: paused; }
     .leaves { will-change: transform; animation: sway 7s ease-in-out infinite alternate; }
     .left { transform-origin: 4% 96%; }
     .right { transform-origin: 98% 96%; animation-duration: 9s; animation-delay: -4s; }
     :global([data-motion='off']) .leaves { animation-play-state: paused; }
   }
-  @keyframes shine { from { opacity: 0.35; } }
-  @keyframes guide { from { opacity: 0.7; } }
-  @keyframes dawn { from { opacity: 0.9; } }
+  @keyframes dawn { from { opacity: 0.6; } }
   @keyframes lit { from { opacity: 0; } }
   /* Phóng nhẹ để mép ảnh không lộ ra khi lá nghiêng */
   @keyframes sway {

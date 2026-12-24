@@ -11,7 +11,7 @@ export interface Group {
   /** Đường dẫn: /hoi-doan/<id>/ */
   id: string;
   name: string;
-  /** Màu nền dải tên, phải đọc rõ chữ trắng */
+  /** Màu tên hội đoàn và nút, phải đọc rõ trên nền sáng và dưới chữ trắng */
   color: string;
   motto: string;
   summary: string;

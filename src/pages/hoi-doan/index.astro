@@ -12,7 +12,7 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
     <p class="lead">Tìm nhóm phù hợp với bạn, xem giờ lễ, sinh hoạt và cách liên hệ.</p>
     <div class="cards">
       {groups.map((g) => (
-        <article style={`background: ${g.color}`}>
+        <article style={`--group: ${g.color}`}>
           <Image class="group-image" style={`view-transition-name: group-${g.id}`} src={g.image} alt={g.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" loading="eager" />
           <div>
             <h2>{g.name}</h2>
@@ -36,7 +36,8 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
   :global([data-theme='giang-sinh']) .top { padding-top: 4.25rem; }
   .lead { margin-block: 0.6rem 1.5rem; max-width: 54ch; }
   .cards { display: flex; flex-wrap: wrap; gap: 1.75rem; }
-  article { flex: 1 1 26rem; min-width: 0; color: #fff; }
+  article { flex: 1 1 26rem; min-width: 0; background: var(--mist); border-bottom: 5px solid var(--group); }
+  article h2 { color: var(--group); }
   article img { height: clamp(11.5rem, 27vw, 23rem); object-position: 50% 60%; }
   article div { padding: 1.5rem clamp(1.4rem, 2.6vw, 2.1rem) 1.6rem; }
   article p { margin-block: 0.5rem 0.9rem; }
