@@ -21,7 +21,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
     width: 100%; padding: 0.65rem 1.1rem 0.9rem; background: #fff; color: var(--ink);
     border-top: 5px solid var(--season); box-shadow: 0 14px 40px rgb(12 27 34 / 0.16);
   }
-  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); font: 600 1rem/1.6 var(--font-noi-dung); }
+  h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); font: 600 0.95rem/1.6 var(--font-noi-dung); letter-spacing: -0.015em; }
   .season, .label span { color: var(--accent); }
   .count { display: none; padding-top: 0.5rem; }
   :global([data-counting]) .count { display: block; }
@@ -44,7 +44,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
   :global([data-counting]) .next :global(.widget) { display: none; }
   @media (min-width: 48rem) {
     .widget { width: 27rem; padding: 1rem 1.4rem 1.2rem; }
-    h2 { padding-bottom: 0.6rem; font-size: 1.0625rem; }
+    h2 { padding-bottom: 0.6rem; font-size: 1.0625rem; letter-spacing: normal; }
     .count { padding-top: 0.8rem; }
     .label { font-size: inherit; letter-spacing: normal; }
     .num { font-size: clamp(3.5rem, 5vw, 4.4rem); }
