@@ -61,7 +61,6 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
   }
   @media (prefers-reduced-motion: no-preference) {
     .road svg { animation: beat 2s ease-in-out infinite alternate; }
-    :global([data-motion='off']) .road svg { animation-play-state: paused; }
   }
   @keyframes beat { from { scale: 0.75; opacity: 0.8; } to { scale: 1.15; } }
 </style>
@@ -111,7 +110,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
       const left = Math.ceil((target.at - now.getTime()) / 1000);
       const parts = [Math.floor(left / 86_400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
       units[0].hidden = parts[0] === 0;
-      const animate = !first && !still.matches && document.documentElement.dataset.motion !== 'off';
+      const animate = !first && !still.matches;
       parts.map((p) => String(p).padStart(2, '0')).join('').split('').forEach((v, i) => roll(digits[i], v, animate));
       widget.querySelector<HTMLElement>('.road')!.style.setProperty('--p', String(Math.max(0, 1 - left / 86_400)));
 

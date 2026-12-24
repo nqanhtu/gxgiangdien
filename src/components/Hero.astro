@@ -38,9 +38,6 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
     </div>
   </div>
   <div class="today"><div class="wrap"><TodayWidget /></div></div>
-  <button type="button" aria-pressed="false" aria-label="Dừng chuyển động" data-motion-toggle hidden>
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path class="pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path><path class="play" d="M4 2l10 6-10 6z"></path></svg>
-  </button>
 </section>
 
 <style>
@@ -63,7 +60,6 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
   /* Ngôi sao dẫn đường chỉ có trong mùa Giáng Sinh */
   .guide { display: none; }
   :global([data-theme='giang-sinh']) .guide { display: block; }
-  :global([data-theme='giang-sinh']) button { margin-top: 3.6rem; }
   :global([data-theme='chay']) .scene { filter: saturate(0.7); }
   /* Lớp mờ để tên giáo xứ đọc rõ trên tranh. Phải có position, không thì .scene (isolation) vẽ đè lên.
      Mép mờ tính theo cột nội dung nên màn hình rộng cỡ nào cũng phủ đủ chữ. Ban ngày màu trắng, chiều xuống ngả theo màu trời */
@@ -78,18 +74,6 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
   .title span { display: inline-block; }
   h1 { font-size: clamp(3.2rem, 6.4vw, 5.6rem); letter-spacing: -0.01em; }
 
-  /* Điện thoại: nút nằm bên trái để không che tháp chuông */
-  button {
-    position: relative; align-self: start; justify-self: start; display: grid; place-items: center;
-    width: 2.75rem; height: 2.75rem; margin: 0.75rem; border: 0; border-radius: 50%;
-    background: rgb(12 27 34 / 0.6); color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35); cursor: pointer;
-  }
-  /* Ngoài dây đèn Giáng Sinh, đồng hồ đếm ngược và sao đêm thì không có gì chuyển động để dừng */
-  :global(:root:not([data-theme='giang-sinh'], [data-counting])) .hero:not([data-dark]) button { display: none; }
-  button:hover { background: var(--ink); }
-  button[hidden], .play, [aria-pressed='true'] .pause { display: none; }
-  [aria-pressed='true'] .play { display: inline; }
-
   @media (min-width: 48rem) {
     .hero, :global(:is([data-counting], [data-celebrating])) .hero { --h: clamp(30rem, 62vw, 36rem); }
     .hero { grid-template-columns: auto minmax(0, 1fr); }
@@ -97,7 +81,6 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
     .hero > .today { margin-top: -3rem; padding-bottom: 0; }
     .hero > .title { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; grid-area: 2 / 2; margin-top: 1.75rem; padding-bottom: 6rem; }
     .title p { display: block; }
-    button { justify-self: end; }
   }
   /* Máy tính: tên giáo xứ và khung hôm nay nằm trên tranh, bên trái nhà thờ */
   @media (min-width: 75rem) {
@@ -112,33 +95,13 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
     .hero > .today { grid-area: 1 / 1; align-self: start; margin-top: 0; padding-top: 3rem; }
     :global([data-theme='giang-sinh']) .hero > .today { padding-top: 4.75rem; }
     .hero > .title { grid-area: 1 / 1; align-self: end; margin-top: 0; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
-    :global([data-theme='giang-sinh']) button { margin-top: 5rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .star { animation: shine 3.4s ease-in-out infinite alternate; }
     .star + .star { animation-delay: -3.4s; }
     .star.guide { animation: guide 4s ease-in-out infinite alternate; }
-    :global([data-motion='off']) .star { animation-play-state: paused; }
   }
   @keyframes shine { from { opacity: calc(var(--stars) * 0.35); } }
   @keyframes guide { from { opacity: calc(var(--stars) * 0.7); } }
 </style>
-
-<script>
-  const button = document.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
-  const root = document.documentElement;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  function show() {
-    const off = root.dataset.motion === 'off';
-    button.hidden = still.matches;
-    button.setAttribute('aria-pressed', String(off));
-  }
-  button.addEventListener('click', () => {
-    root.dataset.motion = root.dataset.motion === 'off' ? 'on' : 'off';
-    try { localStorage.setItem('motion', root.dataset.motion); } catch {}
-    show();
-  });
-  still.addEventListener('change', show);
-  show();
-</script>

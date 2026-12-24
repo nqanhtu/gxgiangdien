@@ -70,7 +70,6 @@ const { heading: Heading = 'h2' } = Astro.props;
   }
   @media (prefers-reduced-motion: no-preference) {
     .picture::after { animation: glow 3.2s ease-in-out infinite alternate; }
-    :global([data-motion='off']) .picture::after { animation-play-state: paused; }
   }
   @keyframes glow { from { opacity: 0.1; scale: 0.8; } to { opacity: 0.85; scale: 1.1; } }
 

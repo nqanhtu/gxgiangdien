@@ -39,7 +39,6 @@ const themeCss = Object.entries<Theme>(looks)
       document.documentElement.dataset.theme = themeIds.includes(wanted) ? wanted : now[1];
       // Biết trước có đếm ngược hay không để khung không nhảy khi trang vừa mở
       if (countdowns.some((at) => at > Date.now() && at - Date.now() <= 9 * 86400000)) document.documentElement.dataset.counting = '';
-      try { if (localStorage.getItem('motion') === 'off') document.documentElement.dataset.motion = 'off'; } catch {}
     </script>
     <Font cssVariable="--font-tieu-de" preload />
     <Font cssVariable="--font-noi-dung" />

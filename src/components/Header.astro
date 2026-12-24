@@ -71,7 +71,6 @@ const path = Astro.url.pathname;
   @media (prefers-reduced-motion: no-preference) {
     .garland i { animation: twinkle 2.6s ease-in-out infinite alternate; }
     .garland i + i { animation-delay: -2.6s; }
-    :global([data-motion='off']) .garland i { animation-play-state: paused; }
   }
   @keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
 </style>
