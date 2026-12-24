@@ -12,11 +12,10 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
     <div class="cards">
       {groups.map((g) => (
         <article style={`--group: ${g.color}`}>
-          <Image class="group-image" style={`view-transition-name: group-${g.id}`} src={g.image} alt={g.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" loading="eager" />
+          <Image class="group-image" style={`view-transition-name: group-${g.id}`} src={g.image} alt={g.imageAlt} widths={[400, 700, 1000, 1200]} sizes="(min-width: 80rem) 36rem, 50vw" loading="eager" />
           <div>
             <h2>{g.name}</h2>
-            <p>{g.summary}</p>
-            <a class="link" href={`/${g.id}/`}>Vào trang {g.name}</a>
+            <a class="link" href={`/${g.id}/`}>Vào trang<span>&nbsp;{g.name}</span></a>
           </div>
         </article>
       ))}
@@ -33,18 +32,25 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
 <style>
   .top { padding-block: 2rem 3rem; }
   :global([data-theme='giang-sinh']) .top { padding-top: 4.25rem; }
-  .cards { display: flex; flex-wrap: wrap; gap: 1.75rem; margin-top: 1.25rem; }
-  article { flex: 1 1 26rem; min-width: 0; background: var(--mist); border-bottom: 5px solid var(--group); }
-  article h2 { color: var(--group); }
-  article img { height: clamp(11.5rem, 27vw, 23rem); object-position: 50% 60%; }
-  article div { padding: 1.5rem clamp(1.4rem, 2.6vw, 2.1rem) 1.6rem; }
-  article p { margin-block: 0.5rem 0.9rem; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+  /* Hai khung cạnh nhau: tên và nút thẳng hàng dù dài ngắn khác nhau. Bấm chỗ nào trong khung cũng vào trang */
+  article, article div { display: grid; grid-template-rows: subgrid; row-gap: 0; }
+  article { position: relative; grid-row: span 3; background: var(--mist); border-bottom: 5px solid var(--group); }
+  article h2 { color: var(--group); font-size: 1.5rem; line-height: 1.2; }
+  article img { height: clamp(8rem, 27vw, 23rem); object-position: 50% 60%; }
+  article div { grid-row: span 2; padding: 0.9rem 0.75rem 0.4rem; }
+  article .link::after { content: ''; position: absolute; inset: 0; }
+  /* Khung hẹp thì chữ trên nút gọn lại, trình đọc màn hình vẫn đọc đủ tên */
+  article .link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
   li { flex: 1 1 18.75rem; min-width: 0; padding-block: 1rem 0.75rem; border-top: 1px solid var(--line-strong); }
 
   @media (min-width: 48rem) {
     .top { padding-block: 3.75rem 4.5rem; }
     :global([data-theme='giang-sinh']) .top { padding-top: 6rem; }
-    .cards { margin-top: 2rem; }
+    .cards { gap: 1.75rem; margin-top: 2rem; }
+    article h2 { font-size: clamp(2rem, 3.9vw, 3.1rem); }
+    article div { padding: 1.5rem clamp(1.4rem, 2.6vw, 2.1rem) 1.6rem; }
+    article .link span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   }
 </style>
