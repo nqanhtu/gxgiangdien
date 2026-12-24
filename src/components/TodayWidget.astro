@@ -59,6 +59,8 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
     .label { font-size: inherit; letter-spacing: normal; }
     .num { font-size: clamp(3.5rem, 5vw, 4.4rem); }
   }
+  /* Hẹp lại để không lấn vào mái nhà thờ ở giữa tranh */
+  @media (min-width: 75rem) { :global(:is([data-theme='giang-sinh'], [data-celebrating])) .widget { width: 24rem; } }
   @media (prefers-reduced-motion: no-preference) {
     .road svg { animation: beat 2s ease-in-out infinite alternate; }
   }

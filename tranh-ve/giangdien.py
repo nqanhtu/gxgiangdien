@@ -128,7 +128,7 @@ def steps():
     return s+Ln([(a[2],T),(c,Bt)],'#f3dfc8',1.8)+Ln([(a[3],T),(d,Bt)],'#f3dfc8',1.8)+B(436,703,1020,709,'#33302f')
 def church_front(glass='#1d1b33',win='url(#gGlass)'):
     m=lambda l:[(CX-x,y) for x,y in l]+[(CX+x,y) for x,y in reversed(l)]
-    s=El(330,662,60,34,'#24432f')+El(1290,664,70,38,'#24432f')
+    s=El(328,664,46,76,'#24432f')+El(1290,692,58,46,'#24432f')
     s+=tower()
     # mặt tiền phía trên mái hiên
     s+=P(pts(m([(205,552),(205,520),(50,390),(0,366)])),'url(#gWall)')

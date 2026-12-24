@@ -1,4 +1,4 @@
-"""Vẽ mây, quầng sáng, sao ra src/assets/troi và ngôi sao dẫn đường, dây đèn Giáng Sinh ra src/assets/giang-sinh. Chạy: python3 tranh-ve/ve-giang-sinh.py"""
+"""Vẽ mây, quầng sáng, sao ra src/assets/troi, dây đèn Giáng Sinh ra src/assets/giang-sinh. Chạy: python3 tranh-ve/ve-giang-sinh.py"""
 import math, pathlib, random
 
 out = pathlib.Path(__file__).parent.parent / 'src/assets/giang-sinh'
@@ -7,33 +7,25 @@ sky_out.mkdir(exist_ok=True)
 random.seed(25)
 f = lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')
 
-# Cùng khung 1800x1000 với tranh nhà thờ. Chừa tháp chuông và ngôi sao dẫn đường.
-sky = lambda body, defs='': f'<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000">{defs}{body}</svg>'
+# Cùng khung 2880x1000 với tranh nhà thờ, trục nhà thờ x=1120 nằm chính giữa. Chừa tháp chuông và chỗ tên giáo xứ trên máy tính.
+sky = lambda body, defs='': f'<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="1000" viewBox="-320 0 2880 1000">{defs}{body}</svg>'
 stars = [[], []]
-while sum(map(len, stars)) < 220:
-    x, y = random.uniform(20, 1780), random.uniform(20, 480)
-    if (1530 < x < 1660 and y > 190) or (900 < x < 1340 and y > 360) or math.hypot(x - 1120, y - 170) < 75 or random.random() < y / 520:
+while sum(map(len, stars)) < 350:
+    x, y = random.uniform(-300, 2540), random.uniform(20, 480)
+    if (1530 < x < 1660 and y > 110) or (900 < x < 1340 and y > 360) or (390 < x < 890 and 65 < y < 185) or random.random() < y / 520:
         continue
     r = random.choice([1.1, 1.4, 1.4, 1.9, 2.6])
     stars[random.randrange(2)].append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" opacity="{f(random.uniform(.55, 1))}"/>')
 for name, group in zip('ab', stars):
     (sky_out / f'sao-{name}.svg').write_text(sky(f'<g fill="#fff4d6">{"".join(group)}</g>'))
 
-clouds = [(300, 170, 560, 15), (860, 240, 560, 14), (120, 320, 460, 13), (1250, 365, 520, 13), (1330, 110, 380, 12)]
+clouds = [(300, 170, 560, 15), (860, 240, 560, 14), (120, 320, 460, 13), (1250, 365, 520, 13), (1330, 110, 380, 12), (-270, 120, 420, 13), (1900, 215, 520, 14)]
 (sky_out / 'may.svg').write_text(sky(
     ''.join(f'<ellipse cx="{x + w / 2:g}" cy="{y}" rx="{w / 2:g}" ry="{h}"/><ellipse cx="{x + w * .56:g}" cy="{y - h * .7:g}" rx="{w * .24:g}" ry="{h * 1.05:g}"/>' for x, y, w, h in clouds).join(('<g fill="#fff" fill-opacity=".85" filter="url(#m)">', '</g>')),
     '<defs><filter id="m" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>'))
 (sky_out / 'quang-sang.svg').write_text(sky(
-    '<ellipse cx="1210" cy="640" rx="820" ry="460" fill="url(#w)"/>',
+    '<ellipse cx="1120" cy="640" rx="1150" ry="460" fill="url(#w)"/>',
     '<defs><radialGradient id="w"><stop stop-color="#ffdf9e" stop-opacity=".95"/><stop offset=".4" stop-color="#fbbf72" stop-opacity=".5"/><stop offset="1" stop-color="#f5a860" stop-opacity="0"/></radialGradient></defs>'))
-
-ray = lambda a, l, w: f'<path transform="rotate({a})" d="M0 {-l}Q{w} {-w} {w} 0Q{w} {w} 0 {l}Q{-w} {w} {-w} 0Q{-w} {-w} 0 {-l}Z"/>'
-(out / 'sao-dan-duong.svg').write_text(sky(
-    '<path d="M1112 170L1096 400H1144L1128 170Z" fill="url(#t)"/>'
-    '<g transform="translate(1120 170)"><circle r="130" fill="url(#q)"/>'
-    f'<g fill="#fff6dc">{ray(0, 78, 6)}{ray(90, 52, 5)}{ray(45, 26, 4)}{ray(135, 26, 4)}</g><circle r="8" fill="#fff"/></g>',
-    '<defs><radialGradient id="q"><stop stop-color="#ffe9b0" stop-opacity=".75"/><stop offset=".3" stop-color="#ffd67e" stop-opacity=".28"/><stop offset="1" stop-color="#ffd67e" stop-opacity="0"/></radialGradient>'
-    '<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient></defs>'))
 
 # Dây đèn lặp ngang, bóng năm màu
 W, H = 300, 60

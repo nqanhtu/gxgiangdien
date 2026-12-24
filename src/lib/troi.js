@@ -45,7 +45,7 @@ export function skyAt(now) {
   const amount = (/** @type {'glow' | 'lights' | 'stars' | 'clouds'} */ key) => Math.round(mix(a[key], b[key]) * 1000) / 1000;
   return {
     /** Trời tối, chữ trên tranh phải đổi sang màu trắng */
-    dark: altitude < -4,
+    dark: altitude < -1.8,
     vars: {
       top: color(a.top, b.top), middle: color(a.middle, b.middle), low: color(a.low, b.low), tint: color(a.tint, b.tint),
       glow: amount('glow'), lights: amount('lights'), stars: amount('stars'), clouds: amount('clouds'),

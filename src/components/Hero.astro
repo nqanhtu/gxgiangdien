@@ -1,9 +1,10 @@
 ---
-// Cảnh nhà thờ ghép từ nhiều lớp cùng cỡ 1800x1000, nên mọi lớp phải chung object-fit và object-position.
+// Cảnh nhà thờ ghép từ nhiều lớp cùng cỡ 2880x1000, nhà thờ nằm chính giữa, nên mọi lớp phải chung object-fit và object-position.
 // Trời, mây, sao, đèn đổi theo giờ thật ở Việt Nam, xem ../lib/troi.js.
 import { Image } from 'astro:assets';
 import lights from '../assets/hero-den.webp';
-import guide from '../assets/giang-sinh/sao-dan-duong.svg?url';
+import decor from '../assets/giang-sinh/trang-tri.svg?url';
+import decorLit from '../assets/giang-sinh/trang-tri-sang.svg?url';
 import church from '../assets/hero-nha-tho.webp';
 import clouds from '../assets/troi/may.svg?url';
 import glow from '../assets/troi/quang-sang.svg?url';
@@ -13,27 +14,31 @@ import { parish } from '../data/giao-xu.ts';
 import sky from '../lib/troi.js?raw';
 import TodayWidget from './TodayWidget.astro';
 
-const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loading: 'eager' as const };
-const drawn = { alt: '', width: 1800, height: 1000 };
+// Tranh cao theo --h bên dưới và rộng gấp 2,88 lần chiều cao
+const sizes = '(min-width: 75rem) max(100vw, 144rem), (min-width: 48rem) 104rem, 56rem';
+const layer = { alt: '', widths: [960, 1440, 2160, 2880], sizes, loading: 'eager' as const };
+const drawn = { alt: '', width: 2880, height: 1000 };
+// Bảng chữ trên mái hiên ghi năm 2026, mùa sau vẽ lại bằng tranh-ve/ve-trang-tri.py rồi mới đổi ngày này
+const decorUntil = '2027-06-01';
 // Chạy ngay khi khung tranh vừa có, để không nháy từ sáng sang tối
-const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replaceAll('export ', '')}\nfollowSky(document.getElementById('hero'));}`;
+const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replaceAll('export ', '')}\nfollowSky(document.getElementById('hero'));document.getElementById('hero').toggleAttribute('data-decor',Date.now()<Date.parse('${decorUntil}'));}`;
 ---
 <section class="hero" id="hero">
   <script is:inline set:html={followSky}></script>
   <div class="scene">
     <img class="glow" src={glow} {...drawn} />
     <img class="clouds" src={clouds} {...drawn} />
-    <Image src={church} alt="Tranh vẽ Nhà thờ Giang Điền: mái nhọn với thánh giá đỏ, cửa kính xanh, tháp chuông bên phải và tượng Thánh Giuse bên trái" widths={[640, 960, 1360, 1800]} sizes="max(100vw, 62rem)" loading="eager" fetchpriority="high" />
+    <Image src={church} alt="Tranh vẽ Nhà thờ Giang Điền: mái nhọn với thánh giá đỏ, cửa kính xanh, tháp chuông bên phải và tượng Thánh Giuse bên trái" widths={[960, 1440, 2160, 2880]} sizes={sizes} loading="eager" fetchpriority="high" />
+    <img class="decor" src={decor} {...drawn} />
     <div class="tint"></div>
     <img class="star" src={starsA} {...drawn} />
     <img class="star" src={starsB} {...drawn} />
-    <img class="star guide" src={guide} {...drawn} />
     <Image class="lights" src={lights} {...layer} />
+    <img class="decor lights" src={decorLit} {...drawn} />
   </div>
-  <div class="shade"></div>
   <div class="title">
     <div class="wrap">
-      <h1>Giáo xứ<br />Giang Điền</h1>
+      <h1>Giáo xứ <br />Giang Điền</h1>
       <p>{parish.deanery}, <span>{parish.diocese}</span></p>
     </div>
   </div>
@@ -51,22 +56,16 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
   :global(:is([data-counting], [data-celebrating])) .hero { --h: clamp(11rem, 100svh - var(--tabs) - 23.5rem, 19.5rem); }
   .hero > *, .scene > * { grid-area: 1 / 1; }
   .scene { display: grid; height: var(--h); overflow: hidden; isolation: isolate; background: linear-gradient(var(--top), var(--middle) 42%, var(--low) 72%); }
-  .scene img { height: var(--h); object-position: 84% 50%; }
+  .scene img { height: var(--h); object-position: 50% 40%; }
   .glow { opacity: var(--glow); }
   .clouds { opacity: var(--clouds); }
   .tint { position: relative; background: var(--tint); mix-blend-mode: multiply; }
   .star { position: relative; opacity: var(--stars); }
   .lights { position: relative; opacity: var(--lights); }
-  /* Ngôi sao dẫn đường chỉ có trong mùa Giáng Sinh */
-  .guide { display: none; }
-  :global([data-theme='giang-sinh']) .guide { display: block; }
+  /* Bảng chữ, băng rôn, ngôi sao trên tháp chỉ có trong mùa Giáng Sinh */
+  .decor { display: none; }
+  :global([data-theme='giang-sinh']) [data-decor] .decor { display: block; }
   :global([data-theme='chay']) .scene { filter: saturate(0.7); }
-  /* Lớp mờ để tên giáo xứ đọc rõ trên tranh. Phải có position, không thì .scene (isolation) vẽ đè lên.
-     Mép mờ tính theo cột nội dung nên màn hình rộng cỡ nào cũng phủ đủ chữ. Ban ngày màu trắng, chiều xuống ngả theo màu trời */
-  .shade {
-    --edge: max(0px, (100% - 75rem) / 2); --fade: linear-gradient(90deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.8) calc(var(--edge) + 22rem), rgb(0 0 0 / 0) calc(var(--edge) + 36.5rem));
-    position: relative; display: none; background: var(--tint); -webkit-mask-image: var(--fade); mask-image: var(--fade);
-  }
   .hero > .today { position: relative; grid-area: 2 / 1; margin-top: -2.75rem; padding-bottom: 4.25rem; }
   /* Tên lớn chỉ dành cho trình đọc màn hình */
   .hero > .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -82,26 +81,25 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
     .hero > .title { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; grid-area: 2 / 2; margin-top: 1.75rem; padding-bottom: 6rem; }
     .title p { display: block; }
   }
-  /* Máy tính: tên giáo xứ và khung hôm nay nằm trên tranh, bên trái nhà thờ */
+  /* Máy tính: tên giáo xứ rồi khung hôm nay xếp trên khoảng trời bên trái, chừa mái và thánh giá ở giữa */
   @media (min-width: 75rem) {
-    .hero { --h: clamp(35rem, 58.8vw, 50rem); grid-template-columns: minmax(0, 1fr); }
-    /* Khung đếm ngược cao hơn, cần thêm chỗ phía trên tên giáo xứ */
+    .hero { --h: clamp(35rem, 58.8vw, 50rem); grid-template: auto auto 1fr / minmax(0, 1fr); }
+    /* Khung đếm ngược cao hơn, cần thêm chỗ phía trên mái hiên */
     :global(:is([data-counting], [data-celebrating])) .hero { --h: 50rem; }
-    .scene img { object-position: 75% 60%; }
-    .hero > .shade { display: block; }
+    .hero > .scene { grid-row: 1 / -1; }
+    h1 { font-size: 2.75rem; }
+    h1 br { display: none; }
+    .title p { margin-top: 0.2rem; font-size: 1.125rem; }
     /* Trời tối thì chữ trên tranh màu trắng */
     .hero[data-dark] > .title { color: #fff; }
-    .hero[data-dark] > .shade { background: rgb(10 18 44 / 0.7); }
-    .hero > .today { grid-area: 1 / 1; align-self: start; margin-top: 0; padding-top: 3rem; }
-    :global([data-theme='giang-sinh']) .hero > .today { padding-top: 4.75rem; }
-    .hero > .title { grid-area: 1 / 1; align-self: end; margin-top: 0; padding-bottom: clamp(5.5rem, 9vw, 7.9rem); }
+    .hero > .today { grid-area: 2 / 1; margin-top: 1.1rem; }
+    :global([data-theme='giang-sinh']) .hero > .title { padding-top: 3.75rem; }
+    .hero > .title { grid-area: 1 / 1; margin-top: 0; padding: 2.5rem 0 0; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .star { animation: shine 3.4s ease-in-out infinite alternate; }
     .star + .star { animation-delay: -3.4s; }
-    .star.guide { animation: guide 4s ease-in-out infinite alternate; }
   }
   @keyframes shine { from { opacity: calc(var(--stars) * 0.35); } }
-  @keyframes guide { from { opacity: calc(var(--stars) * 0.7); } }
 </style>
