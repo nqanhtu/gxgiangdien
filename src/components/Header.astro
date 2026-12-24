@@ -6,15 +6,16 @@ import MusicButton from './MusicButton.astro';
 import { approved, parish } from '../data/giao-xu.ts';
 
 const links = [
+  { label: 'Trang chủ', href: '/', home: true },
   { label: 'Giờ lễ', href: '/gio-le/' },
   ...(approved.requests ? [{ label: 'Tôi muốn', href: '/#toi-muon' }] : []),
-  { label: 'Thông báo', href: '/#thong-bao' },
+  { label: 'Thông báo', href: '/thong-bao/' },
   { label: 'Hội đoàn', href: '/hoi-doan/' },
   { label: 'Giáo xứ', href: '/#giao-xu' },
   { label: 'Liên hệ', href: '#lien-he' },
 ];
 const path = Astro.url.pathname;
-const current = (href: string) => (path === href ? 'page' : href.startsWith('/') && !href.includes('#') && path.startsWith(href) ? 'true' : undefined);
+const current = (href: string) => (path === href ? 'page' : href !== '/' && href.startsWith('/') && !href.includes('#') && path.startsWith(href) ? 'true' : undefined);
 ---
 <header>
   <div class="wrap">
@@ -25,7 +26,7 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
     <MusicButton />
     <p class="under">{parish.deanery}, <span>{parish.diocese}</span></p>
     <nav aria-label="Trang">
-      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.home && <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 11 12 3.500 20.500 11M5.500 9.500V20.500H10V14.500H14V20.500H18.500V9.500"></path></svg>}<span class:list={{ home: l.home }}>{l.label}</span></a>)}
     </nav>
   </div>
   <div class="garland" aria-hidden="true" style={`--day: url("${garland}")`}>
@@ -35,23 +36,30 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
 
 <style>
   header { position: relative; z-index: 2; view-transition-name: site-header; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
-  .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; padding-block: 0.35rem 0.2rem; }
+  .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; padding-block: 0.35rem 0.5rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 1.4rem; text-decoration: none; }
   .brand svg { fill: var(--season); }
   /* Điện thoại: giáo hạt, giáo phận nằm ngay dưới tên giáo xứ, thẳng hàng với tên */
   .under { font: 400 0.9375rem/1.35 var(--font-noi-dung); letter-spacing: -0.01em; color: var(--muted); }
   .under { flex: 1 1 100%; padding-left: calc(16px + 0.6rem); }
   .under span { display: inline-block; }
-  /* Điện thoại: menu nằm gọn một hàng, trải đều */
-  nav { display: flex; flex: 1 1 100%; flex-wrap: wrap; justify-content: space-between; font-size: 0.9375rem; letter-spacing: -0.01em; }
-  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
+  /* Điện thoại dùng thanh dưới cùng, xem TabBar.astro */
+  nav { display: none; }
+  nav a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
   nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
   nav a[aria-current] { text-decoration-color: var(--season); }
   @media (min-width: 48rem) {
     .under { display: none; }
     .wrap { column-gap: 2rem; padding-block: 0.75rem; }
     .brand { gap: 0.75rem; font-size: 1.55rem; }
-    nav { flex: none; column-gap: 1.5rem; font-size: inherit; letter-spacing: normal; }
+    nav { display: flex; flex-wrap: wrap; column-gap: 0.75rem; font-size: 1rem; }
+    nav a { min-width: 2.75rem; justify-content: center; }
+    /* Máy tính bảng không đủ chỗ cho chữ, chỉ hiện hình ngôi nhà */
+    .home { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  @media (min-width: 64rem) {
+    nav { column-gap: 1.5rem; font-size: inherit; }
+    .home { position: static; width: auto; height: auto; clip-path: none; }
   }
 
   /* Dây đèn chỉ treo trong mùa Giáng Sinh */

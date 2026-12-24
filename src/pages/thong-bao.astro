@@ -1,0 +1,12 @@
+---
+import NoticeBoard from '../components/NoticeBoard.astro';
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Thông báo" description="Thông báo và chương trình lễ của Giáo xứ Giang Điền.">
+  <div class="top"><NoticeBoard heading="h1" /></div>
+</Layout>
+
+<style>
+  /* Chừa chỗ cho dây đèn Giáng Sinh */
+  :global([data-theme='giang-sinh']) .top { padding-top: 1.75rem; }
+</style>

@@ -17,7 +17,7 @@ document.head.append(css);
 
 const style = document.createElement('style');
 style.textContent = `
-  .chon-font { position: fixed; inset: auto 0 0; z-index: 50; background: #26181a; color: #fff; font-family: ${original}; padding: 0.5rem max(0.75rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left)); }
+  .chon-font { position: fixed; inset: auto 0 var(--tabs); z-index: 50; background: #26181a; color: #fff; font-family: ${original}; padding: 0.5rem max(0.75rem, env(safe-area-inset-right)) 0.5rem max(0.75rem, env(safe-area-inset-left)); }
   .chon-font > div { display: flex; align-items: center; gap: 0.6rem; max-width: 34rem; margin: 0 auto; }
   .chon-font button { flex: none; width: 3.25rem; height: 3.25rem; padding: 0; border: 1px solid #fff; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
   .chon-font button svg { display: block; margin: auto; }
@@ -26,8 +26,8 @@ style.textContent = `
   .chon-font span { font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .chon-font select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
   .chon-font :is(button:focus-visible, label:focus-within) { outline: 3px solid #ffd98a; outline-offset: 2px; }
-  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
-  @media (min-width: 48rem) { :root button.music { bottom: calc(5.25rem + env(safe-area-inset-bottom)); } }
+  body { padding-bottom: calc(4.25rem + var(--tabs)); }
+  @media (min-width: 48rem) { .chon-font { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); } body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); } :root button.music { bottom: calc(5.25rem + env(safe-area-inset-bottom)); } }
   @media print { .chon-font { display: none; } }`;
 document.head.append(style);
 

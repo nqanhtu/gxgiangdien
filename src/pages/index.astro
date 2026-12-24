@@ -2,16 +2,14 @@
 import { Image } from 'astro:assets';
 import lanterns from '../assets/densao.jpg';
 import bible from '../assets/giaoly.jpg';
-import crib from '../assets/hangda.jpg';
 import nave from '../assets/nave.jpg';
 import workshop from '../assets/xuongmoc.jpg';
 import Hero from '../components/Hero.astro';
-import PostItem from '../components/PostItem.astro';
 import MassPanel from '../components/MassPanel.astro';
+import NoticeBoard from '../components/NoticeBoard.astro';
 import { approved, parish } from '../data/giao-xu.ts';
 import { groups } from '../data/hoi-doan.ts';
 import { feasts } from '../data/ngay-le.ts';
-import { featured, notices } from '../data/thong-bao.ts';
 import { requests } from '../data/toi-muon.ts';
 import Layout from '../layouts/Layout.astro';
 import { filled } from '../lib/noi-dung.ts';
@@ -41,29 +39,7 @@ const half = [400, 700, 1000, 1200];
   </section>}
 
   <section id="thong-bao" class:list={['mist', { gap: !approved.requests }]}>
-    <div class="wrap section">
-      <div class="head"><h2>Thông báo</h2></div>
-      <p data-notice-none hidden>Hiện chưa có chương trình đặc biệt nào. Khi có, giáo xứ sẽ đăng ở đây.</p>
-      <div class="cols">
-        <article class="wide" data-notice data-date={featured.days.at(-1)!.date}>
-          <div class="crib">
-            <Image class="ratio" src={crib} alt="Hang đá Giáng Sinh, hình minh họa tạm" widths={half} sizes="(min-width: 60rem) 40rem, 100vw" />
-          </div>
-          <h3 class="serif large">{featured.title}</h3>
-          <p>{featured.place}</p>
-          <ul class="notes">{featured.notes.map((n) => <li>{n}</li>)}</ul>
-        </article>
-        <div>
-          {featured.days.map((d) => (
-            <section class="day" data-notice data-date={d.date}>
-              <h3>{d.name}</h3>
-              <dl>{d.items.map((i) => <><dt>{i.when}</dt><dd>{i.text}</dd></>)}</dl>
-            </section>
-          ))}
-          {notices.map((n) => <div data-notice><PostItem {...n} /></div>)}
-        </div>
-      </div>
-    </div>
+    <NoticeBoard />
   </section>
 
   <section class="nave">
@@ -140,25 +116,7 @@ const half = [400, 700, 1000, 1200];
   }
 
   .cols > .wide { flex: 1.35 1 26rem; }
-  .ratio { height: auto; aspect-ratio: 4 / 3; }
-  /* Quầng sáng đặt đúng vị trí ngôi sao trong hangda.jpg, đổi ảnh thì bỏ .crib::after */
-  .crib { position: relative; overflow: hidden; }
-  .crib::after {
-    content: ''; position: absolute; left: 53.3%; top: 22.8%; width: 46%; aspect-ratio: 1; translate: -50% -50%;
-    background: radial-gradient(closest-side, rgb(255 236 184 / 0.75), rgb(255 205 120 / 0.28) 38%, transparent); mix-blend-mode: screen; opacity: 0.25;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .crib::after { animation: glow 3.2s ease-in-out infinite alternate; }
-    :global([data-motion='off']) .crib::after { animation-play-state: paused; }
-  }
-  @keyframes glow { from { opacity: 0.1; scale: 0.8; } to { opacity: 0.85; scale: 1.1; } }
   article h3.serif { margin: 1.2rem 0 0.4rem; }
-
-  .notes li { padding-left: 1.1rem; position: relative; margin-top: 0.4rem; }
-  .notes li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #b98a3c; }
-  .day { padding-block: 1.1rem 1.4rem; border-top: 1px solid var(--line-strong); }
-  .day dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 1.25rem; margin-top: 0.6rem; }
-  .day dt { font-weight: 600; }
 
   .nave { background: #fff; }
   .nave img { height: clamp(15rem, 50vw, 45rem); }
@@ -199,7 +157,5 @@ const half = [400, 700, 1000, 1200];
 <script>
   import { isoDate, toVietnam, viewedNow } from '../lib/lich.ts';
   const today = isoDate(toVietnam(viewedNow()));
-  for (const el of document.querySelectorAll<HTMLElement>('[data-date]')) el.hidden = el.dataset.date! < today;
-  // Chương trình đã qua thì tự gỡ, hết thông báo thì nói rõ chứ không để trống
-  document.querySelector<HTMLElement>('[data-notice-none]')!.hidden = [...document.querySelectorAll<HTMLElement>('[data-notice]')].some((el) => !el.hidden);
+  for (const el of document.querySelectorAll<HTMLElement>('.feasts [data-date]')) el.hidden = el.dataset.date! < today;
 </script>

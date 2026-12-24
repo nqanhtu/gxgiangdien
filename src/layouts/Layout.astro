@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { Font } from 'astro:assets';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import TabBar from '../components/TabBar.astro';
 import { allowSearch, parish } from '../data/giao-xu.ts';
 import { themes as looks, type Theme } from '../data/giao-dien.ts';
 import { countdownTimes, themeCalendar } from '../lib/lich.ts';
@@ -20,8 +21,12 @@ const themeCss = Object.entries<Theme>(looks)
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Thêm vào màn hình chính điện thoại */}
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon/180.png" />
+    <meta name="apple-mobile-web-app-title" content="Giang Điền" />
     <meta name="theme-color" content="#ffffff" />
     <title>{title ? `${title} | ${parish.name}` : parish.name}</title>
     <meta name="description" content={description} />
@@ -43,6 +48,7 @@ const themeCss = Object.entries<Theme>(looks)
     <Header />
     <main><slot /></main>
     <Footer />
+    <TabBar />
     <script>
       import { seasonNames, seasonOf, viewedNow } from '../lib/lich.ts';
       const season = seasonOf(viewedNow());

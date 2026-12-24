@@ -48,8 +48,10 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
   .hero {
     /* Trời ban ngày, dùng khi máy người xem không chạy được script */
     --top: #6db8e2; --middle: #b4dcee; --low: #e9f4f4; --tint: #fff; --glow: 0; --lights: 0; --stars: 0; --clouds: 1;
-    --h: 19.5rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--mist);
+    --h: clamp(11rem, 100svh - var(--tabs) - 18.5rem, 19.5rem); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--mist);
   }
+  /* Máy thấp thì tranh nhường chỗ để cả khung hôm nay nằm trên thanh dưới cùng, khung đếm ngược cao hơn */
+  :global([data-counting]) .hero { --h: clamp(11rem, 100svh - var(--tabs) - 23.5rem, 19.5rem); }
   .hero > *, .scene > * { grid-area: 1 / 1; }
   .scene { display: grid; height: var(--h); overflow: hidden; isolation: isolate; background: linear-gradient(var(--top), var(--middle) 42%, var(--low) 72%); }
   .scene img { height: var(--h); object-position: 84% 50%; }
@@ -89,7 +91,8 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
   [aria-pressed='true'] .play { display: inline; }
 
   @media (min-width: 48rem) {
-    .hero { --h: clamp(30rem, 62vw, 36rem); grid-template-columns: auto minmax(0, 1fr); }
+    .hero, :global([data-counting]) .hero { --h: clamp(30rem, 62vw, 36rem); }
+    .hero { grid-template-columns: auto minmax(0, 1fr); }
     .hero > :not(.today, .title) { grid-column: 1 / -1; }
     .hero > .today { margin-top: -3rem; padding-bottom: 0; }
     .hero > .title { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; grid-area: 2 / 2; margin-top: 1.75rem; padding-bottom: 6rem; }

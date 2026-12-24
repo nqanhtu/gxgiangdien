@@ -24,6 +24,7 @@ const office = [
     <div>
       <h3>Trực thuộc</h3>
       <p>{parish.deanery}<br />{parish.diocese}</p>
+      <a class="link about" href="/#giao-xu">Giới thiệu giáo xứ</a>
     </div>
   </div>
 </footer>
@@ -31,7 +32,8 @@ const office = [
 <style>
   footer { background: var(--band); color: #fff; }
   .wrap { display: flex; flex-wrap: wrap; gap: 1.75rem 4rem; padding-block: 2.5rem 5.5rem; }
-  @media (min-width: 48rem) { .wrap { padding-block: 4rem; } }
+  /* Máy tính đã có trong menu đầu trang */
+  @media (min-width: 48rem) { .wrap { padding-block: 4rem; } .about { display: none; } }
   .wrap > div { flex: 1 1 14rem; }
   .wrap > .main { flex: 1.4 1 20rem; }
   h2 { font-size: 2.35rem; margin-bottom: 0.6rem; }

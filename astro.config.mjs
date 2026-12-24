@@ -6,6 +6,10 @@ export default defineConfig({
   // Ngay sau khi cập nhật, vài máy chủ Cloudflare còn bản cũ và báo 404 cho tệp mới.
   // CSS và script nằm sẵn trong trang thì không bao giờ mất màu hay đứng đồng hồ.
   build: { inlineStylesheets: 'always' },
+  // Thanh công cụ của Astro che mất thanh dưới cùng khi xem ở localhost
+  devToolbar: { enabled: false },
+  // Tải sẵn trang ngay lúc ngón tay chạm vào liên kết
+  prefetch: { prefetchAll: true, defaultStrategy: 'tap' },
   integrations: [inlineScripts()],
   fonts: [
     {

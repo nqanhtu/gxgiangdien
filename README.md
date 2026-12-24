@@ -43,6 +43,8 @@ Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` v
 
 Nhạc nền khai báo ở `music` trong `giao-dien.ts`. Bản "Đêm Thánh Vô Cùng" do `tranh-ve/soan-dem-thanh.py` tự tổng hợp từ giai điệu đã hết bản quyền. Khi thay bằng bản thu khác, giáo xứ phải có quyền dùng bản thu đó.
 
+Trên điện thoại, thanh dưới cùng nằm ở `src/components/TabBar.astro`. Trang thêm được vào màn hình chính như một ứng dụng: tên và màu ở `public/manifest.webmanifest`, hình ở `public/icon` (vẽ từ `public/favicon.svg`).
+
 ## Đưa lên mạng
 
 Repo kết nối với Cloudflare Workers: mỗi lần `main` thay đổi, Cloudflare chạy `npm run build` rồi `npx wrangler deploy`. Cấu hình ở `wrangler.jsonc`; `name` phải trùng tên Worker trên Cloudflare.

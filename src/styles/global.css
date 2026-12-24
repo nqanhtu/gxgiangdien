@@ -14,12 +14,16 @@
   --thuong-nien: #2f6b4f;
   /* Màu nhấn theo mùa phụng vụ, đổi trong src/data/giao-dien.ts */
   --season: var(--thuong-nien);
+  /* Chiều cao thanh dưới cùng, chỉ có trên điện thoại */
+  --tabs: calc(4rem + env(safe-area-inset-bottom));
 }
+@media (min-width: 48rem) { :root { --tabs: 0px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-bottom: var(--tabs); }
 body {
   margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) var(--tabs) env(safe-area-inset-left);
   background: #fff;
   color: var(--ink);
   font: 400 1.125rem/1.6 var(--font-noi-dung);
