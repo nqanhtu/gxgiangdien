@@ -66,8 +66,9 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
   .title span { display: inline-block; }
   h1 { font-size: clamp(3.2rem, 6.4vw, 5.6rem); letter-spacing: -0.01em; }
 
+  /* Điện thoại: nút nằm bên trái, trên tán cây, để không che tháp chuông */
   button {
-    position: relative; align-self: start; justify-self: end; display: grid; place-items: center;
+    position: relative; align-self: start; justify-self: start; display: grid; place-items: center;
     width: 2.75rem; height: 2.75rem; margin: 0.75rem; border: 0; border-radius: 50%;
     background: rgb(12 27 34 / 0.6); color: #fff; cursor: pointer;
   }
@@ -81,6 +82,7 @@ const layer = { alt: '', widths: [960, 1800], sizes: 'max(100vw, 62rem)', loadin
     .hero > .today { margin-top: -3rem; }
     .hero > .title { grid-area: 2 / 2; margin-top: 1.75rem; padding-bottom: 6rem; }
     .title p { font-size: 1.25rem; }
+    button { justify-self: end; }
   }
   /* Máy tính: tên giáo xứ và khung hôm nay nằm trên tranh, bên trái nhà thờ */
   @media (min-width: 75rem) {
