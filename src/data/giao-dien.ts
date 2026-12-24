@@ -12,8 +12,6 @@ export interface Theme {
   season: string;
   /** Các biến màu khác trong global.css, nếu muốn đổi thêm */
   more?: Record<string, string>;
-  /** Nhạc nền, tệp mp3 đặt trong public/nhac. Tự phát nếu trình duyệt cho phép. */
-  music?: { src: string; title: string };
 }
 
 export const themes = {
@@ -22,7 +20,6 @@ export const themes = {
   'giang-sinh': {
     name: 'Giáng Sinh', band: '#4a111b', mist: '#f8f2e6', season: '#8a1f2c',
     more: { line: '#e2d6c1', 'line-strong': '#c4b08d', muted: '#5f5148', ink: '#26181a' },
-    music: { src: '/nhac/dem-thanh-vo-cung.mp3', title: 'Đêm Thánh Vô Cùng' },
   },
   chay: { name: 'Mùa Chay', band: '#2a2230', mist: '#f0eeee', season: '#5b3a7a' },
   'phuc-sinh': { name: 'Mùa Phục Sinh', band: '#4a3710', mist: '#f8f4e8', season: '#7f5a14' },

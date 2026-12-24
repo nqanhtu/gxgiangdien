@@ -27,7 +27,7 @@ style.textContent = `
   .chon-font select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
   .chon-font :is(button:focus-visible, label:focus-within) { outline: 3px solid #ffd98a; outline-offset: 2px; }
   body { padding-bottom: calc(4.25rem + var(--tabs)); }
-  @media (min-width: 48rem) { .chon-font { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); } body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); } :root button.music { bottom: calc(5.25rem + env(safe-area-inset-bottom)); } }
+  @media (min-width: 48rem) { .chon-font { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); } body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); } }
   @media print { .chon-font { display: none; } }`;
 document.head.append(style);
 

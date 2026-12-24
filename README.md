@@ -41,8 +41,6 @@ Thêm `countdown: 'Tên lễ'` vào một lễ thì trang chủ đếm ngược 
 
 Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` vào địa chỉ; tên các giao diện ở `giao-dien.ts`. Dây đèn, sao, mây và quầng sáng vẽ bằng `tranh-ve/ve-giang-sinh.py`.
 
-Nhạc nền khai báo ở `music` trong `giao-dien.ts`. Bản "Đêm Thánh Vô Cùng" do `tranh-ve/soan-dem-thanh.py` tự tổng hợp từ giai điệu đã hết bản quyền. Khi thay bằng bản thu khác, giáo xứ phải có quyền dùng bản thu đó.
-
 Trên điện thoại, thanh dưới cùng nằm ở `src/components/TabBar.astro`. Trang thêm được vào màn hình chính như một ứng dụng: tên và màu ở `public/manifest.webmanifest`, hình ở `public/icon` (vẽ từ `public/favicon.svg`).
 
 ## Đưa lên mạng
