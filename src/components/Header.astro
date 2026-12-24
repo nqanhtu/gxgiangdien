@@ -20,7 +20,7 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
   <div class="wrap">
     <a class="brand serif" href="/">
       <svg aria-hidden="true" width="16" height="26" viewBox="0 0 16 26"><path d="M6.5 0h3v7H16v3H9.500v16h-3V10H0V7h6.500z"></path></svg>
-      <span>{parish.name}<small>{parish.dedication}</small></span>
+      {parish.name}
     </a>
     <MusicButton />
     <p class="under">{parish.deanery}, <span>{parish.diocese}</span></p>
@@ -38,10 +38,8 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
   .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; padding-block: 0.35rem 0.2rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 1.4rem; text-decoration: none; }
   .brand svg { fill: var(--season); }
-  /* Điện thoại: bổn mạng, giáo hạt, giáo phận nằm ngay dưới tên giáo xứ, thẳng hàng với tên */
-  .brand > span { line-height: 1.2; }
-  small, .under { font: 400 0.9375rem/1.35 var(--font-noi-dung); letter-spacing: -0.01em; color: var(--muted); }
-  small { display: block; }
+  /* Điện thoại: giáo hạt, giáo phận nằm ngay dưới tên giáo xứ, thẳng hàng với tên */
+  .under { font: 400 0.9375rem/1.35 var(--font-noi-dung); letter-spacing: -0.01em; color: var(--muted); }
   .under { flex: 1 1 100%; padding-left: calc(16px + 0.6rem); }
   .under span { display: inline-block; }
   /* Điện thoại: menu nằm gọn một hàng, trải đều */
@@ -50,7 +48,7 @@ const current = (href: string) => (path === href ? 'page' : href.startsWith('/')
   nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; text-decoration-thickness: 2px; }
   nav a[aria-current] { text-decoration-color: var(--season); }
   @media (min-width: 48rem) {
-    small, .under { display: none; }
+    .under { display: none; }
     .wrap { column-gap: 2rem; padding-block: 0.75rem; }
     .brand { gap: 0.75rem; font-size: 1.55rem; }
     nav { flex: none; column-gap: 1.5rem; font-size: inherit; letter-spacing: normal; }
