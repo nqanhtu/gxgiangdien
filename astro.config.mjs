@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { localPhotos } from './scripts/anh-localhost.mjs';
 import { inlineScripts } from './scripts/gop-script.mjs';
 
 export default defineConfig({
@@ -15,7 +16,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   // Tải sẵn trang ngay lúc ngón tay chạm vào liên kết
   prefetch: { prefetchAll: true, defaultStrategy: 'tap' },
-  integrations: [inlineScripts()],
+  integrations: [inlineScripts(), localPhotos()],
   fonts: [
     {
       name: 'EB Garamond',

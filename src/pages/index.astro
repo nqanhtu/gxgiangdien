@@ -7,6 +7,7 @@ import workshop from '../assets/xuongmoc.jpg';
 import Hero from '../components/Hero.astro';
 import MassPanel from '../components/MassPanel.astro';
 import NoticeBoard from '../components/NoticeBoard.astro';
+import Photo from '../components/Photo.astro';
 import { approved, parish } from '../data/giao-xu.ts';
 import { groups } from '../data/hoi-doan.ts';
 import { feasts } from '../data/ngay-le.ts';
@@ -50,7 +51,7 @@ const news = latestNews(groups);
       {news.map((n) => (
         <li data-date={n.date} style={`--group: ${n.group.color}`}>
           <a href={`/${n.group.id}/`}>
-            {n.image && <Image src={n.image} alt={n.imageAlt ?? ''} widths={half} sizes="(min-width: 48rem) 50vw, 100vw" />}
+            {n.image && <Photo src={n.image} alt={n.imageAlt ?? ''} widths={half} sizes="(min-width: 48rem) 50vw, 100vw" />}
             <div>
               <p><strong>{n.group.name}</strong> <span class="muted">{postDate(n.date)}</span></p>
               <h3 class="serif">{n.title}</h3>

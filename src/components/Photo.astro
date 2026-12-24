@@ -1,0 +1,22 @@
+---
+// Ảnh giao diện nằm trong src/assets. Ảnh thật chỉ ghi tên, tệp nằm ở R2, xem scripts/anh.mjs
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import photos from '../data/anh.json';
+import type { Photo } from '../data/hoi-doan.ts';
+
+interface Props {
+  src: Photo;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  loading?: 'eager' | 'lazy';
+  [attribute: string]: unknown;
+}
+const { src, widths, loading = 'lazy', ...rest } = Astro.props;
+const photo = typeof src === 'string' ? photos[src] : undefined;
+const url = (w: number) => `/anh/${photo!.id}-${w}.webp`;
+---
+{photo
+  ? <img src={url(photo.widths.at(-1)!)} srcset={photo.widths.map((w) => `${url(w)} ${w}w`).join(', ')} width={photo.width} height={photo.height} loading={loading} decoding="async" {...rest} />
+  : <Image src={src as ImageMetadata} widths={widths} loading={loading} {...rest} />}

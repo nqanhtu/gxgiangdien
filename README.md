@@ -17,6 +17,7 @@ npm run dev
 | `npm run build` | Dựng ra `dist/` |
 | `npm run check` | Kiểm tra kiểu dữ liệu |
 | `npm test` | Test phần tính giờ lễ và mùa phụng vụ |
+| `npm run anh -- <ảnh>` | Thêm ảnh thật, xem mục Ảnh |
 | `npm run cho-trong` | Liệt kê các chỗ `[CÒN THIẾU]` còn phải điền, trang đang tự ẩn |
 
 ## Sửa nội dung
@@ -45,9 +46,19 @@ Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` v
 
 Trên điện thoại, thanh dưới cùng nằm ở `src/components/TabBar.astro`. Trang thêm được vào màn hình chính như một ứng dụng: tên và màu ở `public/manifest.webmanifest`, hình ở `public/icon`. Logo (mái nhọn, cửa vòm và tháp chuông) nằm ở `Header.astro`, `public/favicon.svg` và `public/icon`, đổi thì đổi cả ba.
 
+## Ảnh
+
+Ảnh thật (tin, ảnh bìa hội đoàn) nằm ở kho R2 `gxgiangdien-media`, không nằm trong repo. Ảnh giao diện như logo, hình vẽ vẫn ở `src/assets`.
+
+1. Đặt tên ảnh bằng chữ thường không dấu, ví dụ `gioi-tre-trai-he.jpg`.
+2. Chạy `npm run anh -- ~/Downloads/gioi-tre-trai-he.jpg`, ghi được nhiều ảnh một lúc. Lệnh này thu ảnh thành nhiều cỡ, bỏ thông tin ẩn như nơi chụp, tải lên R2 và ghi vào `src/data/anh.json`. Lần đầu cần `npx wrangler login`; thêm `--chi-may-nay` thì chưa tải lên.
+3. Trong `hoi-doan.ts` ghi `image: 'gioi-tre-trai-he'` và `imageAlt` tả ảnh. Gõ sai tên thì `npm run check` báo lỗi.
+
+Thay ảnh: chạy lại lệnh với ảnh mới cùng tên. Ảnh có thiếu nhi phải được phụ huynh và hội đoàn đồng ý. Trên web, `worker/index.js` phát ảnh ở `/anh/`; ở localhost ảnh lấy từ thư mục `.anh/`, máy khác chưa có thì xem từ web thật.
+
 ## Đưa lên mạng
 
-Repo kết nối với Cloudflare Workers: mỗi lần `main` thay đổi, Cloudflare chạy `npm run build` rồi `npx wrangler deploy`. Cấu hình ở `wrangler.jsonc`; `name` phải trùng tên Worker trên Cloudflare.
+Repo kết nối với Cloudflare Workers: mỗi lần `main` thay đổi, Cloudflare chạy `npm run build` rồi `npx wrangler deploy`. Cấu hình ở `wrangler.jsonc`, khóa Cloudflare dùng khi dựng cần quyền Workers R2 Storage; `name` phải trùng tên Worker trên Cloudflare.
 
 Trang đang chặn máy tìm kiếm. Khi nội dung đã đủ, đổi `allowSearch` thành `true` trong `src/data/giao-xu.ts`.
 
@@ -58,4 +69,4 @@ Trang đang chặn máy tìm kiếm. Khi nội dung đã đủ, đổi `allowSea
 - Trang lấy tone sáng làm chủ đạo, mùa nào cũng vậy. Mỗi mùa chỉ đổi màu nhấn, màu nền nhạt và chân trang.
 - Cảnh đầu trang chủ (`src/components/Hero.astro`) ghép từ nhà thờ nền trong suốt `hero-nha-tho.webp`, lớp đèn `hero-den.webp` và trời, mây, sao trong `src/assets/troi`, cùng cỡ.
 - Cảnh trời sáng tối theo giờ thật ở Việt Nam, tính từ độ cao mặt trời tại Giang Điền. Màu và các mốc ở `src/lib/troi.js`. Xem thử giờ khác bằng cách thêm `?gio=18:30` vào địa chỉ trang chủ.
-- Hiệu ứng tự tắt khi máy người xem bật "giảm chuyển động". Nút ở góc trên tranh trang chủ (điện thoại bên trái, màn hình lớn bên phải) dừng dây đèn và ngôi sao đếm ngược; mùa không có gì chuyển động thì nút tự ẩn.
+- Hiệu ứng tự tắt khi máy người xem bật "giảm chuyển động".

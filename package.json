@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/*.test.ts",
-    "cho-trong": "node scripts/tim-cho-trong.mjs"
+    "cho-trong": "node scripts/tim-cho-trong.mjs",
+    "anh": "node scripts/anh.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3",

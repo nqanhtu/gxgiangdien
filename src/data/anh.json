@@ -1,0 +1,107 @@
+{
+  "gioi-tre-bia": {
+    "id": "gioi-tre-bia-6e77c3f8f2",
+    "width": 1344,
+    "height": 756,
+    "widths": [
+      400,
+      700,
+      1000,
+      1344
+    ]
+  },
+  "gioi-tre-bon-mang": {
+    "id": "gioi-tre-bon-mang-2bc1c2c113",
+    "width": 930,
+    "height": 700,
+    "widths": [
+      400,
+      700,
+      930
+    ]
+  },
+  "gioi-tre-dai-hoi": {
+    "id": "gioi-tre-dai-hoi-56712e8a03",
+    "width": 1315,
+    "height": 834,
+    "widths": [
+      400,
+      700,
+      1000,
+      1315
+    ]
+  },
+  "gioi-tre-dung-nha-go": {
+    "id": "gioi-tre-dung-nha-go-7ee27891a8",
+    "width": 1225,
+    "height": 690,
+    "widths": [
+      400,
+      700,
+      1000,
+      1225
+    ]
+  },
+  "gioi-tre-gian-hang": {
+    "id": "gioi-tre-gian-hang-6e8a5ec215",
+    "width": 880,
+    "height": 670,
+    "widths": [
+      400,
+      700,
+      880
+    ]
+  },
+  "xu-doan-bia": {
+    "id": "xu-doan-bia-7def986289",
+    "width": 1000,
+    "height": 360,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "xu-doan-bon-mang": {
+    "id": "xu-doan-bon-mang-3d40f40f36",
+    "width": 710,
+    "height": 400,
+    "widths": [
+      400,
+      700,
+      710
+    ]
+  },
+  "xu-doan-khai-giang": {
+    "id": "xu-doan-khai-giang-5acad89de4",
+    "width": 1250,
+    "height": 742,
+    "widths": [
+      400,
+      700,
+      1000,
+      1250
+    ]
+  },
+  "xu-doan-tram-yeu-thuong": {
+    "id": "xu-doan-tram-yeu-thuong-89c4939d3f",
+    "width": 1261,
+    "height": 709,
+    "widths": [
+      400,
+      700,
+      1000,
+      1261
+    ]
+  },
+  "xu-doan-trang-ram": {
+    "id": "xu-doan-trang-ram-5d57dcfd07",
+    "width": 900,
+    "height": 470,
+    "widths": [
+      400,
+      700,
+      900
+    ]
+  }
+}
