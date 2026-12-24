@@ -43,6 +43,7 @@ const half = [400, 700, 1000, 1200];
   <section id="thong-bao" class:list={['mist', { gap: !approved.requests }]}>
     <div class="wrap section">
       <div class="head"><h2>Thông báo</h2></div>
+      <p data-notice-none hidden>Hiện chưa có chương trình đặc biệt nào. Khi có, giáo xứ sẽ đăng ở đây.</p>
       <div class="cols">
         <article class="wide" data-notice data-date={featured.days.at(-1)!.date}>
           <div class="crib">
@@ -61,7 +62,6 @@ const half = [400, 700, 1000, 1200];
           ))}
           {notices.map((n) => <div data-notice><PostItem {...n} /></div>)}
         </div>
-        <p data-notice-none hidden>Hiện chưa có chương trình đặc biệt nào. Khi có, giáo xứ sẽ đăng ở đây.</p>
       </div>
     </div>
   </section>
