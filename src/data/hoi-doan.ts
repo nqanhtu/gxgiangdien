@@ -53,7 +53,7 @@ export const groups: Group[] = [
       { label: 'Điện thoại', value: '[SỐ LIÊN HỆ]' },
     ],
     feature: {
-      date: '23 tháng 12',
+      date: '23 tháng 12 năm 2026',
       title: 'Gian hàng ẩm thực của Giới Trẻ',
       body: 'Giới Trẻ giáo xứ mở gian hàng ẩm thực lúc 18g ngày 23/12/2026.',
       image: lanterns,

@@ -2,13 +2,14 @@
 // Trang chủ chỉ nêu giờ lễ đặc biệt của bảy ngày tới. Giờ lễ thường ngày nằm ở trang Giờ lễ.
 import { parish } from '../data/giao-xu.ts';
 import { dayNames, specialDays } from '../data/gio-le.ts';
+import { shortDate } from '../lib/lich.ts';
 import { filled } from '../lib/noi-dung.ts';
 import MassList from './MassList.astro';
 
 const special = specialDays.flatMap((s) => {
   if (!s.masses) return [];
   const day = dayNames[new Date(s.date).getUTCDay()];
-  return [{ date: s.date, occasion: s.occasion, title: `${day} ${Number(s.date.slice(8))}/${Number(s.date.slice(5, 7))}, ${s.name}`, masses: s.masses }];
+  return [{ date: s.date, occasion: s.occasion, title: `${day} ${shortDate(s.date)}, ${s.name}`, masses: s.masses }];
 });
 // Chưa có thông tin thì không hiện
 const others = [

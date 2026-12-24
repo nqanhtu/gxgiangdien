@@ -55,7 +55,7 @@ const half = [400, 700, 1000, 1200];
     <ul class="feasts">
       {feasts.map((f) => (
         <li data-date={f.date} style={`border-color: var(--${f.color})`}>
-          <span class="time">{Number(f.date.slice(8))}/{Number(f.date.slice(5, 7))}</span>
+          <p class="time">{Number(f.date.slice(8))}/{Number(f.date.slice(5, 7))} <span class="year">{f.date.slice(0, 4)}</span></p>
           <h3>{f.name}</h3>
           <p class="muted">{f.note}</p>
         </li>
@@ -129,6 +129,7 @@ const half = [400, 700, 1000, 1200];
   .feasts li { display: grid; column-gap: 1rem; align-items: center; border-left: 3px solid; padding-left: 0.9rem; }
   @container (min-width: 14rem) { .feasts li { grid-template-columns: 5.25rem minmax(0, 1fr); } }
   .feasts .time { grid-row: span 2; font-size: 2.1rem; }
+  .year { display: block; margin-top: 0.25rem; font: 400 1rem/1.2 var(--font-noi-dung); color: var(--muted); }
 
   .activities { padding-bottom: 6.5rem; }
   .activities .cols { column-gap: 1.75rem; }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { baptismOfTheLord, currentMass, easter, formatLeft, isoDate, isUncertain, minutesOf, nextCountdown, nextMass, seasonOf, themeCalendar, themeOf, toVietnam, viewedNow } from '../src/lib/lich.ts';
+import { baptismOfTheLord, currentMass, easter, formatLeft, isoDate, isUncertain, minutesOf, nextCountdown, nextMass, seasonOf, shortDate, themeCalendar, themeOf, toVietnam, viewedNow } from '../src/lib/lich.ts';
 import { specialDays, weekly } from '../src/data/gio-le.ts';
 
 const vn = (s: string) => new Date(`${s}+07:00`);
@@ -50,6 +50,11 @@ test('ranh giới các mùa phụng vụ 2026-2027', () => {
     ['2026-11-28', '2026-11-29', '2026-12-24', '2026-12-25', '2027-01-10', '2027-01-11', '2027-02-09', '2027-02-10', '2027-03-27', '2027-03-28', '2027-05-16', '2027-05-17'].map(s),
     ['thuong-nien', 'vong', 'vong', 'giang-sinh', 'giang-sinh', 'thuong-nien', 'thuong-nien', 'chay', 'chay', 'phuc-sinh', 'phuc-sinh', 'thuong-nien'],
   );
+});
+
+test('ngày ghi đủ năm', () => {
+  assert.equal(shortDate('2026-12-24'), '24/12/2026');
+  assert.equal(shortDate('2027-02-06'), '6/2/2027');
 });
 
 test('thời gian còn lại', () => {

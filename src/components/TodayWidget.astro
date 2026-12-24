@@ -68,7 +68,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
 
 <script>
   import { dayNames } from '../data/gio-le.ts';
-  import { currentMass, nextCountdown, nextMass, toVietnam, viewedNow } from '../lib/lich.ts';
+  import { currentMass, isoDate, nextCountdown, nextMass, shortDate, toVietnam, viewedNow } from '../lib/lich.ts';
 
   const widget = document.querySelector<HTMLElement>('[data-today-widget]')!;
   const find = (name: string) => widget.querySelector<HTMLElement>(`[data-${name}]`)!;
@@ -93,7 +93,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
   function tick() {
     const now = viewedNow();
     const d = toVietnam(now);
-    const today = `Hôm nay, ${dayNames[d.getUTCDay()].replace('Thứ', 'thứ')} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
+    const today = `${dayNames[d.getUTCDay()]}, ${shortDate(isoDate(d))}`;
     if (find('today').textContent !== today) find('today').textContent = today;
 
     const current = currentMass(now);
@@ -118,7 +118,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
       const label = `Còn ${parts[0] ? `${parts[0]} ngày ` : ''}${parts[1]} giờ ${parts[2]} phút`;
       if (find('clock').ariaLabel !== label) find('clock').ariaLabel = label;
       const t = toVietnam(new Date(target.at));
-      const when = `, ${target.mass.time}${t.getUTCDate() === d.getUTCDate() ? '' : ` ngày ${t.getUTCDate()}/${t.getUTCMonth() + 1}`}`;
+      const when = `, ${target.mass.time}${t.getUTCDate() === d.getUTCDate() ? '' : ` ngày ${shortDate(isoDate(t))}`}`;
       if (find('count-when').textContent !== when) {
         find('count-name').textContent = target.mass.countdown!;
         find('count-when').textContent = when;

@@ -4,7 +4,9 @@
 // Không dùng huy hiệu hay con dấu của Tòa Thánh, để không ai hiểu lầm đây là văn bản của Vatican.
 import { Image } from 'astro:assets';
 import crib from '../assets/hangda.jpg';
+import { dayNames } from '../data/gio-le.ts';
 import { featured, notices } from '../data/thong-bao.ts';
+import { shortDate } from '../lib/lich.ts';
 import PostItem from './PostItem.astro';
 
 interface Props { heading?: 'h1' | 'h2' }
@@ -30,7 +32,7 @@ const { heading: Heading = 'h2' } = Astro.props;
         <p class="place">{featured.place}</p>
         {featured.days.map((d) => (
           <section data-date={d.date}>
-            <h4 class="serif">{d.name}</h4>
+            <h4 class="serif">{dayNames[new Date(d.date).getUTCDay()]}, {shortDate(d.date)}</h4>
             <dl>{d.items.map((i) => <div><dt>{i.when}</dt><dd>{i.text}</dd></div>)}</dl>
           </section>
         ))}

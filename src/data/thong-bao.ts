@@ -2,7 +2,7 @@ export interface Featured {
   title: string;
   place: string;
   /** Chương trình từng ngày, giờ lễ phải khớp với specialDays trong gio-le.ts */
-  days: { date: string; name: string; items: { when: string; text: string }[] }[];
+  days: { date: string; items: { when: string; text: string }[] }[];
   notes: string[];
 }
 
@@ -13,7 +13,6 @@ export const featured: Featured = {
   days: [
     {
       date: '2026-12-24',
-      name: 'Thứ Năm, 24/12',
       items: [
         { when: 'Sáng', text: 'Thánh lễ như thường lệ, 4g30.' },
         { when: 'Chiều', text: 'Không cử hành thánh lễ.' },
@@ -22,7 +21,6 @@ export const featured: Featured = {
     },
     {
       date: '2026-12-25',
-      name: 'Thứ Sáu, 25/12',
       items: [
         { when: 'Sáng', text: '4g30 chuông I, 5g00 chuông II. Nguyện kinh, thánh lễ trọng thể mừng Chúa Giáng Sinh.' },
         { when: 'Chiều', text: '16g30 chuông I, 17g00 chuông II. Nguyện kinh, cung nghinh Chúa Hài Đồng, thánh lễ trọng thể mừng Chúa Giáng Sinh.' },

@@ -7,6 +7,8 @@ const DAY = 86_400_000;
 /** Date có các hàm getUTC* trả về giờ Việt Nam */
 export const toVietnam = (now: Date) => new Date(now.getTime() + 7 * 3_600_000);
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+/** 2026-12-24 thành 24/12/2026 */
+export const shortDate = (iso: string) => iso.split('-').map(Number).reverse().join('/');
 
 const opened = Date.now();
 
