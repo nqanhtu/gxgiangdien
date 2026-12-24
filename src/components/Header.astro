@@ -1,4 +1,5 @@
 ---
+// Logo giáo xứ: mái nhọn, cửa vòm và tháp chuông của Nhà thờ Giang Điền. Cùng hình với public/favicon.svg và public/icon
 import garland from '../assets/giang-sinh/day-den.svg?url';
 import garlandA from '../assets/giang-sinh/day-den-a.svg?url';
 import garlandB from '../assets/giang-sinh/day-den-b.svg?url';
@@ -19,7 +20,7 @@ const path = Astro.url.pathname;
 <header>
   <div class="wrap">
     <a class="brand serif" href="/">
-      <svg aria-hidden="true" width="16" height="26" viewBox="0 0 16 26"><path d="M6.5 0h3v7H16v3H9.500v16h-3V10H0V7h6.500z"></path></svg>
+      <svg aria-hidden="true" width="23" height="24" viewBox="2 1 28 29"><path d="M12 8 22 18V30H16V25Q16 22 12 19Q8 22 8 25V30H2V18ZM24 30V13L26 12V6H24V4H26V1H28V4H30V6H28V11L30 10V30Z"></path></svg>
       {parish.name}
     </a>
     <p class="under">{parish.deanery}, <span>{parish.diocese}</span></p>
@@ -35,11 +36,11 @@ const path = Astro.url.pathname;
 <style>
   header { position: relative; z-index: 2; view-transition-name: site-header; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }
   .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; padding-block: 0.35rem 0.5rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-size: 1.4rem; text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-size: 1.4rem; text-decoration: none; }
   .brand svg { fill: var(--season); }
   /* Điện thoại: giáo hạt, giáo phận nằm ngay dưới tên giáo xứ, thẳng hàng với tên */
   .under { font: 400 0.9375rem/1.35 var(--font-noi-dung); letter-spacing: -0.01em; color: var(--muted); }
-  .under { flex: 1 1 100%; padding-left: calc(16px + 0.6rem); }
+  .under { flex: 1 1 100%; padding-left: calc(23px + 0.4rem); }
   .under span { display: inline-block; }
   /* Điện thoại dùng thanh dưới cùng, xem TabBar.astro */
   nav { display: none; }
