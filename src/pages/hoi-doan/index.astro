@@ -9,7 +9,6 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
 <Layout title="Hội đoàn" description="Các hội đoàn của Giáo xứ Giang Điền: giờ lễ, sinh hoạt và cách liên hệ.">
   <section class="wrap top">
     <h1>Hội đoàn</h1>
-    <p class="lead">Tìm nhóm phù hợp với bạn, xem giờ lễ, sinh hoạt và cách liên hệ.</p>
     <div class="cards">
       {groups.map((g) => (
         <article style={`--group: ${g.color}`}>
@@ -34,8 +33,7 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
 <style>
   .top { padding-block: 2rem 3rem; }
   :global([data-theme='giang-sinh']) .top { padding-top: 4.25rem; }
-  .lead { margin-block: 0.6rem 1.5rem; max-width: 54ch; }
-  .cards { display: flex; flex-wrap: wrap; gap: 1.75rem; }
+  .cards { display: flex; flex-wrap: wrap; gap: 1.75rem; margin-top: 1.25rem; }
   article { flex: 1 1 26rem; min-width: 0; background: var(--mist); border-bottom: 5px solid var(--group); }
   article h2 { color: var(--group); }
   article img { height: clamp(11.5rem, 27vw, 23rem); object-position: 50% 60%; }
@@ -47,6 +45,6 @@ const others = otherGroups.filter((g) => filled(g.name, g.note));
   @media (min-width: 48rem) {
     .top { padding-block: 3.75rem 4.5rem; }
     :global([data-theme='giang-sinh']) .top { padding-top: 6rem; }
-    .lead { margin-block: 0.9rem 2.25rem; font-size: 1.25rem; }
+    .cards { margin-top: 2rem; }
   }
 </style>
