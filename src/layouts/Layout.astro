@@ -44,8 +44,8 @@ const themeCss = Object.entries<Theme>(looks)
     <main><slot /></main>
     <Footer />
     <script>
-      import { seasonNames, seasonOf } from '../lib/lich.ts';
-      const season = seasonOf(new Date());
+      import { seasonNames, seasonOf, viewedNow } from '../lib/lich.ts';
+      const season = seasonOf(viewedNow());
       for (const el of document.querySelectorAll('[data-season]')) el.textContent = seasonNames[season];
     </script>
     {/* TẠM, chờ chọn xong kiểu chữ: ?editfont=true mở thanh xem thử. Gỡ: xoá dòng dưới, public/chon-font và public/_headers */}

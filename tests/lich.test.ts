@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { baptismOfTheLord, easter, formatLeft, isoDate, isUncertain, minutesOf, nextCountdown, nextMass, ordinaryDays, seasonOf, themeCalendar, themeOf } from '../src/lib/lich.ts';
+import { baptismOfTheLord, easter, formatLeft, isoDate, isUncertain, minutesOf, nextCountdown, nextMass, seasonOf, themeCalendar, themeOf, toVietnam, viewedNow } from '../src/lib/lich.ts';
 import { specialDays, weekly } from '../src/data/gio-le.ts';
 
 const vn = (s: string) => new Date(`${s}+07:00`);
@@ -71,14 +71,11 @@ test('Giáng Sinh 2026 theo chương trình của giáo xứ', () => {
   assert.equal(isUncertain(vn('2026-12-24T12:00')), false);
 });
 
-test('lịch thường bỏ những ngày đã có giờ lễ riêng', () => {
-  const at = (s: string, days = [1, 2, 3, 4, 5]) => ordinaryDays(vn(s), days);
-  assert.equal(at('2026-12-24T12:00'), 'Thứ Hai đến thứ Tư');
-  assert.equal(at('2026-12-25T12:00'), 'Thứ Hai đến thứ Năm');
-  assert.equal(at('2026-12-26T00:10'), 'Thứ Hai đến thứ Sáu');
-  assert.equal(at('2026-12-22T12:00'), 'Thứ Hai đến thứ Tư');
-  assert.equal(at('2026-12-24T12:00', [5]), '');
-  assert.equal(at('2027-02-05T12:00', [6]), 'Thứ Bảy');
+test('xem thử ngày khác bằng ?ngay=', () => {
+  const day = (s: string) => isoDate(toVietnam(viewedNow(s)));
+  assert.equal(day('?editfont=true&ngay=2026-12-27'), '2026-12-27');
+  assert.equal(day('?ngay=2026-13-45'), isoDate(toVietnam(new Date())));
+  assert.equal(day(''), isoDate(toVietnam(new Date())));
 });
 
 test('đếm ngược tới Lễ Vọng Giáng Sinh', () => {

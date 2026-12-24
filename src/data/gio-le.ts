@@ -50,9 +50,9 @@ export const weekly: Mass[][] = [sunday, weekday, weekday, weekday, weekday, wee
 export const dayNames = ['Chúa nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
 export const weekGroups = [
-  { title: 'Thứ Hai đến thứ Sáu', days: [1, 2, 3, 4, 5], masses: weekday },
-  { title: 'Thứ Bảy', days: [6], masses: saturday },
-  { title: 'Chúa nhật', days: [0], masses: sunday },
+  { title: 'Thứ Hai đến thứ Sáu', masses: weekday },
+  { title: 'Thứ Bảy', masses: saturday },
+  { title: 'Chúa nhật', masses: sunday },
 ];
 
 export const specialDays: SpecialDay[] = [

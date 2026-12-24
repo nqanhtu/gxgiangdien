@@ -58,7 +58,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
 
 <script>
   import { dayNames } from '../data/gio-le.ts';
-  import { nextCountdown, nextMass, toVietnam } from '../lib/lich.ts';
+  import { nextCountdown, nextMass, toVietnam, viewedNow } from '../lib/lich.ts';
 
   const widget = document.querySelector<HTMLElement>('[data-today-widget]')!;
   const find = (name: string) => widget.querySelector<HTMLElement>(`[data-${name}]`)!;
@@ -81,7 +81,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
 
   let first = true;
   function tick() {
-    const now = new Date();
+    const now = viewedNow();
     const d = toVietnam(now);
     const today = `Hôm nay, ${dayNames[d.getUTCDay()].replace('Thứ', 'thứ')} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
     if (find('today').textContent !== today) find('today').textContent = today;

@@ -44,7 +44,7 @@ const half = [400, 700, 1000, 1200];
     <div class="wrap section">
       <div class="head"><h2>Thông báo</h2></div>
       <div class="cols">
-        <article class="wide">
+        <article class="wide" data-notice data-date={featured.days.at(-1)!.date}>
           <div class="crib">
             <Image class="ratio" src={crib} alt="Hang đá Giáng Sinh, hình minh họa tạm" widths={half} sizes="(min-width: 60rem) 40rem, 100vw" />
           </div>
@@ -54,13 +54,14 @@ const half = [400, 700, 1000, 1200];
         </article>
         <div>
           {featured.days.map((d) => (
-            <section class="day">
+            <section class="day" data-notice data-date={d.date}>
               <h3>{d.name}</h3>
               <dl>{d.items.map((i) => <><dt>{i.when}</dt><dd>{i.text}</dd></>)}</dl>
             </section>
           ))}
-          {notices.map((n) => <PostItem {...n} />)}
+          {notices.map((n) => <div data-notice><PostItem {...n} /></div>)}
         </div>
+        <p data-notice-none hidden>Hiện chưa có chương trình đặc biệt nào. Khi có, giáo xứ sẽ đăng ở đây.</p>
       </div>
     </div>
   </section>
@@ -196,7 +197,9 @@ const half = [400, 700, 1000, 1200];
 </style>
 
 <script>
-  import { isoDate, toVietnam } from '../lib/lich.ts';
-  const today = isoDate(toVietnam(new Date()));
+  import { isoDate, toVietnam, viewedNow } from '../lib/lich.ts';
+  const today = isoDate(toVietnam(viewedNow()));
   for (const el of document.querySelectorAll<HTMLElement>('[data-date]')) el.hidden = el.dataset.date! < today;
+  // Chương trình đã qua thì tự gỡ, hết thông báo thì nói rõ chứ không để trống
+  document.querySelector<HTMLElement>('[data-notice-none]')!.hidden = [...document.querySelectorAll<HTMLElement>('[data-notice]')].some((el) => !el.hidden);
 </script>

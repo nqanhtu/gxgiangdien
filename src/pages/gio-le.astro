@@ -108,9 +108,9 @@ const dateText = (iso: string) => `${Number(iso.slice(8))} tháng ${Number(iso.s
 
 <script>
   import { reveal } from '../lib/chuyen-dong.ts';
-  import { isoDate, toVietnam } from '../lib/lich.ts';
+  import { isoDate, toVietnam, viewedNow } from '../lib/lich.ts';
 
-  const now = toVietnam(new Date());
+  const now = toVietnam(viewedNow());
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-day-button]')];
   const lists = [...document.querySelectorAll<HTMLElement>('[data-day-masses]')];
   function select(day: string) {

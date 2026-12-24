@@ -34,10 +34,10 @@ const { variant } = Astro.props;
 </style>
 
 <script>
-  import { formatLeft, isUncertain, nextMass } from '../lib/lich.ts';
+  import { formatLeft, isUncertain, nextMass, viewedNow } from '../lib/lich.ts';
 
   function update() {
-    const now = new Date();
+    const now = viewedNow();
     const { mass, day, minutesLeft } = nextMass(now);
     const values = { time: mass.time, day, left: formatLeft(minutesLeft), name: mass.name, place: mass.place };
     for (const root of document.querySelectorAll('[data-next-mass]')) {

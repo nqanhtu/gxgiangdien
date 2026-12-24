@@ -1,10 +1,10 @@
 ---
 import type { Mass } from '../data/gio-le.ts';
 
-interface Props { title: string; masses: Mass[]; days?: number[] }
-const { title, masses, days } = Astro.props;
+interface Props { title: string; masses: Mass[] }
+const { title, masses } = Astro.props;
 ---
-<div data-days={days?.join()}>
+<div>
   <h3>{title}</h3>
   <ul>
     {masses.map((m) => (

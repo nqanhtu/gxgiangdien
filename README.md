@@ -35,6 +35,8 @@ Thêm một mục vào `groups` trong `hoi-doan.ts` là có trang `/hoi-doan/<id
 
 Khi có giờ lễ riêng, thay `masses: null` bằng **toàn bộ** các lễ trong ngày đó. Giờ này thay hẳn lịch thường của ngày đó ở đồng hồ "Thánh lễ kế tiếp", bảng giờ lễ và phần chọn ngày. Nhớ sửa cả chương trình trong `thong-bao.ts` nếu có.
 
+Trang chủ chỉ nêu giờ lễ đặc biệt của bảy ngày tới và chương trình trong `thong-bao.ts`, ngày đã qua tự ẩn; giờ lễ thường ngày nằm ở trang Giờ lễ. Xem thử một ngày khác bằng `?ngay=2026-12-27`.
+
 Thêm `countdown: 'Tên lễ'` vào một lễ thì trang chủ đếm ngược tới giờ lễ đó, bắt đầu trước chín ngày.
 
 Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` vào địa chỉ; tên các giao diện ở `giao-dien.ts`. Dây đèn, sao, mây và quầng sáng vẽ bằng `tranh-ve/ve-giang-sinh.py`.

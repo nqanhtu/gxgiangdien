@@ -8,6 +8,13 @@ const DAY = 86_400_000;
 export const toVietnam = (now: Date) => new Date(now.getTime() + 7 * 3_600_000);
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
+/** Bây giờ, hoặc cùng giờ này của ngày ghi trong ?ngay=2026-12-27 để xem thử */
+export function viewedNow(search = location.search): Date {
+  const now = new Date();
+  const wanted = Date.parse(`${/[?&]ngay=(\d{4}-\d{2}-\d{2})/.exec(search)?.[1]}T00:00:00Z`);
+  return Number.isNaN(wanted) ? now : new Date(now.getTime() + wanted - Date.parse(isoDate(toVietnam(now))));
+}
+
 export function minutesOf(time: string): number {
   const [h, m] = time.split('g').map(Number);
   return h * 60 + m;
@@ -50,24 +57,6 @@ export function nextCountdown(now: Date, special: SpecialDay[] = specialDays): {
 /** Hôm nay là ngày đặc biệt nhưng chưa có giờ lễ riêng */
 export const isUncertain = (now: Date, special: SpecialDay[] = specialDays) =>
   special.some((s) => s.date === isoDate(toVietnam(now)) && s.masses === null);
-
-/**
- * Tên các thứ còn theo lịch thường trong bảy ngày tới, bỏ ngày đã có giờ lễ riêng.
- * Trả về chuỗi rỗng khi mọi ngày trong nhóm đều đã được thay.
- */
-export function ordinaryDays(now: Date, days: number[], special: SpecialDay[] = specialDays): string {
-  const vn = toVietnam(now);
-  const replaced = new Set<number>();
-  for (let i = 0; i < 7; i++) {
-    const date = new Date(vn.getTime() + i * DAY);
-    if (special.some((s) => s.date === isoDate(date) && s.masses)) replaced.add(date.getUTCDay());
-  }
-  const left = days.filter((d) => !replaced.has(d));
-  if (left.length === 0) return '';
-  const names = left.map((d, i) => (i ? dayNames[d].replace('Thứ', 'thứ') : dayNames[d]));
-  const inARow = left.at(-1)! - left[0] === left.length - 1;
-  return left.length > 2 && inARow ? `${names[0]} đến ${names.at(-1)}` : names.join(', ');
-}
 
 export function formatLeft(minutes: number): string {
   const h = Math.floor(minutes / 60);
