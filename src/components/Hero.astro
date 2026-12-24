@@ -51,7 +51,7 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
     --h: clamp(11rem, 100svh - var(--tabs) - 18.5rem, 19.5rem); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--mist);
   }
   /* Máy thấp thì tranh nhường chỗ để cả khung hôm nay nằm trên thanh dưới cùng, khung đếm ngược cao hơn */
-  :global([data-counting]) .hero { --h: clamp(11rem, 100svh - var(--tabs) - 23.5rem, 19.5rem); }
+  :global(:is([data-counting], [data-celebrating])) .hero { --h: clamp(11rem, 100svh - var(--tabs) - 23.5rem, 19.5rem); }
   .hero > *, .scene > * { grid-area: 1 / 1; }
   .scene { display: grid; height: var(--h); overflow: hidden; isolation: isolate; background: linear-gradient(var(--top), var(--middle) 42%, var(--low) 72%); }
   .scene img { height: var(--h); object-position: 84% 50%; }
@@ -91,7 +91,7 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
   [aria-pressed='true'] .play { display: inline; }
 
   @media (min-width: 48rem) {
-    .hero, :global([data-counting]) .hero { --h: clamp(30rem, 62vw, 36rem); }
+    .hero, :global(:is([data-counting], [data-celebrating])) .hero { --h: clamp(30rem, 62vw, 36rem); }
     .hero { grid-template-columns: auto minmax(0, 1fr); }
     .hero > :not(.today, .title) { grid-column: 1 / -1; }
     .hero > .today { margin-top: -3rem; padding-bottom: 0; }
@@ -103,7 +103,7 @@ const followSky = `{${sky.replace(/\/\*\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '').replac
   @media (min-width: 75rem) {
     .hero { --h: clamp(35rem, 58.8vw, 50rem); grid-template-columns: minmax(0, 1fr); }
     /* Khung đếm ngược cao hơn, cần thêm chỗ phía trên tên giáo xứ */
-    :global([data-counting]) .hero { --h: 50rem; }
+    :global(:is([data-counting], [data-celebrating])) .hero { --h: 50rem; }
     .scene img { object-position: 75% 60%; }
     .hero > .shade { display: block; }
     /* Trời tối thì chữ trên tranh màu trắng */

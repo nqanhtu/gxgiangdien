@@ -39,6 +39,8 @@ Trang chủ chỉ nêu giờ lễ đặc biệt của bảy ngày tới và chư
 
 Thêm `countdown: 'Tên lễ'` vào một lễ thì trang chủ đếm ngược tới giờ lễ đó, bắt đầu trước chín ngày.
 
+Trong giờ lễ, trang chủ ghi lễ đang cử hành. Mỗi lễ tính chừng một tiếng, lễ dài hơn thì thêm `minutes: 120`. Xem thử bằng `?ngay=2026-12-24&gio=20:15`, đồng hồ chạy tiếp từ giờ đó.
+
 Giao diện tự đổi theo ngày. Xem trước bằng cách thêm `?mua=tet` vào địa chỉ; tên các giao diện ở `giao-dien.ts`. Dây đèn, sao, mây và quầng sáng vẽ bằng `tranh-ve/ve-giang-sinh.py`.
 
 Trên điện thoại, thanh dưới cùng nằm ở `src/components/TabBar.astro`. Trang thêm được vào màn hình chính như một ứng dụng: tên và màu ở `public/manifest.webmanifest`, hình ở `public/icon`. Logo (mái nhọn, cửa vòm và tháp chuông) nằm ở `Header.astro`, `public/favicon.svg` và `public/icon`, đổi thì đổi cả ba.

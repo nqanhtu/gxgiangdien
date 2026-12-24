@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { baptismOfTheLord, easter, formatLeft, isoDate, isUncertain, minutesOf, nextCountdown, nextMass, seasonOf, themeCalendar, themeOf, toVietnam, viewedNow } from '../src/lib/lich.ts';
+import { baptismOfTheLord, currentMass, easter, formatLeft, isoDate, isUncertain, minutesOf, nextCountdown, nextMass, seasonOf, themeCalendar, themeOf, toVietnam, viewedNow } from '../src/lib/lich.ts';
 import { specialDays, weekly } from '../src/data/gio-le.ts';
 
 const vn = (s: string) => new Date(`${s}+07:00`);
@@ -87,6 +87,26 @@ test('đếm ngược tới Lễ Đêm Giáng Sinh', () => {
   assert.equal(left('2026-12-24T02:00'), 18 * 60);
   assert.equal(left('2026-12-24T19:59'), 1);
   assert.equal(left('2026-12-24T20:00'), undefined);
+});
+
+test('lễ đang cử hành', () => {
+  const at = (s: string) => currentMass(vn(s))?.time;
+  // Lễ Đêm Giáng Sinh hai tiếng
+  assert.deepEqual(['19:59:59', '20:00', '21:59:59', '22:00'].map((t) => at(`2026-12-24T${t}`)), [undefined, '20g00', '20g00', undefined]);
+  // Lễ khác một tiếng
+  assert.deepEqual(['04:29', '04:30', '05:29', '05:30'].map((t) => at(`2026-12-24T${t}`)), [undefined, '4g30', '4g30', undefined]);
+  assert.deepEqual(['17:29', '17:30', '18:29', '18:30'].map((t) => at(`2026-12-22T${t}`)), [undefined, '17g30', '17g30', undefined]);
+  // Hai lễ liền nhau tối Chúa nhật
+  assert.deepEqual(['18:59', '19:00'].map((t) => at(`2026-12-27T${t}`)), ['18g00', '19g00']);
+  // Mùng Một Tết chưa có giờ lễ thì không đoán
+  assert.equal(at('2027-02-06T04:45'), undefined);
+});
+
+test('xem thử giờ khác bằng ?gio=', () => {
+  const time = (s: string) => toVietnam(viewedNow(s)).toISOString().slice(0, 16);
+  assert.equal(time('?ngay=2026-12-24&gio=20:15'), '2026-12-24T20:15');
+  assert.equal(time('?gio=4g30&ngay=2026-12-24'), '2026-12-24T04:30');
+  assert.equal(time('?gio=25:00'), time(''));
 });
 
 test('giao diện theo mùa', () => {

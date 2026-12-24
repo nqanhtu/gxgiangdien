@@ -4,6 +4,11 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
 ---
 <section class="widget" aria-label="Hôm nay" data-today-widget>
   <h2><span data-today>Hôm nay</span><span class="season" data-season>&nbsp;</span></h2>
+  <div class="now">
+    <p class="label">Đang cử hành</p>
+    <p class="mass serif" data-now-name></p>
+    <p>Bắt đầu lúc <span data-now-time></span>, <span class="at">tại <span data-now-place></span></span></p>
+  </div>
   <div class="count" data-count>
     <p class="label">Còn tới <span data-count-name></span><b data-count-when></b></p>
     <div class="clock" role="timer" aria-live="off" data-clock>
@@ -23,7 +28,11 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
   }
   h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); font: 600 0.95rem/1.6 var(--font-noi-dung); letter-spacing: -0.015em; }
   .season, .label span { color: var(--accent); }
-  .count { display: none; padding-top: 0.5rem; }
+  /* Đang có lễ: lễ ấy là chính, lễ kế tiếp thu nhỏ bên dưới, đồng hồ đếm ngược tạm nhường chỗ */
+  .now, .count { display: none; padding-top: 0.5rem; }
+  :global([data-celebrating]) .now { display: block; }
+  .mass { color: var(--accent); font-size: 2.1rem; line-height: 1.2; text-wrap: balance; }
+  .at { white-space: nowrap; }
   :global([data-counting]) .count { display: block; }
   .label { font-size: 1rem; letter-spacing: -0.01em; font-weight: 600; }
   .label b { font-weight: inherit; }
@@ -39,13 +48,14 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
   .road::after { width: calc(var(--p) * 100%); background: var(--accent); }
   .road svg { position: absolute; z-index: 1; left: calc(var(--p) * (100% - 22px)); }
   .next :global(.line) { display: none; font-size: 1.0625rem; line-height: 1.5; }
-  :global([data-counting]) .next { margin-top: 0.6rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); }
-  :global([data-counting]) .next :global(.line) { display: block; }
-  :global([data-counting]) .next :global(.widget) { display: none; }
+  :global(:is([data-counting], [data-celebrating])) .next { margin-top: 0.6rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); }
+  :global(:is([data-counting], [data-celebrating])) .next :global(.line) { display: block; }
+  :global(:is([data-counting], [data-celebrating])) .next :global(.widget) { display: none; }
   @media (min-width: 48rem) {
     .widget { width: 27rem; padding: 1rem 1.4rem 1.2rem; }
     h2 { padding-bottom: 0.6rem; font-size: 1.0625rem; letter-spacing: normal; }
-    .count { padding-top: 0.8rem; }
+    .now, .count { padding-top: 0.8rem; }
+    .mass { font-size: 2.6rem; }
     .label { font-size: inherit; letter-spacing: normal; }
     .num { font-size: clamp(3.5rem, 5vw, 4.4rem); }
   }
@@ -58,7 +68,7 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
 
 <script>
   import { dayNames } from '../data/gio-le.ts';
-  import { nextCountdown, nextMass, toVietnam, viewedNow } from '../lib/lich.ts';
+  import { currentMass, nextCountdown, nextMass, toVietnam, viewedNow } from '../lib/lich.ts';
 
   const widget = document.querySelector<HTMLElement>('[data-today-widget]')!;
   const find = (name: string) => widget.querySelector<HTMLElement>(`[data-${name}]`)!;
@@ -86,7 +96,14 @@ const units = ['ngày', 'giờ', 'phút', 'giây'];
     const today = `Hôm nay, ${dayNames[d.getUTCDay()].replace('Thứ', 'thứ')} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
     if (find('today').textContent !== today) find('today').textContent = today;
 
-    const target = nextCountdown(now);
+    const current = currentMass(now);
+    document.documentElement.toggleAttribute('data-celebrating', Boolean(current));
+    if (current) {
+      const values = { 'now-name': current.countdown ?? current.name, 'now-time': current.time, 'now-place': current.place };
+      for (const [key, value] of Object.entries(values)) if (find(key).textContent !== value) find(key).textContent = value;
+    }
+
+    const target = current ? undefined : nextCountdown(now);
     document.documentElement.toggleAttribute('data-counting', Boolean(target));
     // Lễ kế tiếp chính là lễ đang đếm thì không nhắc lại
     find('next').hidden = target !== undefined && nextMass(now).mass === target.mass;

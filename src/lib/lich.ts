@@ -8,11 +8,18 @@ const DAY = 86_400_000;
 export const toVietnam = (now: Date) => new Date(now.getTime() + 7 * 3_600_000);
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
-/** Bây giờ, hoặc cùng giờ này của ngày ghi trong ?ngay=2026-12-27 để xem thử */
+const opened = Date.now();
+
+/** Bây giờ. Xem thử lúc khác bằng ?ngay=2026-12-27 và ?gio=20:15, đồng hồ chạy tiếp từ giờ đó. */
 export function viewedNow(search = location.search): Date {
   const now = new Date();
-  const wanted = Date.parse(`${/[?&]ngay=(\d{4}-\d{2}-\d{2})/.exec(search)?.[1]}T00:00:00Z`);
-  return Number.isNaN(wanted) ? now : new Date(now.getTime() + wanted - Date.parse(isoDate(toVietnam(now))));
+  const day = Date.parse(`${/[?&]ngay=(\d{4}-\d{2}-\d{2})/.exec(search)?.[1]}T00:00:00Z`);
+  const [, h, m] = /[?&]gio=([01]?\d|2[0-3])(?::|%3A|g)([0-5]\d)/.exec(search) ?? [];
+  const start = toVietnam(new Date(opened));
+  const today = Date.parse(isoDate(start));
+  const byDay = Number.isNaN(day) ? 0 : day - today;
+  const byTime = h ? today + (Number(h) * 60 + Number(m)) * 60_000 - start.getTime() : 0;
+  return new Date(now.getTime() + byDay + byTime);
 }
 
 export function minutesOf(time: string): number {
@@ -40,6 +47,15 @@ export function nextMass(now: Date, special: SpecialDay[] = specialDays): NextMa
     }
   }
   throw new Error('Lịch lễ trống');
+}
+
+/** Lễ đang cử hành. Ngày chưa có giờ lễ riêng thì không đoán. */
+export function currentMass(now: Date, special: SpecialDay[] = specialDays): Mass | undefined {
+  const vn = toVietnam(now);
+  const minutes = vn.getUTCHours() * 60 + vn.getUTCMinutes();
+  const own = special.find((s) => s.date === isoDate(vn));
+  const masses = own ? own.masses ?? [] : weekly[vn.getUTCDay()];
+  return masses.findLast((m) => minutes >= minutesOf(m.time) && minutes < minutesOf(m.time) + (m.minutes ?? 60));
 }
 
 /** Thời điểm mọi lễ có đếm ngược, tính sẵn khi dựng trang */
